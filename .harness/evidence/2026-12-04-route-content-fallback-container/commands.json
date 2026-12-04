@@ -4,7 +4,7 @@
   "repo": "pantheon-base",
   "evidenceState": "exercised",
   "agent": {
-    "tool": "codebuff",
+    "tool": "other",
     "adapter": "windows"
   },
   "candidate": {
@@ -44,8 +44,18 @@
       "notes": "Both edited files already formatted."
     }
   ],
-  "gaps": [
+  "knownGaps": [
     "Playwright smoke suites were not executed: they require a running backend, database and browser stack in this environment.",
     "The skeleton fallback was not visually inspected in a browser."
-  ]
+  ],
+  "linkage": {
+    "taskPacket": ".harness/tasks/2026-12-04-route-content-fallback-container/plan.md",
+    "taskManifest": ".harness/tasks/2026-12-04-route-content-fallback-container/manifest.json",
+    "evidenceDir": ".harness/evidence/2026-12-04-route-content-fallback-container/",
+    "reviewFile": ".harness/evidence/2026-12-04-route-content-fallback-container/review.md",
+    "changeRef": "none",
+    "planRefs": [
+      ".harness/tasks/2026-12-04-route-content-fallback-container/plan.md"
+    ]
+  }
 }
