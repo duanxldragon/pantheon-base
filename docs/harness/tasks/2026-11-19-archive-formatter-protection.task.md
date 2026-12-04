@@ -2,7 +2,7 @@
 title: Preserve archive bytes during default formatting
 doc_type: Remediation
 layer: platform
-status: Active
+status: Archived
 updated_at: 2026-11-19
 linked_contracts:
   - docs/contracts/DOCUMENT_GOVERNANCE_CONTRACT.md

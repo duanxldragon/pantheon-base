@@ -40,6 +40,7 @@ import {
   AppModal,
   AppTable,
   buildStandardPagination,
+  CodeEditor,
   GovernanceCleanupBar,
   GovernanceInsightDrawer,
   GovernanceRailSummary,
@@ -895,15 +896,12 @@ const DetailResultSection: React.FC<{ log: OperationLogRow }> = ({ log }) => {
   return <PlainResultSummaryCard log={log} />;
 };
 
-const rawPreStyle: React.CSSProperties = {
-  margin: 0,
-  whiteSpace: 'pre-wrap',
-  maxHeight: 220,
-  overflow: 'auto',
-};
-
 const OperationLogDetail: React.FC<{ log: OperationLogRow }> = ({ log }) => {
   const { t } = useTranslation();
+  const formattedParam = formatAuditRaw(log.operParam);
+  const formattedResult = formatAuditRaw(log.jsonResult);
+  const paramIsJson = safeParseJSON(log.operParam) !== null;
+  const resultIsJson = safeParseJSON(log.jsonResult) !== null;
   return (
     <Space direction="vertical" size={16} className="detail-stack">
       <DetailSummaryHeader log={log} />
@@ -913,10 +911,26 @@ const OperationLogDetail: React.FC<{ log: OperationLogRow }> = ({ log }) => {
       <I18nLifecycleParamCard log={log} />
       <DetailResultSection log={log} />
       <Card className="detail-panel-card" title={t('system.audit.operParam')} size="small">
-        <pre style={rawPreStyle}>{formatAuditRaw(log.operParam)}</pre>
+        <CodeEditor
+          readOnly
+          showCopy
+          validate={false}
+          language={paramIsJson ? 'json' : 'text'}
+          value={formattedParam}
+          height={200}
+          ariaLabel={t('system.audit.operParam')}
+        />
       </Card>
       <Card className="detail-panel-card" title={t('system.audit.jsonResult')} size="small">
-        <pre style={rawPreStyle}>{formatAuditRaw(log.jsonResult)}</pre>
+        <CodeEditor
+          readOnly
+          showCopy
+          validate={false}
+          language={resultIsJson ? 'json' : 'text'}
+          value={formattedResult}
+          height={200}
+          ariaLabel={t('system.audit.jsonResult')}
+        />
       </Card>
     </Space>
   );
@@ -1178,6 +1192,7 @@ const OperationLogList: React.FC = () => {
     },
     {
       title: t('system.audit.sourceDomain'),
+      dataIndex: 'sourceDomain',
       width: TABLE_COLUMN_WIDTH.identity,
       render: (_, record) => {
         const recordSourceMeta = getAuditSourceMeta(record);
@@ -1342,6 +1357,7 @@ const OperationLogList: React.FC = () => {
       <PageEmpty />
     ) : (
       <AppTable<OperationLogRow>
+        viewKey="system.audit.operation-logs"
         className="system-list__table"
         rowKey="id"
         data={data}

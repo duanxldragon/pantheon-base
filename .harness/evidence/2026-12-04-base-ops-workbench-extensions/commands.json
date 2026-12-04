@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "taskId": "2026-12-04-base-ops-workbench-extensions",
+  "repo": "pantheon-base",
+  "evidenceState": "exercised",
+  "runtimeSensitive": true,
+  "runtimeLogs": [
+    ".harness/evidence/2026-12-04-base-ops-workbench-extensions/runtime-verification.txt"
+  ],
+  "agent": {
+    "tool": "other",
+    "adapter": "windows"
+  },
+  "candidate": {
+    "worktree": "feat/base-v020-plan-b-and-admin",
+    "baseCommit": "abcf7cb7",
+    "foundation": "pantheon-base-v0.20.0"
+  },
+  "commands": [
+    {
+      "command": "go test -race -count=1 ./pkg/contracts/... ./modules/platform/...",
+      "cwd": "backend",
+      "status": "passed",
+      "notes": "Shutdown hooks, DashboardSectionProvider timeout/panic isolation, and /healthz /readyz /dashboard summary passed with real MySQL 8.0."
+    },
+    {
+      "command": "npm run type-check && npm run lint && npm run build && npm run test:unit",
+      "cwd": "frontend",
+      "status": "passed",
+      "notes": "All 13 prebuild static contracts passed; 40 test files / 264 unit tests passed; ECharts and CodeMirror 6 lazy-loaded into async chunks."
+    },
+    {
+      "command": "npm run check:ui-quality-gate && npm run test:foundation-release",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "UI quality gate 0 findings; foundation-release 124/124 passed."
+    }
+  ],
+  "knownGaps": [
+    "Hosted CI Playwright platform/system smoke suites and official GitHub Release v0.20.0 publication execute after PR checks turn green."
+  ],
+  "linkage": {
+    "taskPacket": "docs/harness/tasks/2026-12-04-base-ops-workbench-extensions.task.md",
+    "taskManifest": ".harness/tasks/2026-12-04-base-ops-workbench-extensions/manifest.json",
+    "evidenceDir": ".harness/evidence/2026-12-04-base-ops-workbench-extensions/",
+    "reviewFile": ".harness/evidence/2026-12-04-base-ops-workbench-extensions/review.md",
+    "changeRef": "none",
+    "planRefs": []
+  }
+}

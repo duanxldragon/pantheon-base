@@ -3,7 +3,7 @@
   "taskId": "2026-11-14-ops-completion-contracts",
   "title": "Authorize durable business jobs from current owner permissions",
   "goal": "Provide the optional auth-owned live authorization port needed by durable Ops FileDist jobs, without persisting sessions or copying system authorization into business code.",
-  "status": "in-progress",
+  "status": "completed",
   "deliveryTier": "L2",
   "primaryLayer": "system/auth",
   "runtimeSensitive": true,

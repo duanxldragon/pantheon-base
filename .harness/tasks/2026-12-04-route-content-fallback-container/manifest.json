@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "taskId": "2026-12-04-route-content-fallback-container",
+  "title": "Keep the route skeleton fallback outside the page container contract",
+  "goal": "The Suspense route skeleton must not carry the `.page-container` contract class so DOM assertions that count page containers cannot match both the resolved page and the retained hidden fallback.",
+  "status": "completed",
+  "deliveryTier": "L1",
+  "primaryLayer": "platform",
+  "runtimeSensitive": false,
+  "qualityProfiles": [
+    "ui-runtime"
+  ],
+  "scope": {
+    "in": [
+      "RouteContentFallback container element and its own layout class",
+      "`.route-content-fallback` style block in frontend/src/index.css"
+    ],
+    "out": [
+      "Page layout, spacing or design-system changes outside the fallback",
+      "Smoke test selector updates",
+      "pantheon-ops foundation consumption"
+    ]
+  },
+  "linkage": {
+    "taskManifest": ".harness/tasks/2026-12-04-route-content-fallback-container/manifest.json",
+    "evidenceDir": ".harness/evidence/2026-12-04-route-content-fallback-container/",
+    "reviewFile": ".harness/evidence/2026-12-04-route-content-fallback-container/review.md",
+    "changeRef": "none",
+    "planRefs": [
+      ".harness/tasks/2026-12-04-route-content-fallback-container/plan.md"
+    ]
+  },
+  "acceptanceCriteria": [
+    "The route skeleton fallback no longer renders with the `.page-container` class",
+    "The fallback keeps full-width vertical layout through `.route-content-fallback`",
+    "Frontend type-check, lint, build (including prebuild UI/shell contract checks) and unit tests pass"
+  ],
+  "verificationPlan": {
+    "commands": [
+      "npm run type-check",
+      "npm run lint",
+      "npm run build",
+      "npm run test:unit"
+    ],
+    "runtimeEvidence": [],
+    "visualEvidence": {
+      "routes": [
+        "/dashboard"
+      ],
+      "viewports": [
+        "1440x900",
+        "390x844"
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "states": [
+        "loading",
+        "empty",
+        "error",
+        "forbidden"
+      ],
+      "accessibility": [
+        "keyboard-path",
+        "non-color-status",
+        "reduced-motion",
+        "screen-reader-name",
+        "visible-focus",
+        "zoom-200"
+      ]
+    }
+  },
+  "executionRoles": {
+    "implementerPosture": "Primary agent applied the locally preserved working-tree change onto a branch.",
+    "reviewerPosture": [
+      "Self-review with explicit independent-review gap: smoke suites were not executed in this environment"
+    ]
+  },
+  "humanGates": [
+    "Merge after CI gates pass"
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "taskId": "2026-12-04-base-security-and-tenant-hardening",
+  "title": "Harden multi-tenant isolation, DataScope, health probes and maintenance locks in Base",
+  "goal": "Fix the high-value multi-tenant, DataScope, health probe, session filter and distributed maintenance defects found during the 2026-12-04 global Base review without large-scale refactoring, ahead of the Plan B Foundation release.",
+  "status": "completed",
+  "priority": "P1",
+  "deliveryTier": "L2",
+  "primaryLayer": "system/iam",
+  "dependencyLayers": [
+    "system/auth",
+    "system/iam",
+    "platform",
+    "lowcode"
+  ],
+  "runtimeSensitive": true,
+  "activation": "core",
+  "dependencies": [],
+  "taskDoc": "docs/harness/tasks/2026-12-04-base-security-and-tenant-hardening.task.md",
+  "qualityProfiles": [
+    "auth-security",
+    "permission-policy",
+    "runtime-quality"
+  ],
+  "scope": {
+    "in": [
+      "Mount PlatformCapabilityMiddleware on lowcode generator and dynamicmodule routes to prevent cross-tenant schema/datasource access.",
+      "Bind tenant context and s.Scoped in CleanupLoginLogs and CleanupHistoricSessions so tenant cleanup cannot purge other tenants.",
+      "Enforce DataScope checks on single-user and batch user endpoints (GET/PUT/DELETE/reset-password/batch-*).",
+      "Scope platform.tenant_mode and security_event_retention_* setting lookups to tenant_id = 0.",
+      "Split /healthz (liveness) and /readyz (readiness) while keeping /api/v1/health compatibility, and fix k8s/backend/deployment.yaml probe paths.",
+      "Fix admin session Browser/OS/Device filter bug, DataScopeMiddleware multi-role custom+dept union and empty-role fail-closed default, add Redis distributed lock to pkg/maintenance, remove read-path session cleanup in DashboardService.GetSummary, configure OTLP propagator/options and close RDB on shutdown."
+    ],
+    "out": [
+      "Large-scale refactoring of Base architecture or module boundaries.",
+      "New general-admin feature modules (deferred to 2026-12-04-base-general-admin-backlog)."
+    ]
+  },
+  "linkage": {
+    "taskManifest": ".harness/tasks/2026-12-04-base-security-and-tenant-hardening/manifest.json",
+    "taskDoc": "docs/harness/tasks/2026-12-04-base-security-and-tenant-hardening.task.md",
+    "evidenceDir": ".harness/evidence/2026-12-04-base-security-and-tenant-hardening/",
+    "reviewFile": ".harness/evidence/2026-12-04-base-security-and-tenant-hardening/review.md",
+    "changeRef": "none",
+    "planRefs": []
+  },
+  "acceptanceCriteria": [
+    "Multi-tenant regression tests prove lowcode routes deny tenant_member/tenant_admin, login/session cleanup isolates per tenant, and user single/batch endpoints enforce DataScope.",
+    "K8s probe endpoints /healthz and /readyz behave cleanly under DB/Redis fault injection while /api/v1/health remains compatible; k8s/backend/deployment.yaml matches live routes.",
+    "Admin session client filters, DataScope multi-role union, Redis maintenance lock, and graceful Redis shutdown pass Windows CGO go test -race ./... and hosted quality gates."
+  ],
+  "verificationPlan": {
+    "commands": [
+      "Windows MinGW + CGO go test -race ./...",
+      "npm run check:task-packet && npm run check:harness-docs",
+      "npm run --prefix frontend test:smoke:tenant && npm run --prefix frontend test:smoke:system"
+    ],
+    "runtimeEvidence": [
+      "Isolated local MySQL (multi mode) and Redis regression proof"
+    ]
+  },
+  "executionRoles": {
+    "implementerPosture": "Primary agent implements targeted fixes without refactoring core structure.",
+    "reviewerPosture": [
+      "Security and multi-tenant boundary review"
+    ]
+  },
+  "humanGates": [
+    "Required CI checks and independent review before merge; shipped with Plan B Foundation release."
+  ],
+  "workspaceContext": {
+    "targetRepository": "pantheon-base",
+    "repositoryRole": "foundation-source",
+    "contextSyncExpectation": "required",
+    "releaseRequirement": "foundation-release"
+  }
+}

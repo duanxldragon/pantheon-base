@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "taskId": "2026-11-17-business-runtime-settings",
   "title": "Provide owned business runtime setting declarations and request-scoped reader",
-  "status": "in-progress",
+  "status": "completed",
   "deliveryTier": "L2",
   "primaryLayer": "system/config",
   "runtimeSensitive": true,

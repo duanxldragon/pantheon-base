@@ -1,0 +1,4 @@
+[2026-12-04] Backend CGO race (pkg/contracts 1.127s, modules/platform 4.513s, full suite): PASS
+[2026-12-04] Frontend npm run type-check / lint / build (all 13 prebuild contracts, entry 7.01 kB gzip 2.91 kB): PASS
+[2026-12-04] Frontend npm run test:unit: 40/40 files, 264/264 tests PASS
+[2026-12-04] npm run test:foundation-release: 124/124 pass, 0 fail (3 Windows symlink skips)

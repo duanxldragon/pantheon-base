@@ -6,6 +6,12 @@ Pantheon Base 方法追踪记录。方法论本体位于 `pantheon-harness`。
 
 ---
 
+## [pantheon-base-v0.20.0] — 2026-12-04
+
+- Harden multi-tenant isolation and DataScope boundaries: mount `PlatformCapabilityMiddleware` on `lowcode/generator` and `lowcode/dynamicmodule`, bind tenant context in `CleanupLoginLogs`/`CleanupHistoricSessions`, enforce `DataScope` on single/batch user endpoints, fix multi-role `custom` + `dept` union and empty-role fail-closed default, scope platform settings to `tenant_id = 0`, split `/healthz` and `/readyz` probes (with `/api/v1/health` compat), add Redis distributed locking to `pkg/maintenance`, configure OTLP propagator/sampler, and close Redis gracefully on shutdown.
+- Deliver Plan B shared workbench extensions without shell refactoring: backend `contracts.RegisterShutdownHook`, `contracts.DashboardSectionProvider`, and `contracts.RegisterUserStatusChangeHook`; frontend `<ChartBox />` (`echarts/core`), lazy-loaded `<CodeEditor />` & `<CodeDiffViewer />` (CodeMirror 6), upgraded `TaskLogViewer`/`ExecutionStepRail`/`ConditionBuilder`/`TimeRangeFilter`, `DashboardOperationalWidget` custom `render` slot & `businessFirst` mode, configurable `homePath`, tab refresh, and Command Palette keyboard nav + provider registry.
+- Complete general-admin Stage A & Stage B extensions: MFA self-service management, recovery codes, 5-attempt challenge lockout, admin MFA reset, revoke-other-sessions, `AppTable viewKey`, `system` color mode persistence, clickable breadcrumbs, `<SensitiveText />`, optional timezone label, debounced `TenantList` search, migration `000050_base_v020_admin_extensions`, and tenant-isolated notifications, file asset registry, SHA-256 API keys, and scheduled jobs.
+
 ## [pantheon-base-v0.19.1] — 2026-11-27
 
 - Extend the durable-job authorization reader to refresh the current owner's grant within the persisted resource tenant in multi mode.
