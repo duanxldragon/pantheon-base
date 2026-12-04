@@ -40,7 +40,9 @@ func NewRedisLocker(client *redis.Client) DistributedLocker {
 
 func (l *redisDistributedLocker) Acquire(ctx context.Context, key string, ttl time.Duration) (func(context.Context), bool, error) {
 	if l == nil || l.client == nil {
-		return func(context.Context) {}, true, nil
+		return func(context.Context) {
+			// No-op release when no Redis client is configured.
+		}, true, nil
 	}
 	if ttl <= 0 {
 		ttl = 5 * time.Minute

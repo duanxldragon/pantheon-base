@@ -164,11 +164,12 @@ const TimeRangeFilter: React.FC<TimeRangeFilterProps> = ({
 
   const displayValue = draft ?? rangeValue;
   const hasValue = Boolean(value.startedAt && value.endedAt);
-  const triggerLabel = hasValue
-    ? selectedPreset
+  let triggerLabel = t(['common.timeRange.label', 'auth.login_log.time_range.label']);
+  if (hasValue) {
+    triggerLabel = selectedPreset
       ? translatePreset(selectedPreset)
-      : t(['common.timeRange.custom', 'auth.login_log.time_range.custom'])
-    : t(['common.timeRange.label', 'auth.login_log.time_range.label']);
+      : t(['common.timeRange.custom', 'auth.login_log.time_range.custom']);
+  }
 
   const closePopup = useCallback(() => {
     setPopupVisible(false);

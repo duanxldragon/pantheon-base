@@ -207,6 +207,62 @@ function buildTodoRouteState(item: DashboardTodoItem) {
   };
 }
 
+function selectPrioritizedQuickActions(
+  visibilityContext: Parameters<typeof isDashboardWidgetVisible>[1],
+  t: ReturnType<typeof useTranslation>['t'],
+) {
+  const visibleQuickActions = dashboardQuickActionWidgets
+    .filter((widget) => isDashboardWidgetVisible(widget, visibilityContext))
+    .map((widget) => ({
+      key: widget.key,
+      path: widget.path,
+      title: t(widget.titleKey),
+      description: t(widget.descriptionKey),
+      icon: widget.icon,
+      isBusiness: widget.sourceDomain.startsWith('business/'),
+    }));
+
+  // Business quick-actions take priority so they are never crowded out by the platform quick-action cap.
+  const businessActions = visibleQuickActions
+    .filter((item) => item.isBusiness)
+    .sort((left, right) => left.key.localeCompare(right.key));
+  const platformActions = visibleQuickActions
+    .filter((item) => !item.isBusiness)
+    .sort((left, right) => compareByPriority(left.key, right.key, QUICK_ACTION_PRIORITY));
+
+  const limit = Math.max(QUICK_ACTION_LIMIT, businessActions.length);
+  return [...businessActions, ...platformActions].slice(0, limit);
+}
+
+function PlatformGovernanceToggle({
+  expanded,
+  onToggle,
+  t,
+}: Readonly<{
+  expanded: boolean;
+  onToggle: () => void;
+  t: ReturnType<typeof useTranslation>['t'];
+}>) {
+  return (
+    <div className="dashboard-governance-toggle">
+      <Typography.Text type="secondary">
+        {t('dashboard.platformGovernanceSection')}
+      </Typography.Text>
+      <Button
+        type="text"
+        size="small"
+        icon={expanded ? <IconUp /> : <IconDown />}
+        aria-expanded={expanded}
+        onClick={onToggle}
+      >
+        {expanded
+          ? t('dashboard.collapsePlatformGovernance')
+          : t('dashboard.expandPlatformGovernance')}
+      </Button>
+    </div>
+  );
+}
+
 interface DashboardPageProps {
   businessFirst?: boolean;
 }
@@ -339,36 +395,19 @@ const DashboardPage: React.FC<DashboardPageProps> = ({ businessFirst }) => {
     hasVisibleBusinessOperationalWidgets && (businessFirst ?? hasBusinessFirstModuleConfig);
   const showPlatformGovernance = isBusinessFirstMode ? Boolean(governanceExpanded) : true;
 
-  const quickActions = useMemo(() => {
-    const visibleQuickActions = dashboardQuickActionWidgets
-      .filter((widget) =>
-        isDashboardWidgetVisible(widget, {
+  const quickActions = useMemo(
+    () =>
+      selectPrioritizedQuickActions(
+        {
           menuTree,
           hasPerm,
           isAdmin,
           isFeatureEnabled: hasFeature,
-        }),
-      )
-      .map((widget) => ({
-        key: widget.key,
-        path: widget.path,
-        title: t(widget.titleKey),
-        description: t(widget.descriptionKey),
-        icon: widget.icon,
-        isBusiness: widget.sourceDomain.startsWith('business/'),
-      }));
-
-    // Business quick-actions take priority so they are never crowded out by the platform quick-action cap.
-    const businessActions = visibleQuickActions
-      .filter((item) => item.isBusiness)
-      .sort((left, right) => left.key.localeCompare(right.key));
-    const platformActions = visibleQuickActions
-      .filter((item) => !item.isBusiness)
-      .sort((left, right) => compareByPriority(left.key, right.key, QUICK_ACTION_PRIORITY));
-
-    const limit = Math.max(QUICK_ACTION_LIMIT, businessActions.length);
-    return [...businessActions, ...platformActions].slice(0, limit);
-  }, [hasFeature, hasPerm, isAdmin, menuTree, t]);
+        },
+        t,
+      ),
+    [hasFeature, hasPerm, isAdmin, menuTree, t],
+  );
 
   const domainCards = useMemo(
     () =>
@@ -576,22 +615,11 @@ const DashboardPage: React.FC<DashboardPageProps> = ({ businessFirst }) => {
     <PageContainer className="dashboard-page">
       <OperationalDashboardWidgets widgets={visibleOperationalWidgets} />
       {isBusinessFirstMode ? (
-        <div className="dashboard-governance-toggle">
-          <Typography.Text type="secondary">
-            {t('dashboard.platformGovernanceSection')}
-          </Typography.Text>
-          <Button
-            type="text"
-            size="small"
-            icon={showPlatformGovernance ? <IconUp /> : <IconDown />}
-            aria-expanded={showPlatformGovernance}
-            onClick={() => setGovernanceExpanded(!showPlatformGovernance)}
-          >
-            {showPlatformGovernance
-              ? t('dashboard.collapsePlatformGovernance')
-              : t('dashboard.expandPlatformGovernance')}
-          </Button>
-        </div>
+        <PlatformGovernanceToggle
+          expanded={showPlatformGovernance}
+          onToggle={() => setGovernanceExpanded(!showPlatformGovernance)}
+          t={t}
+        />
       ) : null}
       {showPlatformGovernance && loading && !summary ? (
         <Card className="page-panel dashboard-panel-card">

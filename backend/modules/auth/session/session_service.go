@@ -401,6 +401,9 @@ func (s *Service) RevokeOwnedSession(userID uint64, currentSessionID, targetSess
 }
 
 // RevokeOtherOwnedSessions revokes all active sessions owned by userID except currentSessionID.
+const whereSessionIDsActive = "session_id IN ? AND revoked_at IS NULL"
+
+// RevokeOtherOwnedSessions revokes all active sessions owned by userID except currentSessionID.
 func (s *Service) RevokeOtherOwnedSessions(userID uint64, currentSessionID string) (int64, error) {
 	if s.db == nil {
 		return 0, common.ErrDatabaseNotInitialized
@@ -421,7 +424,7 @@ func (s *Service) RevokeOtherOwnedSessions(userID uint64, currentSessionID strin
 	}
 	now := time.Now()
 	res := s.db.Model(&SystemUserSession{}).
-		Where("session_id IN ? AND revoked_at IS NULL", sessionIDs).
+		Where(whereSessionIDsActive, sessionIDs).
 		Update("revoked_at", &now)
 	if res.Error != nil {
 		return 0, res.Error
@@ -483,7 +486,7 @@ func (s *Service) BatchRevokeSessions(currentSessionID string, sessionIDs []stri
 	// blacklist their tokens via RevokeSessionArtifacts.
 	var scopedIDs []string
 	if err := s.Scoped(s.db.Model(&SystemUserSession{})).
-		Where("session_id IN ? AND revoked_at IS NULL", normalized).
+		Where(whereSessionIDsActive, normalized).
 		Pluck("session_id", &scopedIDs).Error; err != nil {
 		return 0, err
 	}
@@ -492,7 +495,7 @@ func (s *Service) BatchRevokeSessions(currentSessionID string, sessionIDs []stri
 	}
 	now := time.Now()
 	result := s.db.Model(&SystemUserSession{}).
-		Where("session_id IN ? AND revoked_at IS NULL", scopedIDs).
+		Where(whereSessionIDsActive, scopedIDs).
 		Updates(map[string]interface{}{"revoked_at": &now})
 	if result.Error != nil {
 		return result.RowsAffected, result.Error

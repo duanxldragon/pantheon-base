@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Button, Input, Select, Switch, Tag } from '@arco-design/web-react';
 import { IconCheck, IconCopy, IconDownload } from '@arco-design/web-react/icon';
 import { useTranslation } from 'react-i18next';
@@ -32,14 +32,226 @@ function formatLogLineForExport(chunk: TaskLogChunk) {
   if (chunk.timestamp) {
     parts.push(`[${chunk.timestamp}]`);
   }
-  if (chunk.level ?? chunk.stream) {
-    parts.push(`[${chunk.level ?? chunk.stream}]`);
+  const tag = chunk.level ?? chunk.stream;
+  if (tag) {
+    parts.push(`[${tag}]`);
   }
   if (chunk.source) {
     parts.push(`[${chunk.source}]`);
   }
   parts.push(chunk.content);
   return parts.join(' ');
+}
+
+function collectUniqueFieldValues(
+  chunks: readonly TaskLogChunk[],
+  pick: (chunk: TaskLogChunk) => string | undefined,
+): string[] {
+  const set = new Set<string>();
+  chunks.forEach((chunk) => {
+    const val = pick(chunk);
+    if (val) {
+      set.add(val);
+    }
+  });
+  return [...set].sort((left, right) => left.localeCompare(right));
+}
+
+function downloadLogText(content: string, fileName: string) {
+  if (globalThis.document === undefined || typeof Blob === 'undefined') {
+    return;
+  }
+  const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = fileName;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
+}
+
+function useControllableState<T>(
+  controlledValue: T | undefined,
+  initialValue: T,
+  onChange?: (next: T) => void,
+): [T, (next: T) => void] {
+  const [localValue, setLocalValue] = useState<T>(initialValue);
+  const value = controlledValue ?? localValue;
+  const setValue = useCallback(
+    (next: T) => {
+      if (controlledValue === undefined) {
+        setLocalValue(next);
+      }
+      onChange?.(next);
+    },
+    [controlledValue, onChange],
+  );
+  return [value, setValue];
+}
+
+function useFrozenLogBuffer(
+  mergedChunks: TaskLogChunk[],
+  paused: boolean,
+  followTail: boolean,
+) {
+  const [prevPaused, setPrevPaused] = useState(paused);
+  const [frozenChunks, setFrozenChunks] = useState<TaskLogChunk[] | null>(() =>
+    paused ? mergedChunks : null,
+  );
+  const [autoScrollEnabled, setAutoScrollEnabled] = useState(followTail);
+
+  if (prevPaused !== paused) {
+    setPrevPaused(paused);
+    setFrozenChunks(paused ? mergedChunks : null);
+    if (!paused) {
+      setAutoScrollEnabled(followTail);
+    }
+  }
+
+  const activeChunks = paused && frozenChunks ? frozenChunks : mergedChunks;
+  const bufferedCount = useMemo(() => {
+    if (!paused || !frozenChunks) {
+      return 0;
+    }
+    const lastFrozenSeq = frozenChunks.at(-1)?.sequence ?? -1;
+    return mergedChunks.filter((item) => item.sequence > lastFrozenSeq).length;
+  }, [frozenChunks, mergedChunks, paused]);
+
+  return { activeChunks, bufferedCount, autoScrollEnabled, setAutoScrollEnabled };
+}
+
+function useLogCopyAction() {
+  const [copied, setCopied] = useState(false);
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current) {
+        clearTimeout(timerRef.current);
+      }
+    };
+  }, []);
+
+  const copyChunks = useCallback(async (chunks: readonly TaskLogChunk[]) => {
+    const ok = await copyTextToClipboard(chunks.map(formatLogLineForExport).join('\n'));
+    if (!ok) {
+      return;
+    }
+    setCopied(true);
+    if (timerRef.current) {
+      clearTimeout(timerRef.current);
+    }
+    timerRef.current = setTimeout(() => setCopied(false), 1800);
+  }, []);
+
+  return { copied, copyChunks };
+}
+
+interface TaskLogFilterSelectProps {
+  values: string[];
+  selected: string[];
+  placeholder: string;
+  onChange: (next: string[]) => void;
+}
+
+function TaskLogFilterSelect({
+  values,
+  selected,
+  placeholder,
+  onChange,
+}: Readonly<TaskLogFilterSelectProps>) {
+  if (values.length === 0) {
+    return null;
+  }
+  return (
+    <Select
+      mode="multiple"
+      allowClear
+      maxTagCount={2}
+      size="small"
+      className="task-log-viewer__filter"
+      placeholder={placeholder}
+      aria-label={placeholder}
+      value={selected}
+      onChange={(next) => onChange(Array.isArray(next) ? next : [])}
+      options={values.map((item) => ({ label: item, value: item }))}
+    />
+  );
+}
+
+interface TaskLogRowsPanelProps {
+  chunks: TaskLogChunk[];
+  wrap: boolean;
+  paused: boolean;
+  autoScrollEnabled: boolean;
+  showingRowsLabel: string;
+  onAutoScrollChange: (enabled: boolean) => void;
+}
+
+function TaskLogRowsPanel({
+  chunks,
+  wrap,
+  paused,
+  autoScrollEnabled,
+  showingRowsLabel,
+  onAutoScrollChange,
+}: Readonly<TaskLogRowsPanelProps>) {
+  const rowsContainerRef = useRef<HTMLDivElement | null>(null);
+  const hasTimestamp = useMemo(
+    () => chunks.some((chunk) => Boolean(chunk.timestamp)),
+    [chunks],
+  );
+
+  useEffect(() => {
+    if (paused || !autoScrollEnabled || !rowsContainerRef.current) {
+      return;
+    }
+    rowsContainerRef.current.scrollTop = rowsContainerRef.current.scrollHeight;
+  }, [autoScrollEnabled, chunks, paused]);
+
+  const handleScroll = () => {
+    const container = rowsContainerRef.current;
+    if (!container || paused) {
+      return;
+    }
+    const distanceToBottom =
+      container.scrollHeight - container.scrollTop - container.clientHeight;
+    onAutoScrollChange(distanceToBottom <= 24);
+  };
+
+  return (
+    <div className="operational-primitive__body">
+      <div
+        ref={rowsContainerRef}
+        onScroll={handleScroll}
+        className={[
+          'task-log-viewer__rows',
+          wrap ? 'task-log-viewer__rows--wrap' : '',
+          hasTimestamp ? 'task-log-viewer__rows--with-time' : '',
+        ]
+          .filter(Boolean)
+          .join(' ')}
+      >
+        {chunks.map((chunk) => (
+          <div className="task-log-viewer__row" key={chunk.sequence}>
+            <span className="task-log-viewer__meta">#{chunk.sequence}</span>
+            {hasTimestamp ? (
+              <span className="task-log-viewer__meta task-log-viewer__timestamp">
+                {chunk.timestamp ?? '-'}
+              </span>
+            ) : null}
+            <span className="task-log-viewer__meta">{chunk.level ?? chunk.stream ?? '-'}</span>
+            <span className="task-log-viewer__content">{chunk.content}</span>
+          </div>
+        ))}
+      </div>
+      <div className="operational-primitive__state" aria-live="polite">
+        {showingRowsLabel.replace('{count}', String(chunks.length))}
+      </div>
+    </div>
+  );
 }
 
 export default function TaskLogViewer({
@@ -62,70 +274,28 @@ export default function TaskLogViewer({
   downloadFileName = 'task-logs.log',
 }: Readonly<TaskLogViewerProps>) {
   const { t } = useTranslation();
-  const [localKeyword, setLocalKeyword] = useState('');
-  const [localPaused, setLocalPaused] = useState(false);
-  const [localWrap, setLocalWrap] = useState(false);
-  const [localLevels, setLocalLevels] = useState<string[]>([]);
-  const [localSources, setLocalSources] = useState<string[]>([]);
-  const [copied, setCopied] = useState(false);
-  const [autoScrollEnabled, setAutoScrollEnabled] = useState(followTail);
-  const rowsContainerRef = useRef<HTMLDivElement | null>(null);
-  const copiedTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  const effectiveKeyword = keyword ?? localKeyword;
-  const effectivePaused = paused ?? localPaused;
-  const effectiveWrap = wrap ?? localWrap;
-  const effectiveLevels = levels ?? localLevels;
-  const effectiveSources = sources ?? localSources;
+  const [effectiveKeyword, updateKeyword] = useControllableState(keyword, '', onKeywordChange);
+  const [effectivePaused, setEffectivePaused] = useControllableState(paused, false, onPausedChange);
+  const [effectiveWrap, toggleWrap] = useControllableState(wrap, false, onWrapChange);
+  const [effectiveLevels, updateLevels] = useControllableState(levels, [], onLevelsChange);
+  const [effectiveSources, updateSources] = useControllableState(sources, [], onSourcesChange);
+  const { copied, copyChunks } = useLogCopyAction();
 
   const mergedChunks = useMemo(
     () => mergeTaskLogChunks([], chunks, windowSize),
     [chunks, windowSize],
   );
+  const { activeChunks, bufferedCount, autoScrollEnabled, setAutoScrollEnabled } =
+    useFrozenLogBuffer(mergedChunks, effectivePaused, followTail);
 
-  // Freeze displayed buffer while paused without violating react-hooks/set-state-in-effect.
-  const [prevPaused, setPrevPaused] = useState(effectivePaused);
-  const [frozenChunks, setFrozenChunks] = useState<TaskLogChunk[] | null>(() =>
-    effectivePaused ? mergedChunks : null,
+  const availableLevels = useMemo(
+    () => collectUniqueFieldValues(activeChunks, (chunk) => chunk.level),
+    [activeChunks],
   );
-  if (prevPaused !== effectivePaused) {
-    setPrevPaused(effectivePaused);
-    setFrozenChunks(effectivePaused ? mergedChunks : null);
-    if (!effectivePaused) {
-      setAutoScrollEnabled(followTail);
-    }
-  }
-
-  const activeChunks = effectivePaused && frozenChunks ? frozenChunks : mergedChunks;
-
-  const bufferedCount = useMemo(() => {
-    if (!effectivePaused || !frozenChunks) {
-      return 0;
-    }
-    const lastFrozenSeq = frozenChunks.at(-1)?.sequence ?? -1;
-    return mergedChunks.filter((item) => item.sequence > lastFrozenSeq).length;
-  }, [effectivePaused, frozenChunks, mergedChunks]);
-
-  const availableLevels = useMemo(() => {
-    const set = new Set<string>();
-    activeChunks.forEach((chunk) => {
-      if (chunk.level) {
-        set.add(chunk.level);
-      }
-    });
-    return [...set].sort();
-  }, [activeChunks]);
-
-  const availableSources = useMemo(() => {
-    const set = new Set<string>();
-    activeChunks.forEach((chunk) => {
-      if (chunk.source) {
-        set.add(chunk.source);
-      }
-    });
-    return [...set].sort();
-  }, [activeChunks]);
-
+  const availableSources = useMemo(
+    () => collectUniqueFieldValues(activeChunks, (chunk) => chunk.source),
+    [activeChunks],
+  );
   const visibleChunks = useMemo(
     () =>
       filterTaskLogChunks(activeChunks, {
@@ -136,104 +306,16 @@ export default function TaskLogViewer({
     [activeChunks, effectiveKeyword, effectiveLevels, effectiveSources],
   );
 
-  const hasTimestamp = useMemo(
-    () => visibleChunks.some((chunk) => Boolean(chunk.timestamp)),
-    [visibleChunks],
-  );
-
-  useEffect(() => {
-    if (effectivePaused || !autoScrollEnabled || !rowsContainerRef.current) {
-      return;
-    }
-    rowsContainerRef.current.scrollTop = rowsContainerRef.current.scrollHeight;
-  }, [autoScrollEnabled, effectivePaused, visibleChunks]);
-
-  useEffect(() => {
-    return () => {
-      if (copiedTimerRef.current) {
-        clearTimeout(copiedTimerRef.current);
-      }
-    };
-  }, []);
-
-  const updateKeyword = (value: string) => {
-    setLocalKeyword(value);
-    onKeywordChange?.(value);
-  };
-
-  const togglePaused = () => {
-    const nextPaused = !effectivePaused;
-    if (paused === undefined) {
-      setLocalPaused(nextPaused);
-    }
-    onPausedChange?.(nextPaused);
-  };
-
-  const toggleWrap = (nextWrap: boolean) => {
-    if (wrap === undefined) {
-      setLocalWrap(nextWrap);
-    }
-    onWrapChange?.(nextWrap);
-  };
-
-  const updateLevels = (nextLevels: string[]) => {
-    if (levels === undefined) {
-      setLocalLevels(nextLevels);
-    }
-    onLevelsChange?.(nextLevels);
-  };
-
-  const updateSources = (nextSources: string[]) => {
-    if (sources === undefined) {
-      setLocalSources(nextSources);
-    }
-    onSourcesChange?.(nextSources);
-  };
-
-  const handleScroll = () => {
-    const container = rowsContainerRef.current;
-    if (!container || effectivePaused) {
-      return;
-    }
-    const distanceToBottom =
-      container.scrollHeight - container.scrollTop - container.clientHeight;
-    setAutoScrollEnabled(distanceToBottom <= 24);
-  };
-
-  const handleCopyLogs = async () => {
-    const content = visibleChunks.map(formatLogLineForExport).join('\n');
-    const ok = await copyTextToClipboard(content);
-    if (ok) {
-      setCopied(true);
-      if (copiedTimerRef.current) {
-        clearTimeout(copiedTimerRef.current);
-      }
-      copiedTimerRef.current = setTimeout(() => setCopied(false), 1800);
-    }
-  };
-
-  const handleDownloadLogs = () => {
-    if (globalThis.document === undefined || typeof Blob === 'undefined') {
-      return;
-    }
-    const content = visibleChunks.map(formatLogLineForExport).join('\n');
-    const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = downloadFileName;
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-    URL.revokeObjectURL(url);
-  };
-
   const copyLabel = copied
     ? (labels.copied ?? t('common.codeEditor.copied'))
     : (labels.copy ?? t('common.codeEditor.copy'));
   const downloadLabel = labels.download ?? t('common.download');
   const levelPlaceholder = labels.levelPlaceholder ?? t('common.taskLog.filterLevel');
   const sourcePlaceholder = labels.sourcePlaceholder ?? t('common.taskLog.filterSource');
+  const bufferedLabel = (labels.bufferedCount ?? t('common.taskLog.bufferedCount')).replace(
+    '{count}',
+    String(bufferedCount),
+  );
 
   return (
     <section className="operational-primitive task-log-viewer" aria-label={String(title)}>
@@ -246,43 +328,27 @@ export default function TaskLogViewer({
             onChange={updateKeyword}
             allowClear
           />
-          {availableLevels.length > 0 ? (
-            <Select
-              mode="multiple"
-              allowClear
-              maxTagCount={2}
-              size="small"
-              className="task-log-viewer__filter"
-              placeholder={levelPlaceholder}
-              aria-label={levelPlaceholder}
-              value={effectiveLevels}
-              onChange={(next) => updateLevels(Array.isArray(next) ? next : [])}
-              options={availableLevels.map((lvl) => ({ label: lvl, value: lvl }))}
-            />
-          ) : null}
-          {availableSources.length > 0 ? (
-            <Select
-              mode="multiple"
-              allowClear
-              maxTagCount={2}
-              size="small"
-              className="task-log-viewer__filter"
-              placeholder={sourcePlaceholder}
-              aria-label={sourcePlaceholder}
-              value={effectiveSources}
-              onChange={(next) => updateSources(Array.isArray(next) ? next : [])}
-              options={availableSources.map((src) => ({ label: src, value: src }))}
-            />
-          ) : null}
-          <Button type={effectivePaused ? 'primary' : 'secondary'} onClick={togglePaused}>
+          <TaskLogFilterSelect
+            values={availableLevels}
+            selected={effectiveLevels}
+            placeholder={levelPlaceholder}
+            onChange={updateLevels}
+          />
+          <TaskLogFilterSelect
+            values={availableSources}
+            selected={effectiveSources}
+            placeholder={sourcePlaceholder}
+            onChange={updateSources}
+          />
+          <Button
+            type={effectivePaused ? 'primary' : 'secondary'}
+            onClick={() => setEffectivePaused(!effectivePaused)}
+          >
             {effectivePaused ? labels.resume : labels.pause}
           </Button>
           {effectivePaused && bufferedCount > 0 ? (
             <Tag color="orange" size="small">
-              {(labels.bufferedCount ?? t('common.taskLog.bufferedCount')).replace(
-                '{count}',
-                String(bufferedCount),
-              )}
+              {bufferedLabel}
             </Tag>
           ) : null}
           <Button
@@ -290,7 +356,7 @@ export default function TaskLogViewer({
             size="small"
             icon={copied ? <IconCheck /> : <IconCopy />}
             onClick={() => {
-              void handleCopyLogs();
+              copyChunks(visibleChunks).catch(() => undefined);
             }}
           >
             {copyLabel}
@@ -299,7 +365,9 @@ export default function TaskLogViewer({
             type="secondary"
             size="small"
             icon={<IconDownload />}
-            onClick={handleDownloadLogs}
+            onClick={() =>
+              downloadLogText(visibleChunks.map(formatLogLineForExport).join('\n'), downloadFileName)
+            }
           >
             {downloadLabel}
           </Button>
@@ -309,35 +377,14 @@ export default function TaskLogViewer({
       {state !== 'ready' ? (
         <div className="operational-primitive__state">{labels[state]}</div>
       ) : (
-        <div className="operational-primitive__body">
-          <div
-            ref={rowsContainerRef}
-            onScroll={handleScroll}
-            className={[
-              'task-log-viewer__rows',
-              effectiveWrap ? 'task-log-viewer__rows--wrap' : '',
-              hasTimestamp ? 'task-log-viewer__rows--with-time' : '',
-            ]
-              .filter(Boolean)
-              .join(' ')}
-          >
-            {visibleChunks.map((chunk) => (
-              <div className="task-log-viewer__row" key={chunk.sequence}>
-                <span className="task-log-viewer__meta">#{chunk.sequence}</span>
-                {hasTimestamp ? (
-                  <span className="task-log-viewer__meta task-log-viewer__timestamp">
-                    {chunk.timestamp ?? '-'}
-                  </span>
-                ) : null}
-                <span className="task-log-viewer__meta">{chunk.level ?? chunk.stream ?? '-'}</span>
-                <span className="task-log-viewer__content">{chunk.content}</span>
-              </div>
-            ))}
-          </div>
-          <div className="operational-primitive__state" aria-live="polite">
-            {labels.showingRows.replace('{count}', String(visibleChunks.length))}
-          </div>
-        </div>
+        <TaskLogRowsPanel
+          chunks={visibleChunks}
+          wrap={effectiveWrap}
+          paused={effectivePaused}
+          autoScrollEnabled={autoScrollEnabled}
+          showingRowsLabel={labels.showingRows}
+          onAutoScrollChange={setAutoScrollEnabled}
+        />
       )}
     </section>
   );

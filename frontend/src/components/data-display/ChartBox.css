@@ -6,16 +6,15 @@
   background: var(--panel-bg-solid);
 }
 
+.chart-box__figure {
+  margin: 0;
+  width: 100%;
+  min-width: 0;
+}
+
 .chart-box__canvas {
   width: 100%;
   min-width: 0;
-  outline: none;
-}
-
-.chart-box__canvas:focus-visible {
-  outline: 2px solid var(--brand-primary);
-  outline-offset: 2px;
-  border-radius: var(--radius-sm);
 }
 
 .chart-box__overlay {

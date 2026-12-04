@@ -18,6 +18,7 @@ const (
 	maxChallengeAttempts = 5
 	recoveryCodeCount    = 8
 	recoveryCodeAlphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
+	whereUserID          = "user_id = ?"
 )
 
 // SystemAuthMFARecoveryCode stores SHA-256 hashes of one-time MFA recovery codes.
@@ -298,14 +299,14 @@ func (s *Service) AdminResetUserMFA(ctx context.Context, userID uint64) error {
 		ctx = context.Background()
 	}
 	return s.db.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
-		if err := tx.Where("user_id = ?", userID).Delete(&SystemAuthFactor{}).Error; err != nil {
+		if err := tx.Where(whereUserID, userID).Delete(&SystemAuthFactor{}).Error; err != nil {
 			return err
 		}
-		if err := tx.Where("user_id = ?", userID).Delete(&SystemAuthMFAChallenge{}).Error; err != nil {
+		if err := tx.Where(whereUserID, userID).Delete(&SystemAuthMFAChallenge{}).Error; err != nil {
 			return err
 		}
 		if tx.Migrator().HasTable(&SystemAuthMFARecoveryCode{}) {
-			if err := tx.Where("user_id = ?", userID).Delete(&SystemAuthMFARecoveryCode{}).Error; err != nil {
+			if err := tx.Where(whereUserID, userID).Delete(&SystemAuthMFARecoveryCode{}).Error; err != nil {
 				return err
 			}
 		}
@@ -331,7 +332,7 @@ func (s *Service) consumeRecoveryCode(ctx context.Context, userID uint64, rawCod
 }
 
 func replaceRecoveryCodes(tx *gorm.DB, userID uint64, codes []string, now time.Time) error {
-	if err := tx.Where("user_id = ?", userID).Delete(&SystemAuthMFARecoveryCode{}).Error; err != nil {
+	if err := tx.Where(whereUserID, userID).Delete(&SystemAuthMFARecoveryCode{}).Error; err != nil {
 		return err
 	}
 	rows := make([]SystemAuthMFARecoveryCode, 0, len(codes))

@@ -4,7 +4,7 @@ let configuredHomePath = DEFAULT_HOME_PATH;
 
 function normalizeHomePath(path?: string | null): string {
   const trimmed = path?.trim();
-  if (!trimmed || !trimmed.startsWith('/')) {
+  if (!trimmed?.startsWith('/')) {
     return DEFAULT_HOME_PATH;
   }
   return trimmed;

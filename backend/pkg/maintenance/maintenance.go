@@ -227,7 +227,7 @@ func (r *Registry) run(ctx context.Context, name string, force bool) Result {
 			logging.Info("maintenance task skipped: held by another replica", zap.String("task", task.Name))
 			return result
 		} else {
-			defer release(context.Background())
+			defer release(context.WithoutCancel(ctx))
 		}
 	}
 

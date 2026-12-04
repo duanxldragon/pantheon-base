@@ -1803,6 +1803,16 @@
   overflow: auto;
 }
 
+.app-command__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.app-command__list-item + .app-command__list-item {
+  margin-top: 4px;
+}
+
 .app-command__section {
   margin: 12px 0 6px;
   color: var(--text-tertiary);

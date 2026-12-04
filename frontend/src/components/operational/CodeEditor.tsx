@@ -6,6 +6,7 @@ import {
   copyTextToClipboard,
   validateCodeSyntax,
   type CodeEditorLanguage,
+  type CodeValidationResult,
 } from './codeHelpers';
 import './operational.css';
 
@@ -33,6 +34,13 @@ export interface CodeEditorProps {
   labels?: CodeEditorLabels;
 }
 
+interface CodeMirrorRuntimeHandle {
+  updateDoc: (nextValue: string) => void;
+  updateTheme: (isDark: boolean) => void;
+  updateReadOnly: (readOnly: boolean) => void;
+  destroy: () => void;
+}
+
 function isJsdomEnvironment() {
   return typeof navigator !== 'undefined' && /jsdom/i.test(navigator.userAgent);
 }
@@ -41,11 +49,249 @@ function readIsDarkMode() {
   return globalThis.document !== undefined && document.documentElement.dataset.colorMode === 'dark';
 }
 
-interface CodeMirrorRuntimeHandle {
-  updateDoc: (nextValue: string) => void;
-  updateTheme: (isDark: boolean) => void;
-  updateReadOnly: (readOnly: boolean) => void;
-  destroy: () => void;
+function toCssDimension(value?: number | string): string | undefined {
+  return typeof value === 'number' ? `${value}px` : value;
+}
+
+async function loadCodeMirrorLanguage(language: CodeEditorLanguage) {
+  if (language === 'json') {
+    const mod = await import('@codemirror/lang-json');
+    return mod.json();
+  }
+  if (language === 'yaml') {
+    const mod = await import('@codemirror/lang-yaml');
+    return mod.yaml();
+  }
+  return [];
+}
+
+function formatValidationBadgeText(
+  validation: CodeValidationResult,
+  validLabel: string,
+  invalidLabel: string,
+): string {
+  if (validation.valid) {
+    return validLabel;
+  }
+  return validation.detail ? `${invalidLabel} (${validation.detail})` : invalidLabel;
+}
+
+function useDarkColorMode(): boolean {
+  const [isDark, setIsDark] = useState(readIsDarkMode);
+  useEffect(() => {
+    if (globalThis.document === undefined || typeof MutationObserver === 'undefined') {
+      return undefined;
+    }
+    const observer = new MutationObserver(() => setIsDark(readIsDarkMode()));
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-color-mode'],
+    });
+    return () => observer.disconnect();
+  }, []);
+  return isDark;
+}
+
+function useCopyFeedback() {
+  const [copied, setCopied] = useState(false);
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current) {
+        clearTimeout(timerRef.current);
+      }
+    };
+  }, []);
+
+  const triggerCopy = useCallback(async (text: string) => {
+    const ok = await copyTextToClipboard(text);
+    if (!ok) {
+      return;
+    }
+    setCopied(true);
+    if (timerRef.current) {
+      clearTimeout(timerRef.current);
+    }
+    timerRef.current = setTimeout(() => setCopied(false), 1800);
+  }, []);
+
+  return { copied, triggerCopy };
+}
+
+async function createCodeMirrorInstance(options: {
+  parent: HTMLDivElement;
+  initialDoc: string;
+  language: CodeEditorLanguage;
+  readOnly: boolean;
+  onDocChange: (nextDoc: string) => void;
+}): Promise<CodeMirrorRuntimeHandle> {
+  const [cmState, cmView, cmLanguage, langExt] = await Promise.all([
+    import('@codemirror/state'),
+    import('@codemirror/view'),
+    import('@codemirror/language'),
+    loadCodeMirrorLanguage(options.language),
+  ]);
+
+  const themeCompartment = new cmState.Compartment();
+  const readOnlyCompartment = new cmState.Compartment();
+
+  const buildTheme = (dark: boolean) =>
+    cmView.EditorView.theme(
+      {
+        '&': {
+          backgroundColor: 'var(--panel-muted)',
+          color: 'var(--text-primary)',
+          fontSize: '13px',
+          height: '100%',
+        },
+        '.cm-scroller': {
+          fontFamily: "'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace",
+          lineHeight: '1.6',
+          overflow: 'auto',
+        },
+        '.cm-gutters': {
+          backgroundColor: 'var(--panel-bg-solid)',
+          color: 'var(--text-tertiary)',
+          borderRight: '1px solid var(--panel-border)',
+        },
+        '.cm-activeLineGutter, .cm-activeLine': {
+          backgroundColor: 'color-mix(in srgb, var(--brand-primary) 6%, transparent)',
+        },
+        '&.cm-focused': {
+          outline: 'none',
+        },
+      },
+      { dark },
+    );
+
+  const state = cmState.EditorState.create({
+    doc: options.initialDoc,
+    extensions: [
+      cmView.lineNumbers(),
+      cmView.highlightActiveLineGutter(),
+      cmView.highlightActiveLine(),
+      cmView.EditorView.lineWrapping,
+      cmLanguage.syntaxHighlighting(cmLanguage.defaultHighlightStyle, { fallback: true }),
+      langExt,
+      themeCompartment.of(buildTheme(readIsDarkMode())),
+      readOnlyCompartment.of([
+        cmState.EditorState.readOnly.of(options.readOnly),
+        cmView.EditorView.editable.of(!options.readOnly),
+      ]),
+      cmView.EditorView.updateListener.of((update) => {
+        if (update.docChanged) {
+          options.onDocChange(update.state.doc.toString());
+        }
+      }),
+    ],
+  });
+
+  options.parent.innerHTML = '';
+  const view = new cmView.EditorView({
+    state,
+    parent: options.parent,
+  });
+
+  return {
+    updateDoc: (nextValue: string) => {
+      const currentDoc = view.state.doc.toString();
+      if (currentDoc !== nextValue) {
+        view.dispatch({
+          changes: { from: 0, to: currentDoc.length, insert: nextValue },
+        });
+      }
+    },
+    updateTheme: (dark: boolean) => {
+      view.dispatch({
+        effects: themeCompartment.reconfigure(buildTheme(dark)),
+      });
+    },
+    updateReadOnly: (nextReadOnly: boolean) => {
+      view.dispatch({
+        effects: readOnlyCompartment.reconfigure([
+          cmState.EditorState.readOnly.of(nextReadOnly),
+          cmView.EditorView.editable.of(!nextReadOnly),
+        ]),
+      });
+    },
+    destroy: () => {
+      view.destroy();
+    },
+  };
+}
+
+function useCodeMirrorEditor(options: {
+  hostRef: React.RefObject<HTMLDivElement | null>;
+  currentValue: string;
+  language: CodeEditorLanguage;
+  readOnly: boolean;
+  isDark: boolean;
+  onValueChange: (nextDoc: string) => void;
+}): boolean {
+  const { hostRef, currentValue, language, readOnly, isDark, onValueChange } = options;
+  const [cmMounted, setCmMounted] = useState(false);
+  const cmRef = useRef<CodeMirrorRuntimeHandle | null>(null);
+  const valueRef = useRef(currentValue);
+  const changeCallbackRef = useRef(onValueChange);
+
+  useEffect(() => {
+    valueRef.current = currentValue;
+    cmRef.current?.updateDoc(currentValue);
+  }, [currentValue]);
+
+  useEffect(() => {
+    changeCallbackRef.current = onValueChange;
+  }, [onValueChange]);
+
+  useEffect(() => {
+    cmRef.current?.updateTheme(isDark);
+  }, [isDark]);
+
+  useEffect(() => {
+    cmRef.current?.updateReadOnly(readOnly);
+  }, [readOnly]);
+
+  useEffect(() => {
+    const parent = hostRef.current;
+    if (isJsdomEnvironment() || !parent) {
+      return undefined;
+    }
+
+    let cancelled = false;
+    createCodeMirrorInstance({
+      parent,
+      initialDoc: valueRef.current,
+      language,
+      readOnly,
+      onDocChange: (nextDoc) => {
+        if (nextDoc !== valueRef.current) {
+          valueRef.current = nextDoc;
+          changeCallbackRef.current(nextDoc);
+        }
+      },
+    })
+      .then((instance) => {
+        if (cancelled) {
+          instance.destroy();
+          return;
+        }
+        cmRef.current = instance;
+        setCmMounted(true);
+      })
+      .catch(() => {
+        setCmMounted(false);
+      });
+
+    return () => {
+      cancelled = true;
+      cmRef.current?.destroy();
+      cmRef.current = null;
+      setCmMounted(false);
+    };
+  }, [hostRef, language, readOnly]);
+
+  return cmMounted;
 }
 
 const CodeEditor: React.FC<CodeEditorProps> = ({
@@ -68,202 +314,28 @@ const CodeEditor: React.FC<CodeEditorProps> = ({
   const [internalValue, setInternalValue] = useState(defaultValue);
   const isUncontrolled = value === undefined;
   const currentValue = value ?? internalValue;
-  const [copied, setCopied] = useState(false);
-  const [isDark, setIsDark] = useState(readIsDarkMode);
-  const [cmMounted, setCmMounted] = useState(false);
-
+  const isDark = useDarkColorMode();
+  const { copied, triggerCopy } = useCopyFeedback();
   const hostRef = useRef<HTMLDivElement | null>(null);
-  const cmRef = useRef<CodeMirrorRuntimeHandle | null>(null);
-  const onChangeRef = useRef(onChange);
-  const valueRef = useRef(currentValue);
-  const copiedTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  useEffect(() => {
-    onChangeRef.current = onChange;
-  }, [onChange]);
-
-  useEffect(() => {
-    valueRef.current = currentValue;
-  }, [currentValue]);
-
-  useEffect(() => {
-    if (globalThis.document === undefined || typeof MutationObserver === 'undefined') {
-      return undefined;
-    }
-    const observer = new MutationObserver(() => {
-      setIsDark(readIsDarkMode());
-    });
-    observer.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ['data-color-mode'],
-    });
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
-    return () => {
-      if (copiedTimerRef.current) {
-        clearTimeout(copiedTimerRef.current);
-      }
-    };
-  }, []);
-
-  const handleFallbackChange = useCallback(
-    (event: React.ChangeEvent<HTMLTextAreaElement>) => {
-      const next = event.target.value;
+  const emitChange = useCallback(
+    (next: string) => {
       if (isUncontrolled) {
         setInternalValue(next);
       }
-      onChangeRef.current?.(next);
+      onChange?.(next);
     },
-    [isUncontrolled],
+    [isUncontrolled, onChange],
   );
 
-  useEffect(() => {
-    if (isJsdomEnvironment() || !hostRef.current) {
-      return undefined;
-    }
-
-    let cancelled = false;
-
-    const mountCodeMirror = async () => {
-      try {
-        const [cmState, cmView, cmLanguage, langExt] = await Promise.all([
-          import('@codemirror/state'),
-          import('@codemirror/view'),
-          import('@codemirror/language'),
-          language === 'json'
-            ? import('@codemirror/lang-json').then((mod) => mod.json())
-            : language === 'yaml'
-              ? import('@codemirror/lang-yaml').then((mod) => mod.yaml())
-              : Promise.resolve([]),
-        ]);
-
-        if (cancelled || !hostRef.current) {
-          return;
-        }
-
-        const themeCompartment = new cmState.Compartment();
-        const readOnlyCompartment = new cmState.Compartment();
-
-        const buildTheme = (dark: boolean) =>
-          cmView.EditorView.theme(
-            {
-              '&': {
-                backgroundColor: 'var(--panel-muted)',
-                color: 'var(--text-primary)',
-                fontSize: '13px',
-                height: '100%',
-              },
-              '.cm-scroller': {
-                fontFamily: "'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace",
-                lineHeight: '1.6',
-                overflow: 'auto',
-              },
-              '.cm-gutters': {
-                backgroundColor: 'var(--panel-bg-solid)',
-                color: 'var(--text-tertiary)',
-                borderRight: '1px solid var(--panel-border)',
-              },
-              '.cm-activeLineGutter, .cm-activeLine': {
-                backgroundColor: 'color-mix(in srgb, var(--brand-primary) 6%, transparent)',
-              },
-              '&.cm-focused': {
-                outline: 'none',
-              },
-            },
-            { dark },
-          );
-
-        const state = cmState.EditorState.create({
-          doc: valueRef.current,
-          extensions: [
-            cmView.lineNumbers(),
-            cmView.highlightActiveLineGutter(),
-            cmView.highlightActiveLine(),
-            cmView.EditorView.lineWrapping,
-            cmLanguage.syntaxHighlighting(cmLanguage.defaultHighlightStyle, { fallback: true }),
-            langExt,
-            themeCompartment.of(buildTheme(readIsDarkMode())),
-            readOnlyCompartment.of([
-              cmState.EditorState.readOnly.of(readOnly),
-              cmView.EditorView.editable.of(!readOnly),
-            ]),
-            cmView.EditorView.updateListener.of((update) => {
-              if (!update.docChanged) {
-                return;
-              }
-              const nextDoc = update.state.doc.toString();
-              if (nextDoc !== valueRef.current) {
-                valueRef.current = nextDoc;
-                if (isUncontrolled) {
-                  setInternalValue(nextDoc);
-                }
-                onChangeRef.current?.(nextDoc);
-              }
-            }),
-          ],
-        });
-
-        hostRef.current.innerHTML = '';
-        const view = new cmView.EditorView({
-          state,
-          parent: hostRef.current,
-        });
-
-        cmRef.current = {
-          updateDoc: (nextValue: string) => {
-            const currentDoc = view.state.doc.toString();
-            if (currentDoc !== nextValue) {
-              view.dispatch({
-                changes: { from: 0, to: currentDoc.length, insert: nextValue },
-              });
-            }
-          },
-          updateTheme: (dark: boolean) => {
-            view.dispatch({
-              effects: themeCompartment.reconfigure(buildTheme(dark)),
-            });
-          },
-          updateReadOnly: (nextReadOnly: boolean) => {
-            view.dispatch({
-              effects: readOnlyCompartment.reconfigure([
-                cmState.EditorState.readOnly.of(nextReadOnly),
-                cmView.EditorView.editable.of(!nextReadOnly),
-              ]),
-            });
-          },
-          destroy: () => {
-            view.destroy();
-          },
-        };
-        setCmMounted(true);
-      } catch {
-        setCmMounted(false);
-      }
-    };
-
-    void mountCodeMirror();
-
-    return () => {
-      cancelled = true;
-      cmRef.current?.destroy();
-      cmRef.current = null;
-      setCmMounted(false);
-    };
-  }, [isUncontrolled, language, readOnly]);
-
-  useEffect(() => {
-    cmRef.current?.updateDoc(currentValue);
-  }, [currentValue]);
-
-  useEffect(() => {
-    cmRef.current?.updateTheme(isDark);
-  }, [isDark]);
-
-  useEffect(() => {
-    cmRef.current?.updateReadOnly(readOnly);
-  }, [readOnly]);
+  const cmMounted = useCodeMirrorEditor({
+    hostRef,
+    currentValue,
+    language,
+    readOnly,
+    isDark,
+    onValueChange: emitChange,
+  });
 
   const validation = useMemo(() => {
     if (!validate || language === 'text') {
@@ -272,25 +344,15 @@ const CodeEditor: React.FC<CodeEditorProps> = ({
     return validateCodeSyntax(currentValue, language);
   }, [currentValue, language, validate]);
 
-  const handleCopy = async () => {
-    const ok = await copyTextToClipboard(currentValue);
-    if (ok) {
-      setCopied(true);
-      if (copiedTimerRef.current) {
-        clearTimeout(copiedTimerRef.current);
-      }
-      copiedTimerRef.current = setTimeout(() => setCopied(false), 1800);
-    }
-  };
-
-  const resolvedHeight = typeof height === 'number' ? `${height}px` : height;
-  const resolvedMinHeight = typeof minHeight === 'number' ? `${minHeight}px` : minHeight;
-  const resolvedMaxHeight = typeof maxHeight === 'number' ? `${maxHeight}px` : maxHeight;
-
   const copyLabel = copied
     ? (labels?.copied ?? t('common.codeEditor.copied'))
     : (labels?.copy ?? t('common.codeEditor.copy'));
   const showValidationBadge = validate && language !== 'text' && currentValue.trim().length > 0;
+  const validationText = formatValidationBadgeText(
+    validation,
+    labels?.valid ?? t('common.codeEditor.syntaxValid'),
+    labels?.invalidSyntax ?? t('common.codeEditor.syntaxInvalid'),
+  );
   const resolvedAriaLabel = ariaLabel ?? t('common.codeEditor.ariaLabel');
 
   return (
@@ -304,9 +366,7 @@ const CodeEditor: React.FC<CodeEditorProps> = ({
           <Tag size="small">{language.toUpperCase()}</Tag>
           {showValidationBadge ? (
             <Tag size="small" color={validation.valid ? 'green' : 'red'}>
-              {validation.valid
-                ? (labels?.valid ?? t('common.codeEditor.syntaxValid'))
-                : `${labels?.invalidSyntax ?? t('common.codeEditor.syntaxInvalid')}${validation.detail ? ` (${validation.detail})` : ''}`}
+              {validationText}
             </Tag>
           ) : null}
         </div>
@@ -316,7 +376,7 @@ const CodeEditor: React.FC<CodeEditorProps> = ({
             size="mini"
             icon={copied ? <IconCheck /> : <IconCopy />}
             onClick={() => {
-              void handleCopy();
+              triggerCopy(currentValue).catch(() => undefined);
             }}
           >
             {copyLabel}
@@ -326,9 +386,9 @@ const CodeEditor: React.FC<CodeEditorProps> = ({
       <div
         className="code-editor__surface"
         style={{
-          height: resolvedHeight,
-          minHeight: resolvedMinHeight,
-          maxHeight: resolvedMaxHeight,
+          height: toCssDimension(height),
+          minHeight: toCssDimension(minHeight),
+          maxHeight: toCssDimension(maxHeight),
         }}
       >
         <div
@@ -344,7 +404,7 @@ const CodeEditor: React.FC<CodeEditorProps> = ({
             placeholder={placeholder}
             aria-label={resolvedAriaLabel}
             spellCheck={false}
-            onChange={handleFallbackChange}
+            onChange={(event) => emitChange(event.target.value)}
           />
         ) : null}
       </div>

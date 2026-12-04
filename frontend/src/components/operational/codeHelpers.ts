@@ -14,6 +14,132 @@ export interface DiffRow {
 
 export const DEFAULT_SENSITIVE_KEY_PATTERN = /secret|token|password|credential/i;
 
+function validateJsonSyntax(trimmed: string): CodeValidationResult {
+  try {
+    JSON.parse(trimmed);
+    return { valid: true };
+  } catch (err) {
+    return {
+      valid: false,
+      detail: err instanceof Error ? err.message : undefined,
+    };
+  }
+}
+
+function getLeadingWhitespaceLength(line: string): { length: number; hasTab: boolean } {
+  let index = 0;
+  let hasTab = false;
+  while (index < line.length) {
+    const ch = line[index];
+    if (ch === ' ') {
+      index += 1;
+    } else if (ch === '\t') {
+      hasTab = true;
+      index += 1;
+    } else {
+      break;
+    }
+  }
+  return { length: index, hasTab };
+}
+
+function hasUnclosedYamlQuotes(content: string): boolean {
+  let inSingle = false;
+  let inDouble = false;
+  let escaped = false;
+  for (const ch of content) {
+    if (escaped) {
+      escaped = false;
+      continue;
+    }
+    if (ch === '\\' && inDouble) {
+      escaped = true;
+      continue;
+    }
+    if (ch === "'" && !inDouble) {
+      inSingle = !inSingle;
+    } else if (ch === '"' && !inSingle) {
+      inDouble = !inDouble;
+    } else if (ch === '#' && !inSingle && !inDouble) {
+      break;
+    }
+  }
+  return inSingle || inDouble;
+}
+
+function isYamlMappingLine(content: string): boolean {
+  const colonIdx = content.indexOf(':');
+  if (colonIdx <= 0) {
+    return false;
+  }
+  const afterColon = content[colonIdx + 1];
+  return afterColon === undefined || afterColon === ' ' || afterColon === '\t';
+}
+
+function isYamlBlockScalarHeader(content: string): boolean {
+  const colonIdx = content.indexOf(':');
+  if (colonIdx <= 0) {
+    return false;
+  }
+  const tail = content.slice(colonIdx + 1).trim();
+  if (!tail || (tail[0] !== '|' && tail[0] !== '>')) {
+    return false;
+  }
+  return /^[|>][+-]?\d*$/.test(tail);
+}
+
+function isYamlStructuralLine(content: string): boolean {
+  if (content === '-' || content.startsWith('- ')) {
+    return true;
+  }
+  if (isYamlMappingLine(content)) {
+    return true;
+  }
+  const first = content[0];
+  return first === '{' || first === '[' || first === '}' || first === ']';
+}
+
+function validateYamlSyntax(source: string): CodeValidationResult {
+  const lines = source.split(/\r?\n/);
+  let blockScalarIndent: number | null = null;
+
+  for (let index = 0; index < lines.length; index += 1) {
+    const rawLine = lines[index];
+    const content = rawLine.trim();
+    if (!content || content.startsWith('#')) {
+      continue;
+    }
+
+    const leading = getLeadingWhitespaceLength(rawLine);
+    if (leading.hasTab) {
+      return { valid: false, detail: `L${index + 1}` };
+    }
+
+    if (blockScalarIndent !== null) {
+      if (leading.length > blockScalarIndent) {
+        continue;
+      }
+      blockScalarIndent = null;
+    }
+
+    if (content === '---' || content === '...') {
+      continue;
+    }
+    if (isYamlBlockScalarHeader(content)) {
+      blockScalarIndent = leading.length;
+      continue;
+    }
+    if (hasUnclosedYamlQuotes(content)) {
+      return { valid: false, detail: `L${index + 1}` };
+    }
+    if (leading.length === 0 && lines.length > 1 && !isYamlStructuralLine(content)) {
+      return { valid: false, detail: `L${index + 1}` };
+    }
+  }
+
+  return { valid: true };
+}
+
 export function validateCodeSyntax(
   source: string,
   language: CodeEditorLanguage,
@@ -22,91 +148,94 @@ export function validateCodeSyntax(
   if (!trimmed || language === 'text') {
     return { valid: true };
   }
-
   if (language === 'json') {
-    try {
-      JSON.parse(trimmed);
-      return { valid: true };
-    } catch (err) {
-      return {
-        valid: false,
-        detail: err instanceof Error ? err.message : undefined,
-      };
-    }
+    return validateJsonSyntax(trimmed);
   }
+  return validateYamlSyntax(source);
+}
 
-  // Lightweight YAML structural check without bundling a runtime YAML parser.
-  const lines = source.split(/\r?\n/);
-  let inBlockScalar = false;
-  let blockScalarIndent = 0;
+function isWhitespaceChar(ch: string | undefined): boolean {
+  return ch === ' ' || ch === '\t';
+}
 
-  for (let index = 0; index < lines.length; index += 1) {
-    const rawLine = lines[index];
-    if (!rawLine.trim() || rawLine.trim().startsWith('#')) {
-      continue;
-    }
-
-    const leadingWhitespace = /^([ \t]*)/.exec(rawLine)?.[1] ?? '';
-    if (leadingWhitespace.includes('\t')) {
-      return { valid: false, detail: `L${index + 1}` };
-    }
-
-    const indent = leadingWhitespace.length;
-    if (inBlockScalar) {
-      if (indent > blockScalarIndent) {
-        continue;
-      }
-      inBlockScalar = false;
-    }
-
-    const content = rawLine.trim();
-    if (content === '---' || content === '...') {
-      continue;
-    }
-
-    if (/:\s*[|>][+-]?\d*$/.test(content)) {
-      inBlockScalar = true;
-      blockScalarIndent = indent;
-      continue;
-    }
-
-    let inSingle = false;
-    let inDouble = false;
-    let escaped = false;
-    for (const ch of content) {
-      if (escaped) {
-        escaped = false;
-        continue;
-      }
-      if (ch === '\\' && inDouble) {
-        escaped = true;
-        continue;
-      }
-      if (ch === "'" && !inDouble) {
-        inSingle = !inSingle;
-      } else if (ch === '"' && !inSingle) {
-        inDouble = !inDouble;
-      } else if (ch === '#' && !inSingle && !inDouble) {
-        break;
-      }
-    }
-    if (inSingle || inDouble) {
-      return { valid: false, detail: `L${index + 1}` };
-    }
-
-    const isList = content.startsWith('- ') || content === '-';
-    const isMapping = /^[^:]+:(?:\s|$)/.test(content);
-    const isFlow =
-      content.startsWith('{') ||
-      content.startsWith('[') ||
-      content.startsWith('}') ||
-      content.startsWith(']');
-    if (!isList && !isMapping && !isFlow && indent === 0 && lines.length > 1) {
-      return { valid: false, detail: `L${index + 1}` };
-    }
+function skipInlineSpaces(line: string, start: number): number {
+  let pos = start;
+  while (pos < line.length && isWhitespaceChar(line[pos])) {
+    pos += 1;
   }
+  return pos;
+}
 
-  return { valid: true };
+function isKeyChar(ch: string): boolean {
+  const code = ch.charCodeAt(0);
+  const isUpper = code >= 65 && code <= 90;
+  const isLower = code >= 97 && code <= 122;
+  const isDigit = code >= 48 && code <= 57;
+  return isUpper || isLower || isDigit || ch === '_' || ch === '.' || ch === '-';
+}
+
+function maskJsonSensitiveLine(line: string, pattern: RegExp, maskedToken: string): string | null {
+  const start = skipInlineSpaces(line, 0);
+  if (line[start] !== '"') {
+    return null;
+  }
+  const endQuote = line.indexOf('"', start + 1);
+  if (endQuote <= start + 1) {
+    return null;
+  }
+  const key = line.slice(start + 1, endQuote);
+  if (!pattern.test(key)) {
+    return null;
+  }
+  const colonPos = skipInlineSpaces(line, endQuote + 1);
+  if (line[colonPos] !== ':') {
+    return null;
+  }
+  const valStart = skipInlineSpaces(line, colonPos + 1);
+  const rawTail = line.slice(valStart);
+  const trimmedEnd = rawTail.trimEnd();
+  const trailingSpaces = rawTail.slice(trimmedEnd.length);
+  const hasComma = trimmedEnd.endsWith(',');
+  const val = (hasComma ? trimmedEnd.slice(0, -1) : trimmedEnd).trim();
+  if (!val || val === '{' || val === '[' || val === 'null') {
+    return null;
+  }
+  const suffix = hasComma ? `,${trailingSpaces}` : trailingSpaces;
+  return `${line.slice(0, valStart)}"${maskedToken}"${suffix}`;
+}
+
+function maskKvSensitiveLine(line: string, pattern: RegExp, maskedToken: string): string | null {
+  const start = skipInlineSpaces(line, 0);
+  let keyEnd = start;
+  while (keyEnd < line.length && isKeyChar(line[keyEnd])) {
+    keyEnd += 1;
+  }
+  if (keyEnd === start) {
+    return null;
+  }
+  const key = line.slice(start, keyEnd);
+  if (!pattern.test(key)) {
+    return null;
+  }
+  const sepPos = skipInlineSpaces(line, keyEnd);
+  const sep = line[sepPos];
+  if (sep !== ':' && sep !== '=') {
+    return null;
+  }
+  const valStart = skipInlineSpaces(line, sepPos + 1);
+  const val = line.slice(valStart).trim();
+  if (!val || val === '{' || val === '[' || val === '|' || val === '>') {
+    return null;
+  }
+  return `${line.slice(0, valStart)}${maskedToken}`;
+}
+
+function maskSensitiveLine(line: string, pattern: RegExp, maskedToken: string): string {
+  return (
+    maskJsonSensitiveLine(line, pattern, maskedToken) ??
+    maskKvSensitiveLine(line, pattern, maskedToken) ??
+    line
+  );
 }
 
 export function maskSensitiveText(
@@ -119,62 +248,48 @@ export function maskSensitiveText(
   }
   return source
     .split(/\r?\n/)
-    .map((line) => {
-      const jsonMatch = /^(\s*"([^"]+)"\s*:\s*)(.+?)(,?\s*)$/.exec(line);
-      if (jsonMatch && pattern.test(jsonMatch[2])) {
-        const val = jsonMatch[3].trim();
-        if (val !== '{' && val !== '[' && val !== 'null') {
-          return `${jsonMatch[1]}"${maskedToken}"${jsonMatch[4]}`;
-        }
-      }
-      const kvMatch = /^(\s*([A-Za-z0-9_.-]+)\s*[:=]\s*)(.+)$/.exec(line);
-      if (kvMatch && pattern.test(kvMatch[2])) {
-        const val = kvMatch[3].trim();
-        if (val && val !== '{' && val !== '[' && val !== '|' && val !== '>') {
-          return `${kvMatch[1]}${maskedToken}`;
-        }
-      }
-      return line;
-    })
+    .map((line) => maskSensitiveLine(line, pattern, maskedToken))
     .join('\n');
 }
 
-export function computeLineDiff(original: string, modified: string): DiffRow[] {
-  const left = original === '' ? [] : original.split(/\r?\n/);
-  const right = modified === '' ? [] : modified.split(/\r?\n/);
+function computePositionalDiff(left: string[], right: string[]): DiffRow[] {
+  const rows: DiffRow[] = [];
+  const max = Math.max(left.length, right.length);
+  for (let i = 0; i < max; i += 1) {
+    const hasLeft = i < left.length;
+    const hasRight = i < right.length;
+    if (hasLeft && hasRight && left[i] === right[i]) {
+      rows.push({ kind: 'unchanged', originalLine: i + 1, modifiedLine: i + 1, text: left[i] });
+      continue;
+    }
+    if (hasLeft) {
+      rows.push({ kind: 'removed', originalLine: i + 1, text: left[i] });
+    }
+    if (hasRight) {
+      rows.push({ kind: 'added', modifiedLine: i + 1, text: right[i] });
+    }
+  }
+  return rows;
+}
+
+function buildLcsTable(left: string[], right: string[]): number[][] {
   const m = left.length;
   const n = right.length;
-
-  if (m * n > 250_000) {
-    const rows: DiffRow[] = [];
-    const max = Math.max(m, n);
-    for (let i = 0; i < max; i += 1) {
-      if (i < m && i < n && left[i] === right[i]) {
-        rows.push({ kind: 'unchanged', originalLine: i + 1, modifiedLine: i + 1, text: left[i] });
-      } else {
-        if (i < m) {
-          rows.push({ kind: 'removed', originalLine: i + 1, text: left[i] });
-        }
-        if (i < n) {
-          rows.push({ kind: 'added', modifiedLine: i + 1, text: right[i] });
-        }
-      }
-    }
-    return rows;
-  }
-
-  const dp: number[][] = Array.from({ length: m + 1 }, () => Array<number>(n + 1).fill(0));
+  const dp: number[][] = Array.from({ length: m + 1 }, () => new Array<number>(n + 1).fill(0));
   for (let i = m - 1; i >= 0; i -= 1) {
     for (let j = n - 1; j >= 0; j -= 1) {
       dp[i][j] =
         left[i] === right[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
     }
   }
+  return dp;
+}
 
+function backtrackLcsDiff(left: string[], right: string[], dp: number[][]): DiffRow[] {
   const rows: DiffRow[] = [];
   let i = 0;
   let j = 0;
-  while (i < m && j < n) {
+  while (i < left.length && j < right.length) {
     if (left[i] === right[j]) {
       rows.push({ kind: 'unchanged', originalLine: i + 1, modifiedLine: j + 1, text: left[i] });
       i += 1;
@@ -187,15 +302,24 @@ export function computeLineDiff(original: string, modified: string): DiffRow[] {
       j += 1;
     }
   }
-  while (i < m) {
+  while (i < left.length) {
     rows.push({ kind: 'removed', originalLine: i + 1, text: left[i] });
     i += 1;
   }
-  while (j < n) {
+  while (j < right.length) {
     rows.push({ kind: 'added', modifiedLine: j + 1, text: right[j] });
     j += 1;
   }
   return rows;
+}
+
+export function computeLineDiff(original: string, modified: string): DiffRow[] {
+  const left = original === '' ? [] : original.split(/\r?\n/);
+  const right = modified === '' ? [] : modified.split(/\r?\n/);
+  if (left.length * right.length > 250_000) {
+    return computePositionalDiff(left, right);
+  }
+  return backtrackLcsDiff(left, right, buildLcsTable(left, right));
 }
 
 export function formatExecutionDuration(durationMs: number): string {
@@ -221,51 +345,30 @@ export function formatExecutionDuration(durationMs: number): string {
 let fallbackIdCounter = 0;
 
 export function generateConditionNodeId(): string {
-  if (
-    typeof globalThis.crypto !== 'undefined' &&
-    typeof globalThis.crypto.randomUUID === 'function'
-  ) {
-    return globalThis.crypto.randomUUID();
+  const cryptoApi = globalThis.crypto;
+  if (cryptoApi !== undefined && typeof cryptoApi.randomUUID === 'function') {
+    return cryptoApi.randomUUID();
   }
-  if (
-    typeof globalThis.crypto !== 'undefined' &&
-    typeof globalThis.crypto.getRandomValues === 'function'
-  ) {
+  if (cryptoApi !== undefined && typeof cryptoApi.getRandomValues === 'function') {
     const bytes = new Uint8Array(16);
-    globalThis.crypto.getRandomValues(bytes);
+    cryptoApi.getRandomValues(bytes);
     bytes[6] = (bytes[6] & 0x0f) | 0x40;
     bytes[8] = (bytes[8] & 0x3f) | 0x80;
     const hex = Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
     return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
   }
   fallbackIdCounter += 1;
-  return `cond-${Date.now().toString(36)}-${fallbackIdCounter}-${Math.random().toString(36).slice(2, 10)}`;
+  return `cond-${Date.now().toString(36)}-${fallbackIdCounter}`;
 }
 
 export async function copyTextToClipboard(text: string): Promise<boolean> {
-  try {
-    if (globalThis.navigator?.clipboard?.writeText) {
-      await globalThis.navigator.clipboard.writeText(text);
-      return true;
-    }
-  } catch {
-    // Fall through to legacy textarea copy.
-  }
-
-  if (globalThis.document === undefined) {
+  if (!globalThis.navigator?.clipboard?.writeText) {
     return false;
   }
-  const textarea = document.createElement('textarea');
-  textarea.value = text;
-  textarea.style.position = 'fixed';
-  textarea.style.opacity = '0';
-  document.body.appendChild(textarea);
-  textarea.select();
   try {
-    return document.execCommand('copy');
+    await globalThis.navigator.clipboard.writeText(text);
+    return true;
   } catch {
     return false;
-  } finally {
-    textarea.remove();
   }
 }

@@ -11,8 +11,8 @@ interface LayoutBreadcrumbProps {
 }
 
 function resolveNavigableBreadcrumbPath(path: string, homePath: string): string | null {
-  const trimmed = path.trim();
-  if (!trimmed || !trimmed.startsWith('/')) {
+  const trimmed = path?.trim();
+  if (!trimmed?.startsWith('/')) {
     return null;
   }
   if (trimmed === '/') {

@@ -99,7 +99,6 @@ import {
   type ShellLayoutMode,
 } from '../shellState';
 import {
-  getCommandPaletteRegistryVersion,
   getRegisteredCommandPaletteProviders,
   subscribeCommandPaletteProviders,
   type CommandPaletteItem,
@@ -1007,35 +1006,41 @@ function CommandResults({
   if (items.length === 0) {
     return <Empty description={t('app.command.empty')} />;
   }
-  return items.map((item, index) => {
-    const previousItem = items[index - 1];
-    const showSection = previousItem?.section !== item.section;
-    const isActive = index === activeIndex;
-    return (
-      <React.Fragment key={item.key}>
-        {showSection ? <div className="app-command__section">{item.section}</div> : null}
-        <button
-          type="button"
-          role="option"
-          aria-selected={isActive}
-          className={[
-            'app-command__item',
-            isActive ? 'app-command__item--active' : '',
-          ]
-            .filter(Boolean)
-            .join(' ')}
-          onMouseEnter={() => onHoverIndex(index)}
-          onClick={() => onExecute(item)}
-        >
-          <span className="app-command__item-icon">{item.icon}</span>
-          <span className="app-command__item-copy">
-            <span className="app-command__item-title">{item.title}</span>
-            <span className="app-command__item-subtitle">{item.subtitle}</span>
-          </span>
-        </button>
-      </React.Fragment>
-    );
-  });
+  return (
+    <ul className="app-command__list" aria-label={t('app.command.title')}>
+      {items.map((item, index) => {
+        const previousItem = items[index - 1];
+        const showSection = previousItem?.section !== item.section;
+        const isActive = index === activeIndex;
+        return (
+          <React.Fragment key={item.key}>
+            {showSection ? <li className="app-command__section">{item.section}</li> : null}
+            <li className="app-command__list-item">
+              <button
+                type="button"
+                aria-current={isActive ? 'true' : undefined}
+                data-active={isActive ? 'true' : undefined}
+                className={[
+                  'app-command__item',
+                  isActive ? 'app-command__item--active' : '',
+                ]
+                  .filter(Boolean)
+                  .join(' ')}
+                onMouseEnter={() => onHoverIndex(index)}
+                onClick={() => onExecute(item)}
+              >
+                <span className="app-command__item-icon">{item.icon}</span>
+                <span className="app-command__item-copy">
+                  <span className="app-command__item-title">{item.title}</span>
+                  <span className="app-command__item-subtitle">{item.subtitle}</span>
+                </span>
+              </button>
+            </li>
+          </React.Fragment>
+        );
+      })}
+    </ul>
+  );
 }
 
 interface BaseLayoutProps {
@@ -1055,9 +1060,9 @@ const BaseLayout: React.FC<BaseLayoutProps> = ({ homePath = getShellHomePath() }
   const [userMenuVisible, setUserMenuVisible] = useState(false);
   const [commandQuery, setCommandQuery] = useState('');
   const [commandActiveIndex, setCommandActiveIndex] = useState(0);
-  const commandRegistryVersion = useSyncExternalStore(
+  const externalCommandProviders = useSyncExternalStore(
     subscribeCommandPaletteProviders,
-    getCommandPaletteRegistryVersion,
+    getRegisteredCommandPaletteProviders,
   );
   const [noticeSummary, setNoticeSummary] = useState<DashboardSummary | null>(null);
   const [noticeLoading, setNoticeLoading] = useState(false);
@@ -1459,7 +1464,6 @@ const BaseLayout: React.FC<BaseLayoutProps> = ({ homePath = getShellHomePath() }
   };
 
   const commandItems = useMemo<CommandSearchItem[]>(() => {
-    void commandRegistryVersion;
     const items = buildCommandItems({
       canAccessDashboard,
       homePath,
@@ -1483,8 +1487,7 @@ const BaseLayout: React.FC<BaseLayoutProps> = ({ homePath = getShellHomePath() }
       });
     });
 
-    const externalProviders = getRegisteredCommandPaletteProviders();
-    externalProviders.forEach((provider) => {
+    externalCommandProviders.forEach((provider) => {
       try {
         const provided = provider({ query: commandQuery, navigate, t });
         if (Array.isArray(provided)) {
@@ -1499,7 +1502,7 @@ const BaseLayout: React.FC<BaseLayoutProps> = ({ homePath = getShellHomePath() }
   }, [
     canAccessDashboard,
     commandQuery,
-    commandRegistryVersion,
+    externalCommandProviders,
     handleGoProfile,
     handleGoSecurity,
     homePath,
@@ -2138,7 +2141,7 @@ const BaseLayout: React.FC<BaseLayoutProps> = ({ homePath = getShellHomePath() }
             }
           }}
         />
-        <div className="app-command__results" role="listbox" aria-label={t('app.command.title')}>
+        <div className="app-command__results">
           <CommandResults
             items={filteredCommandItems}
             activeIndex={safeCommandActiveIndex}

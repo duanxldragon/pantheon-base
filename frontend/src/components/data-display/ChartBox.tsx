@@ -32,27 +32,25 @@ type EChartsRuntime = typeof import('echarts/core');
 let echartsRuntimePromise: Promise<EChartsRuntime> | null = null;
 
 async function loadEChartsRuntime(): Promise<EChartsRuntime> {
-  if (!echartsRuntimePromise) {
-    echartsRuntimePromise = Promise.all([
-      import('echarts/core'),
-      import('echarts/charts'),
-      import('echarts/components'),
-      import('echarts/renderers'),
-    ]).then(([echartsCore, charts, components, renderers]) => {
-      echartsCore.use([
-        charts.LineChart,
-        charts.BarChart,
-        charts.PieChart,
-        charts.GaugeChart,
-        components.GridComponent,
-        components.TooltipComponent,
-        components.LegendComponent,
-        components.DataZoomComponent,
-        renderers.CanvasRenderer,
-      ]);
-      return echartsCore;
-    });
-  }
+  echartsRuntimePromise ??= Promise.all([
+    import('echarts/core'),
+    import('echarts/charts'),
+    import('echarts/components'),
+    import('echarts/renderers'),
+  ]).then(([echartsCore, charts, components, renderers]) => {
+    echartsCore.use([
+      charts.LineChart,
+      charts.BarChart,
+      charts.PieChart,
+      charts.GaugeChart,
+      components.GridComponent,
+      components.TooltipComponent,
+      components.LegendComponent,
+      components.DataZoomComponent,
+      renderers.CanvasRenderer,
+    ]);
+    return echartsCore;
+  });
   return echartsRuntimePromise;
 }
 
@@ -269,20 +267,20 @@ const ChartBox: React.FC<ChartBoxProps> = ({
         </div>
       ) : null}
       {hasChartData ? (
-        <>
+        <figure
+          className="chart-box__figure"
+          aria-label={resolvedAriaLabel}
+          aria-describedby={summaryId}
+        >
           <div
             ref={containerRef}
             className="chart-box__canvas"
             style={{ height: resolvedHeight }}
-            role="img"
-            tabIndex={0}
-            aria-label={resolvedAriaLabel}
-            aria-describedby={summaryId}
           />
-          <div id={summaryId} className="chart-box__sr-only">
+          <figcaption id={summaryId} className="chart-box__sr-only">
             {resolvedSummary}
-          </div>
-        </>
+          </figcaption>
+        </figure>
       ) : null}
     </div>
   );

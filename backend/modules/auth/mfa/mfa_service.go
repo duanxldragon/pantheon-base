@@ -146,6 +146,26 @@ func (s *Service) CreateChallengeForTenant(currentUser *UserRecord, tenantID uin
 }
 
 // VerifyChallenge verifies a TOTP code and creates a session on success.
+func (s *Service) verifyChallengeCode(ctx context.Context, challenge *SystemAuthMFAChallenge, secret, code string, now time.Time) error {
+	validCode := ValidateTOTPCode(secret, code, now)
+	if !validCode && challenge.SetupRequired == 0 {
+		consumed, rErr := s.consumeRecoveryCode(ctx, challenge.UserID, code, now)
+		validCode = rErr == nil && consumed
+	}
+	if !validCode {
+		if recordChallengeFailure(challenge.ChallengeID) {
+			_ = s.db.WithContext(ctx).Model(&SystemAuthMFAChallenge{}).
+				Where("id = ? AND consumed_at IS NULL", challenge.ID).
+				Update("consumed_at", &now).Error
+			clearChallengeFailures(challenge.ChallengeID)
+			return errors.New("auth.mfa.challenge_locked")
+		}
+		return errors.New("auth.mfa.code_invalid")
+	}
+	clearChallengeFailures(challenge.ChallengeID)
+	return nil
+}
+
 func (s *Service) VerifyChallenge(req *MFAVerifyReq, ip, userAgent string) (*MFAVerifyResult, error) {
 	return s.VerifyChallengeWithContext(context.Background(), req, ip, userAgent)
 }
@@ -177,23 +197,9 @@ func (s *Service) VerifyChallengeWithContext(ctx context.Context, req *MFAVerify
 	if err != nil {
 		return nil, err
 	}
-	validCode := ValidateTOTPCode(secret, req.Code, now)
-	if !validCode && challenge.SetupRequired == 0 {
-		if consumed, rErr := s.consumeRecoveryCode(ctx, challenge.UserID, req.Code, now); rErr == nil && consumed {
-			validCode = true
-		}
+	if err := s.verifyChallengeCode(ctx, challenge, secret, req.Code, now); err != nil {
+		return nil, err
 	}
-	if !validCode {
-		if recordChallengeFailure(challenge.ChallengeID) {
-			_ = s.db.WithContext(ctx).Model(&SystemAuthMFAChallenge{}).
-				Where("id = ? AND consumed_at IS NULL", challenge.ID).
-				Update("consumed_at", &now).Error
-			clearChallengeFailures(challenge.ChallengeID)
-			return nil, errors.New("auth.mfa.challenge_locked")
-		}
-		return nil, errors.New("auth.mfa.code_invalid")
-	}
-	clearChallengeFailures(challenge.ChallengeID)
 
 	currentUser, err := s.identity.LoadUserByID(challenge.UserID)
 	if err != nil {

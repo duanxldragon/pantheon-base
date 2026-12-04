@@ -22,9 +22,11 @@ export type CommandPaletteProvider = (ctx: CommandPaletteContext) => CommandPale
 const providers = new Map<string, CommandPaletteProvider>();
 const listeners = new Set<() => void>();
 let snapshotVersion = 0;
+let cachedProviders: CommandPaletteProvider[] = [];
 
 function emitChange() {
   snapshotVersion += 1;
+  cachedProviders = [...providers.values()];
   listeners.forEach((listener) => listener());
 }
 
@@ -51,7 +53,7 @@ export function registerCommandPaletteProvider(
 }
 
 export function getRegisteredCommandPaletteProviders(): CommandPaletteProvider[] {
-  return [...providers.values()];
+  return cachedProviders;
 }
 
 export function subscribeCommandPaletteProviders(listener: () => void): () => void {

@@ -19,6 +19,11 @@ import (
 	"gorm.io/gorm"
 )
 
+const (
+	errParamInvalid = "param.invalid"
+	orderIDDesc     = "id desc"
+)
+
 // SystemNotification represents an in-app notification or system announcement.
 type SystemNotification struct {
 	ID          uint64     `gorm:"primaryKey;autoIncrement;column:id" json:"id"`
@@ -164,7 +169,7 @@ func (s *Service) CreateNotification(actorID uint64, req *CreateNotificationReq)
 		return nil, common.ErrDatabaseNotInitialized
 	}
 	if req == nil || strings.TrimSpace(req.Title) == "" || strings.TrimSpace(req.Content) == "" {
-		return nil, common.NewBadRequest("param.invalid")
+		return nil, common.NewBadRequest(errParamInvalid)
 	}
 	category := strings.TrimSpace(req.Category)
 	if category == "" {
@@ -207,7 +212,7 @@ func (s *Service) ListNotifications(userID uint64, unreadOnly bool, limit int) (
 		q = q.Where("read_at IS NULL")
 	}
 	var items []SystemNotification
-	if err := q.Order("id desc").Limit(limit).Find(&items).Error; err != nil {
+	if err := q.Order(orderIDDesc).Limit(limit).Find(&items).Error; err != nil {
 		return nil, 0, err
 	}
 	return items, unreadCount, nil
@@ -254,7 +259,7 @@ func (s *Service) RegisterFileAsset(ownerID uint64, req *RegisterFileAssetReq) (
 		return nil, common.ErrDatabaseNotInitialized
 	}
 	if req == nil || strings.TrimSpace(req.FileName) == "" || strings.TrimSpace(req.ObjectKey) == "" {
-		return nil, common.NewBadRequest("param.invalid")
+		return nil, common.NewBadRequest(errParamInvalid)
 	}
 	driver := strings.TrimSpace(req.StorageDriver)
 	if driver == "" {
@@ -299,7 +304,7 @@ func (s *Service) ListFileAssets(keyword string, page, pageSize int) ([]SystemFi
 	var totalBytes int64
 	_ = q.Session(&gorm.Session{}).Select("COALESCE(SUM(size_bytes), 0)").Scan(&totalBytes).Error
 	var items []SystemFileAsset
-	if err := q.Order("id desc").Offset((page - 1) * pageSize).Limit(pageSize).Find(&items).Error; err != nil {
+	if err := q.Order(orderIDDesc).Offset((page - 1) * pageSize).Limit(pageSize).Find(&items).Error; err != nil {
 		return nil, 0, 0, err
 	}
 	return items, total, totalBytes, nil
@@ -341,7 +346,7 @@ func (s *Service) CreateAPIKey(userID uint64, req *CreateAPIKeyReq) (*CreateAPIK
 		return nil, common.ErrDatabaseNotInitialized
 	}
 	if req == nil || strings.TrimSpace(req.Name) == "" {
-		return nil, common.NewBadRequest("param.invalid")
+		return nil, common.NewBadRequest(errParamInvalid)
 	}
 	var raw [24]byte
 	if _, err := rand.Read(raw[:]); err != nil {
@@ -380,7 +385,7 @@ func (s *Service) ListAPIKeys(userID uint64) ([]SystemAPIKey, error) {
 		return nil, common.ErrDatabaseNotInitialized
 	}
 	var items []SystemAPIKey
-	err := s.Scoped(s.db.Model(&SystemAPIKey{})).Where("user_id = ?", userID).Order("id desc").Find(&items).Error
+	err := s.Scoped(s.db.Model(&SystemAPIKey{})).Where("user_id = ?", userID).Order(orderIDDesc).Find(&items).Error
 	return items, err
 }
 
@@ -445,7 +450,7 @@ func (s *Service) CreateScheduledJob(req *UpsertScheduledJobReq) (*SystemSchedul
 		return nil, common.ErrDatabaseNotInitialized
 	}
 	if req == nil || strings.TrimSpace(req.Name) == "" || strings.TrimSpace(req.CronExpr) == "" || strings.TrimSpace(req.HandlerKey) == "" {
-		return nil, common.NewBadRequest("param.invalid")
+		return nil, common.NewBadRequest(errParamInvalid)
 	}
 	enabled := common.StatusEnabled
 	if req.Enabled != nil {
@@ -475,7 +480,7 @@ func (s *Service) ListScheduledJobs() ([]SystemScheduledJob, error) {
 		return nil, common.ErrDatabaseNotInitialized
 	}
 	var items []SystemScheduledJob
-	err := s.Scoped(s.db.Model(&SystemScheduledJob{})).Order("id desc").Find(&items).Error
+	err := s.Scoped(s.db.Model(&SystemScheduledJob{})).Order(orderIDDesc).Find(&items).Error
 	return items, err
 }
 
@@ -524,7 +529,7 @@ func (s *Service) ListScheduledJobLogs(jobID uint64, limit int) ([]SystemSchedul
 		limit = 20
 	}
 	var items []SystemScheduledJobLog
-	err := s.Scoped(s.db.Model(&SystemScheduledJobLog{})).Where("job_id = ?", jobID).Order("id desc").Limit(limit).Find(&items).Error
+	err := s.Scoped(s.db.Model(&SystemScheduledJobLog{})).Where("job_id = ?", jobID).Order(orderIDDesc).Limit(limit).Find(&items).Error
 	return items, err
 }
 

@@ -96,8 +96,8 @@ type DashboardSection struct {
 	Items          []DashboardSectionItem `json:"items,omitempty"`
 }
 
-// DashboardBusinessTodo represents a business-owned operational todo item
-// surfaced alongside platform governance todos.
+// DashboardBusinessTodo represents a business-owned operational action item
+// surfaced alongside platform governance action items.
 type DashboardBusinessTodo struct {
 	TaskKey       string            `json:"taskKey"`
 	Domain        string            `json:"domain"`

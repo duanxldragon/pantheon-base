@@ -6,6 +6,7 @@ import {
   DEFAULT_SENSITIVE_KEY_PATTERN,
   maskSensitiveText,
   type CodeEditorLanguage,
+  type DiffRow,
 } from './codeHelpers';
 import './operational.css';
 
@@ -43,6 +44,100 @@ function isJsdomEnvironment() {
 
 function readIsDarkMode() {
   return globalThis.document !== undefined && document.documentElement.dataset.colorMode === 'dark';
+}
+
+async function loadCodeMirrorLanguageExtension(language: CodeEditorLanguage) {
+  if (language === 'json') {
+    const mod = await import('@codemirror/lang-json');
+    return mod.json();
+  }
+  if (language === 'yaml') {
+    const mod = await import('@codemirror/lang-yaml');
+    return mod.yaml();
+  }
+  return [];
+}
+
+function getDiffLinePrefix(kind: DiffRow['kind']): string {
+  if (kind === 'added') {
+    return '+';
+  }
+  if (kind === 'removed') {
+    return '-';
+  }
+  return ' ';
+}
+
+function DiffFallbackView({
+  rows,
+  mode,
+  noChangesLabel,
+  unifiedLabel,
+  splitLabel,
+  originalLabel,
+  modifiedLabel,
+}: Readonly<{
+  rows: DiffRow[];
+  mode: CodeDiffMode;
+  noChangesLabel: string;
+  unifiedLabel: string;
+  splitLabel: string;
+  originalLabel: string;
+  modifiedLabel: string;
+}>) {
+  if (rows.length === 0) {
+    return <div className="operational-primitive__state">{noChangesLabel}</div>;
+  }
+
+  if (mode === 'split') {
+    return (
+      <section className="code-diff-viewer__split" aria-label={splitLabel}>
+        <div className="code-diff-viewer__split-header">
+          <span>{originalLabel}</span>
+          <span>{modifiedLabel}</span>
+        </div>
+        {rows.map((row, idx) => (
+          <div
+            key={`${row.kind}-${row.originalLine ?? 'x'}-${row.modifiedLine ?? 'y'}-${idx}`}
+            className={`code-diff-viewer__split-row code-diff-viewer__row--${row.kind}`}
+          >
+            <div className="code-diff-viewer__split-cell">
+              <span className="code-diff-viewer__lineno">
+                {row.kind !== 'added' ? (row.originalLine ?? '') : ''}
+              </span>
+              <span className="code-diff-viewer__text">
+                {row.kind !== 'added' ? row.text : ''}
+              </span>
+            </div>
+            <div className="code-diff-viewer__split-cell">
+              <span className="code-diff-viewer__lineno">
+                {row.kind !== 'removed' ? (row.modifiedLine ?? '') : ''}
+              </span>
+              <span className="code-diff-viewer__text">
+                {row.kind !== 'removed' ? row.text : ''}
+              </span>
+            </div>
+          </div>
+        ))}
+      </section>
+    );
+  }
+
+  return (
+    <section className="code-diff-viewer__unified" aria-label={unifiedLabel}>
+      {rows.map((row, idx) => (
+        <div
+          key={`${row.kind}-${row.originalLine ?? 'x'}-${row.modifiedLine ?? 'y'}-${idx}`}
+          className={`code-diff-viewer__row code-diff-viewer__row--${row.kind}`}
+        >
+          <span className="code-diff-viewer__lineno">{row.originalLine ?? ''}</span>
+          <span className="code-diff-viewer__lineno">{row.modifiedLine ?? ''}</span>
+          <span className="code-diff-viewer__prefix">{getDiffLinePrefix(row.kind)}</span>
+          <span className="code-diff-viewer__text">{row.text}</span>
+        </div>
+      ))}
+    </section>
+  );
 }
 
 const CodeDiffViewer: React.FC<CodeDiffViewerProps> = ({
@@ -127,11 +222,7 @@ const CodeDiffViewer: React.FC<CodeDiffViewerProps> = ({
           import('@codemirror/view'),
           import('@codemirror/language'),
           import('@codemirror/merge'),
-          language === 'json'
-            ? import('@codemirror/lang-json').then((mod) => mod.json())
-            : language === 'yaml'
-              ? import('@codemirror/lang-yaml').then((mod) => mod.yaml())
-              : Promise.resolve([]),
+          loadCodeMirrorLanguageExtension(language),
         ]);
 
         if (cancelled || !cmHostRef.current) {
@@ -201,7 +292,7 @@ const CodeDiffViewer: React.FC<CodeDiffViewerProps> = ({
       }
     };
 
-    void mountMergeView();
+    mountMergeView().catch(() => undefined);
 
     return () => {
       cancelled = true;
@@ -287,56 +378,15 @@ const CodeDiffViewer: React.FC<CodeDiffViewerProps> = ({
           style={{ display: showCmHost ? 'block' : 'none' }}
         />
         {!showCmHost ? (
-          visibleRows.length === 0 ? (
-            <div className="operational-primitive__state">{noChangesLabel}</div>
-          ) : activeMode === 'split' ? (
-            <div className="code-diff-viewer__split" role="region" aria-label={splitLabel}>
-              <div className="code-diff-viewer__split-header">
-                <span>{originalLabel}</span>
-                <span>{modifiedLabel}</span>
-              </div>
-              {visibleRows.map((row, idx) => (
-                <div
-                  key={`${row.kind}-${row.originalLine ?? 'x'}-${row.modifiedLine ?? 'y'}-${idx}`}
-                  className={`code-diff-viewer__split-row code-diff-viewer__row--${row.kind}`}
-                >
-                  <div className="code-diff-viewer__split-cell">
-                    <span className="code-diff-viewer__lineno">
-                      {row.kind !== 'added' ? (row.originalLine ?? '') : ''}
-                    </span>
-                    <span className="code-diff-viewer__text">
-                      {row.kind !== 'added' ? row.text : ''}
-                    </span>
-                  </div>
-                  <div className="code-diff-viewer__split-cell">
-                    <span className="code-diff-viewer__lineno">
-                      {row.kind !== 'removed' ? (row.modifiedLine ?? '') : ''}
-                    </span>
-                    <span className="code-diff-viewer__text">
-                      {row.kind !== 'removed' ? row.text : ''}
-                    </span>
-                  </div>
-                </div>
-              ))}
-            </div>
-          ) : (
-            <div className="code-diff-viewer__unified" role="region" aria-label={unifiedLabel}>
-              {visibleRows.map((row, idx) => {
-                const prefix = row.kind === 'added' ? '+' : row.kind === 'removed' ? '-' : ' ';
-                return (
-                  <div
-                    key={`${row.kind}-${row.originalLine ?? 'x'}-${row.modifiedLine ?? 'y'}-${idx}`}
-                    className={`code-diff-viewer__row code-diff-viewer__row--${row.kind}`}
-                  >
-                    <span className="code-diff-viewer__lineno">{row.originalLine ?? ''}</span>
-                    <span className="code-diff-viewer__lineno">{row.modifiedLine ?? ''}</span>
-                    <span className="code-diff-viewer__prefix">{prefix}</span>
-                    <span className="code-diff-viewer__text">{row.text}</span>
-                  </div>
-                );
-              })}
-            </div>
-          )
+          <DiffFallbackView
+            rows={visibleRows}
+            mode={activeMode}
+            noChangesLabel={noChangesLabel}
+            unifiedLabel={unifiedLabel}
+            splitLabel={splitLabel}
+            originalLabel={originalLabel}
+            modifiedLabel={modifiedLabel}
+          />
         ) : null}
       </div>
     </section>
