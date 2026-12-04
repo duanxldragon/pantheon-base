@@ -2,7 +2,7 @@
 title: Authorize durable business jobs in multi-tenant mode
 doc_type: Acceptance
 layer: system/auth
-status: Active
+status: Archived
 updated_at: 2026-11-27
 linked_contracts:
   - docs/contracts/SYSTEM_AUTH_CONTRACT.md

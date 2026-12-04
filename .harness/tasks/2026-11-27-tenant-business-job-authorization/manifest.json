@@ -3,7 +3,7 @@
   "taskId": "2026-11-27-tenant-business-job-authorization",
   "title": "Authorize durable business jobs in multi-tenant mode",
   "goal": "Refresh durable job grants inside the persisted tenant and publish a compatible Foundation release for Ops T14.",
-  "status": "in-progress",
+  "status": "completed",
   "deliveryTier": "L2",
   "primaryLayer": "system/auth",
   "runtimeSensitive": true,

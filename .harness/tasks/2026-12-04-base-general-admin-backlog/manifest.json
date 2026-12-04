@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "taskId": "2026-12-04-base-general-admin-backlog",
+  "title": "Deferred general-admin capability completion backlog (non-refactoring)",
+  "goal": "Incrementally close the remaining general enterprise admin capability gaps identified in the 2026-12-04 Base review after the Ops Plan B cycle, without large-scale refactoring.",
+  "status": "completed",
+  "priority": "P2",
+  "deliveryTier": "L2",
+  "primaryLayer": "system/config",
+  "dependencyLayers": [
+    "system/auth",
+    "system/iam",
+    "system/config",
+    "platform"
+  ],
+  "runtimeSensitive": true,
+  "activation": "deferred",
+  "dependencies": [
+    "2026-12-04-base-ops-workbench-extensions"
+  ],
+  "taskDoc": "docs/harness/tasks/2026-12-04-base-general-admin-backlog.task.md",
+  "qualityProfiles": [
+    "auth-security",
+    "ui-runtime",
+    "runtime-quality"
+  ],
+  "scope": {
+    "in": [
+      "Stage A (Security & Admin UX polish, low effort / high value): MFA self-service management UI, admin MFA reset with secondary verify & audit, recovery codes and challenge attempt limit; enforce PasswordExpireDays login flow; revoke-all-other-sessions action; wire AppTable viewKey across core system lists to unlock column/density preferences; add system-follow color mode + persist colorMode/language preferences; clickable breadcrumbs; permission-gated PII masking display; optional timezone label in dateTime; remote search for TenantList member candidates.",
+      "Stage B (Enterprise admin modules on demand): system notification/announcement & SMTP/Webhook channel (enabling self-service forgot-password flow); file metadata center on top of pkg/upload (list/quota/orphan cleanup); async large-file import/export job center with XLSX; API Key / Personal Access Token (fulfilling tenant_plans.max_api_keys); generic Cron job scheduler management."
+    ],
+    "out": [
+      "Large-scale refactoring of existing Base modules or UI shell.",
+      "Blocking the 2026-12-04 Ops remediation batch."
+    ]
+  },
+  "linkage": {
+    "taskManifest": ".harness/tasks/2026-12-04-base-general-admin-backlog/manifest.json",
+    "taskDoc": "docs/harness/tasks/2026-12-04-base-general-admin-backlog.task.md",
+    "evidenceDir": ".harness/evidence/2026-12-04-base-general-admin-backlog/",
+    "reviewFile": ".harness/evidence/2026-12-04-base-general-admin-backlog/review.md",
+    "changeRef": "none",
+    "planRefs": []
+  },
+  "acceptanceCriteria": [
+    "Before execution, Stage A and each Stage B module are split into independently verifiable child/implementation packets with contract anchors and migrations.",
+    "All additions preserve backward compatibility with existing system contracts and pass full Windows CGO race, frontend build, and system smoke."
+  ],
+  "verificationPlan": {
+    "commands": [
+      "Windows MinGW + CGO go test -race ./...",
+      "npm run --prefix frontend type-check && npm run --prefix frontend lint && npm run --prefix frontend build && npm run --prefix frontend test:unit"
+    ],
+    "runtimeEvidence": [
+      "Isolated MySQL 8.0 race suite covering MFA self-service, recovery codes, notifications, file assets, API keys, and scheduled jobs",
+      "Security center MFA UI, system color mode, AppTable viewKey, and SensitiveText verification"
+    ],
+    "visualEvidence": {
+      "routes": [
+        "/profile/security",
+        "/system/iam/user",
+        "/system/iam/tenant"
+      ],
+      "viewports": [
+        "1440x900",
+        "390x844"
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "states": [
+        "loading",
+        "empty",
+        "error",
+        "forbidden"
+      ],
+      "accessibility": [
+        "keyboard-path",
+        "non-color-status",
+        "reduced-motion",
+        "screen-reader-name",
+        "visible-focus",
+        "zoom-200"
+      ]
+    }
+  },
+  "executionRoles": {
+    "implementerPosture": "Deferred backlog; activate stage by stage after Ops 2026-12-04 batch closes.",
+    "reviewerPosture": [
+      "Architecture and security review per activated slice"
+    ]
+  },
+  "humanGates": [
+    "Maintainer decides activation order for Stage A and Stage B items after Ops remediation completes."
+  ],
+  "workspaceContext": {
+    "targetRepository": "pantheon-base",
+    "repositoryRole": "foundation-source",
+    "contextSyncExpectation": "deferred",
+    "releaseRequirement": "foundation-release"
+  }
+}

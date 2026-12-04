@@ -2,7 +2,7 @@
 title: Submit and publish the compatible Foundation v0.19.0 candidate
 doc_type: Acceptance
 layer: platform
-status: Active
+status: Archived
 updated_at: 2026-11-25
 linked_contracts:
   - docs/designs/FOUNDATION_RELEASE_MODEL.md

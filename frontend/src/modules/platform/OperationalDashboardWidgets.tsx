@@ -181,7 +181,11 @@ function OperationalWidget({ widget }: Readonly<{ widget: DashboardOperationalWi
       {snapshot ? (
         <>
           <FreshnessFlags snapshot={snapshot} loading={loading} stale={Boolean(stale)} />
-          {snapshot.items.length === 0 ? (
+          {widget.render ? (
+            widget.render({ snapshot, loading, stale: Boolean(stale), navigate }) ?? (
+              <PageEmpty description={t(metadata.emptyStateKey)} />
+            )
+          ) : snapshot.items.length === 0 ? (
             <PageEmpty description={t(metadata.emptyStateKey)} />
           ) : (
             <ul className="operational-dashboard-widget__items">

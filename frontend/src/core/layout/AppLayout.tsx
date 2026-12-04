@@ -6,6 +6,7 @@ import React, {
   useMemo,
   useRef,
   useState,
+  useSyncExternalStore,
 } from 'react';
 import {
   Avatar,
@@ -56,6 +57,7 @@ import { useTenantSessionStore, isTenantScopedSession } from '../../store/useTen
 import { useAuthStore } from '../../store/useAuthStore';
 import { usePermission } from '../../hooks/usePermission';
 import { useRefreshPolling, useRefreshSubscription } from '../refresh/refreshBus';
+import { getShellHomePath } from '../router/defaultPath';
 import { findRouteByPath, systemRouteTitleMap } from '../router/modules';
 import { usePlanEntitlements } from '../entitlements/usePlanEntitlements';
 import { formatDateTime } from '../format/dateTime';
@@ -96,6 +98,12 @@ import {
   type ShellDensityMode,
   type ShellLayoutMode,
 } from '../shellState';
+import {
+  getCommandPaletteRegistryVersion,
+  getRegisteredCommandPaletteProviders,
+  subscribeCommandPaletteProviders,
+  type CommandPaletteItem,
+} from './commandPaletteRegistry';
 import LayoutBreadcrumb from './LayoutBreadcrumb';
 import LayoutOpenedTabs from './LayoutOpenedTabs';
 import LayoutSideMenu from './LayoutSideMenu';
@@ -115,15 +123,7 @@ import type { TFunction } from 'i18next';
 const { Header, Footer, Content } = Layout;
 type UserMenuActionKey = 'profile' | 'security' | 'lock' | 'logout';
 
-interface CommandSearchItem {
-  key: string;
-  title: string;
-  subtitle: string;
-  section: string;
-  searchText: string;
-  icon?: React.ReactNode;
-  run: () => void;
-}
+type CommandSearchItem = CommandPaletteItem;
 
 interface NoticeEntry {
   key: string;
@@ -222,14 +222,22 @@ function walkMenuNodes(
 
 function buildCommandItems(options: {
   canAccessDashboard: boolean;
+  homePath: string;
   visibleMenuTree: MenuNode[];
   t: TranslateLabel;
   navigate: NavigateToPath;
   handleGoProfile: () => void;
   handleGoSecurity: () => void;
 }): CommandSearchItem[] {
-  const { canAccessDashboard, visibleMenuTree, t, navigate, handleGoProfile, handleGoSecurity } =
-    options;
+  const {
+    canAccessDashboard,
+    homePath,
+    visibleMenuTree,
+    t,
+    navigate,
+    handleGoProfile,
+    handleGoSecurity,
+  } = options;
   const items: CommandSearchItem[] = canAccessDashboard
     ? [
         {
@@ -237,9 +245,9 @@ function buildCommandItems(options: {
           title: t('dashboard.title'),
           subtitle: t('app.command.section.quick'),
           section: t('app.command.section.quick'),
-          searchText: `${t('dashboard.title')} dashboard /dashboard`,
+          searchText: `${t('dashboard.title')} dashboard ${homePath}`,
           icon: renderMenuIcon('dashboard'),
-          run: () => navigate('/dashboard'),
+          run: () => navigate(homePath),
         },
       ]
     : [];
@@ -452,9 +460,9 @@ function buildNoticeRiskGroups(options: {
 
 type TabUpdate = { tabs: OpenedPageTab[]; navigateTo?: string } | null;
 
-function dashboardFallbackTab(dashboardTitle: string): OpenedPageTab {
+function dashboardFallbackTab(dashboardTitle: string, homePath: string): OpenedPageTab {
   return {
-    path: '/dashboard',
+    path: homePath,
     titleKey: 'dashboard.title',
     fallbackTitle: dashboardTitle,
     closable: false,
@@ -462,8 +470,12 @@ function dashboardFallbackTab(dashboardTitle: string): OpenedPageTab {
   };
 }
 
-function ensureTabsNotEmpty(tabs: OpenedPageTab[], dashboardTitle: string): OpenedPageTab[] {
-  return tabs.length > 0 ? tabs : [dashboardFallbackTab(dashboardTitle)];
+function ensureTabsNotEmpty(
+  tabs: OpenedPageTab[],
+  dashboardTitle: string,
+  homePath: string,
+): OpenedPageTab[] {
+  return tabs.length > 0 ? tabs : [dashboardFallbackTab(dashboardTitle, homePath)];
 }
 
 function computeTabClose(
@@ -471,6 +483,7 @@ function computeTabClose(
   targetPath: string,
   currentPath: string,
   dashboardTitle: string,
+  homePath: string,
 ): TabUpdate {
   const targetTab = tabs.find((item) => item.path === targetPath);
   if (!targetTab?.closable || targetTab.pinned) {
@@ -479,8 +492,9 @@ function computeTabClose(
   const safeTabs = ensureTabsNotEmpty(
     tabs.filter((item) => item.path !== targetPath),
     dashboardTitle,
+    homePath,
   );
-  const navigateTo = targetPath === currentPath ? safeTabs.at(-1)?.path || '/dashboard' : undefined;
+  const navigateTo = targetPath === currentPath ? safeTabs.at(-1)?.path || homePath : undefined;
   return { tabs: safeTabs, navigateTo };
 }
 
@@ -488,11 +502,15 @@ function computeTabCloseOthers(
   tabs: OpenedPageTab[],
   targetPath: string,
   currentPath: string,
+  homePath: string,
 ): TabUpdate {
   if (!tabs.some((item) => item.path === targetPath)) {
     return null;
   }
-  const nextTabs = orderOpenedTabs(tabs.filter((item) => item.pinned || item.path === targetPath));
+  const nextTabs = orderOpenedTabs(
+    tabs.filter((item) => item.pinned || item.path === targetPath),
+    homePath,
+  );
   return { tabs: nextTabs, navigateTo: currentPath !== targetPath ? targetPath : undefined };
 }
 
@@ -500,6 +518,7 @@ function computeTabCloseToRight(
   tabs: OpenedPageTab[],
   targetPath: string,
   currentPath: string,
+  homePath: string,
 ): TabUpdate {
   const targetIndex = tabs.findIndex((item) => item.path === targetPath);
   if (targetIndex < 0) {
@@ -507,6 +526,7 @@ function computeTabCloseToRight(
   }
   const nextTabs = orderOpenedTabs(
     tabs.filter((item, index) => item.pinned || index <= targetIndex),
+    homePath,
   );
   const stillVisible = nextTabs.some((item) => item.path === currentPath);
   return { tabs: nextTabs, navigateTo: stillVisible ? undefined : targetPath };
@@ -516,37 +536,49 @@ function computeTabCloseAll(
   tabs: OpenedPageTab[],
   currentPath: string,
   dashboardTitle: string,
+  homePath: string,
 ): TabUpdate {
   const safeTabs = ensureTabsNotEmpty(
-    orderOpenedTabs(tabs.filter((item) => item.pinned)),
+    orderOpenedTabs(tabs.filter((item) => item.pinned), homePath),
     dashboardTitle,
+    homePath,
   );
   const stillVisible = safeTabs.some((item) => item.path === currentPath);
   return {
     tabs: safeTabs,
-    navigateTo: stillVisible ? undefined : safeTabs.at(-1)?.path || '/dashboard',
+    navigateTo: stillVisible ? undefined : safeTabs.at(-1)?.path || homePath,
   };
 }
 
-function computeTabTogglePin(tabs: OpenedPageTab[], targetPath: string): TabUpdate {
+function computeTabTogglePin(
+  tabs: OpenedPageTab[],
+  targetPath: string,
+  homePath: string,
+): TabUpdate {
   const nextTabs = orderOpenedTabs(
     tabs.map((item) => {
-      if (item.path !== targetPath || item.path === '/dashboard') {
+      if (item.path !== targetPath || item.path === homePath) {
         return item;
       }
       return { ...item, pinned: !item.pinned };
     }),
+    homePath,
   );
   return { tabs: nextTabs };
 }
 
-function computeTabMove(tabs: OpenedPageTab[], dragPath: string, targetPath: string): TabUpdate {
+function computeTabMove(
+  tabs: OpenedPageTab[],
+  dragPath: string,
+  targetPath: string,
+  homePath: string,
+): TabUpdate {
   if (dragPath === targetPath) {
     return null;
   }
   const dragTab = tabs.find((item) => item.path === dragPath);
   const targetTab = tabs.find((item) => item.path === targetPath);
-  if (!dragTab || !targetTab || dragTab.path === '/dashboard' || targetTab.path === '/dashboard') {
+  if (!dragTab || !targetTab || dragTab.path === homePath || targetTab.path === homePath) {
     return null;
   }
   if (Boolean(dragTab.pinned) !== Boolean(targetTab.pinned)) {
@@ -560,7 +592,7 @@ function computeTabMove(tabs: OpenedPageTab[], dragPath: string, targetPath: str
   }
   const [movedTab] = nextTabs.splice(fromIndex, 1);
   nextTabs.splice(toIndex, 0, movedTab);
-  return { tabs: orderOpenedTabs(nextTabs) };
+  return { tabs: orderOpenedTabs(nextTabs, homePath) };
 }
 
 async function fetchNoticeSummarySafely(): Promise<DashboardSummary | null> {
@@ -961,10 +993,14 @@ function ShellNoticeCenter({
 
 function CommandResults({
   items,
+  activeIndex,
+  onHoverIndex,
   onExecute,
   t,
 }: Readonly<{
   items: CommandSearchItem[];
+  activeIndex: number;
+  onHoverIndex: (index: number) => void;
   onExecute: (item: CommandSearchItem) => void;
   t: TranslateLabel;
 }>) {
@@ -974,10 +1010,23 @@ function CommandResults({
   return items.map((item, index) => {
     const previousItem = items[index - 1];
     const showSection = previousItem?.section !== item.section;
+    const isActive = index === activeIndex;
     return (
       <React.Fragment key={item.key}>
         {showSection ? <div className="app-command__section">{item.section}</div> : null}
-        <button type="button" className="app-command__item" onClick={() => onExecute(item)}>
+        <button
+          type="button"
+          role="option"
+          aria-selected={isActive}
+          className={[
+            'app-command__item',
+            isActive ? 'app-command__item--active' : '',
+          ]
+            .filter(Boolean)
+            .join(' ')}
+          onMouseEnter={() => onHoverIndex(index)}
+          onClick={() => onExecute(item)}
+        >
           <span className="app-command__item-icon">{item.icon}</span>
           <span className="app-command__item-copy">
             <span className="app-command__item-title">{item.title}</span>
@@ -989,17 +1038,27 @@ function CommandResults({
   });
 }
 
-const BaseLayout: React.FC = () => {
+interface BaseLayoutProps {
+  homePath?: string;
+}
+
+const BaseLayout: React.FC<BaseLayoutProps> = ({ homePath = getShellHomePath() }) => {
   const bootstrappedRef = useRef(false);
   const [collapsed, setCollapsed] = useState(false);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   const [layoutMode, setLayoutMode] = useState<ShellLayoutMode>(() => readShellLayoutMode());
   const [densityMode, setDensityMode] = useState<ShellDensityMode>(() => readShellDensityMode());
-  const [openedTabs, setOpenedTabs] = useState<OpenedPageTab[]>(() => readOpenedTabs());
+  const [openedTabs, setOpenedTabs] = useState<OpenedPageTab[]>(() => readOpenedTabs(homePath));
+  const [contentRefreshKey, setContentRefreshKey] = useState(0);
   const [commandVisible, setCommandVisible] = useState(false);
   const [userMenuVisible, setUserMenuVisible] = useState(false);
   const [commandQuery, setCommandQuery] = useState('');
+  const [commandActiveIndex, setCommandActiveIndex] = useState(0);
+  const commandRegistryVersion = useSyncExternalStore(
+    subscribeCommandPaletteProviders,
+    getCommandPaletteRegistryVersion,
+  );
   const [noticeSummary, setNoticeSummary] = useState<DashboardSummary | null>(null);
   const [noticeLoading, setNoticeLoading] = useState(false);
   const [locked, setLocked] = useState(() => readShellLockedState());
@@ -1090,8 +1149,8 @@ const BaseLayout: React.FC = () => {
   const sessionIdleMs = sessionIdleMinutes * 60 * 1000;
   const backgroundNetworkEnabled = shouldPollServerRefreshState();
   const hasDashboardEntry = useMemo(
-    () => Boolean(findMenuNodeByPath(visibleMenuTree, '/dashboard')),
-    [visibleMenuTree],
+    () => Boolean(findMenuNodeByPath(visibleMenuTree, homePath)),
+    [homePath, visibleMenuTree],
   );
   const { canAccessDashboard, canViewNoticeSummary } = resolveShellAccess({
     hasDashboardEntry,
@@ -1266,18 +1325,23 @@ const BaseLayout: React.FC = () => {
     if (!locationAccessible) {
       return;
     }
-    const nextTab = buildOpenedPageTab(location.pathname, currentPageTitle, {
-      titleKey: currentTabTitleKey,
-    });
+    const nextTab = buildOpenedPageTab(
+      location.pathname,
+      currentPageTitle,
+      {
+        titleKey: currentTabTitleKey,
+      },
+      homePath,
+    );
 
     const timer = globalThis.setTimeout(() => {
       const dashboardTitle = t('dashboard.title');
       setOpenedTabs((currentTabs) =>
-        mergeOpenedTabsIntoState(currentTabs, nextTab, dashboardTitle),
+        mergeOpenedTabsIntoState(currentTabs, nextTab, dashboardTitle, homePath),
       );
     }, 0);
     return () => globalThis.clearTimeout(timer);
-  }, [currentPageTitle, currentTabTitleKey, location.pathname, locationAccessible, t]);
+  }, [currentPageTitle, currentTabTitleKey, homePath, location.pathname, locationAccessible, t]);
 
   useEffect(() => {
     if (!token || sessionIdleMs <= 0) {
@@ -1395,8 +1459,10 @@ const BaseLayout: React.FC = () => {
   };
 
   const commandItems = useMemo<CommandSearchItem[]>(() => {
+    void commandRegistryVersion;
     const items = buildCommandItems({
       canAccessDashboard,
+      homePath,
       visibleMenuTree,
       t,
       navigate,
@@ -1417,11 +1483,26 @@ const BaseLayout: React.FC = () => {
       });
     });
 
+    const externalProviders = getRegisteredCommandPaletteProviders();
+    externalProviders.forEach((provider) => {
+      try {
+        const provided = provider({ query: commandQuery, navigate, t });
+        if (Array.isArray(provided)) {
+          items.push(...provided);
+        }
+      } catch {
+        // Isolate external provider failures from shell command palette.
+      }
+    });
+
     return items;
   }, [
     canAccessDashboard,
+    commandQuery,
+    commandRegistryVersion,
     handleGoProfile,
     handleGoSecurity,
+    homePath,
     accessibleTabs,
     navigate,
     t,
@@ -1436,9 +1517,15 @@ const BaseLayout: React.FC = () => {
     return filtered.slice(0, 18);
   }, [commandItems, commandQuery]);
 
+  const safeCommandActiveIndex =
+    filteredCommandItems.length > 0
+      ? Math.min(commandActiveIndex, filteredCommandItems.length - 1)
+      : 0;
+
   const executeCommand = (item: CommandSearchItem) => {
     setCommandVisible(false);
     setCommandQuery('');
+    setCommandActiveIndex(0);
     item.run();
   };
 
@@ -1494,26 +1581,34 @@ const BaseLayout: React.FC = () => {
 
   const closeTab = (targetPath: string) =>
     applyTabUpdate(
-      computeTabClose(openedTabs, targetPath, location.pathname, t('dashboard.title')),
+      computeTabClose(openedTabs, targetPath, location.pathname, t('dashboard.title'), homePath),
     );
 
   const closeOtherTabs = (targetPath: string) =>
-    applyTabUpdate(computeTabCloseOthers(openedTabs, targetPath, location.pathname));
+    applyTabUpdate(computeTabCloseOthers(openedTabs, targetPath, location.pathname, homePath));
 
   const closeTabsToRight = (targetPath: string) =>
-    applyTabUpdate(computeTabCloseToRight(openedTabs, targetPath, location.pathname));
+    applyTabUpdate(computeTabCloseToRight(openedTabs, targetPath, location.pathname, homePath));
 
   const closeAllTabs = () =>
-    applyTabUpdate(computeTabCloseAll(openedTabs, location.pathname, t('dashboard.title')));
+    applyTabUpdate(computeTabCloseAll(openedTabs, location.pathname, t('dashboard.title'), homePath));
 
   const togglePinTab = (targetPath: string) =>
-    applyTabUpdate(computeTabTogglePin(openedTabs, targetPath));
+    applyTabUpdate(computeTabTogglePin(openedTabs, targetPath, homePath));
 
   const moveTab = (dragPath: string, targetPath: string) =>
-    applyTabUpdate(computeTabMove(openedTabs, dragPath, targetPath));
+    applyTabUpdate(computeTabMove(openedTabs, dragPath, targetPath, homePath));
+
+  const refreshTab = (targetPath: string) => {
+    if (targetPath !== location.pathname) {
+      navigate(targetPath);
+    }
+    setContentRefreshKey((value) => value + 1);
+  };
 
   const handleTabAction = (targetPath: string, action: TabActionKey) => {
     const tabActionHandlers: Record<TabActionKey, (path: string) => void> = {
+      refresh: refreshTab,
       togglePin: togglePinTab,
       close: closeTab,
       closeOthers: closeOtherTabs,
@@ -1529,6 +1624,7 @@ const BaseLayout: React.FC = () => {
       layoutMode={layoutMode}
       tabs={accessibleTabs}
       currentPath={location.pathname}
+      homePath={homePath}
       onNavigate={navigate}
       onMoveTab={moveTab}
       onTabAction={handleTabAction}
@@ -1539,7 +1635,10 @@ const BaseLayout: React.FC = () => {
   const currentLanguage = resolveCurrentLanguage(i18n.language);
 
   const persistPlatformPreferences = useCallback(
-    (nextPreferences: Partial<UserPlatformPreferences>) => {
+    (
+      nextPreferences: Partial<UserPlatformPreferences>,
+      options?: { silent?: boolean },
+    ) => {
       const currentUserInfo = useAuthStore.getState().userInfo;
       if (!currentUserInfo) {
         return;
@@ -1561,6 +1660,9 @@ const BaseLayout: React.FC = () => {
           }
         })
         .catch(() => {
+          if (options?.silent) {
+            return;
+          }
           if (useAuthStore.getState().token === token) {
             setUserInfo(currentUserInfo);
           }
@@ -1587,6 +1689,9 @@ const BaseLayout: React.FC = () => {
       if (preferences.theme && preferences.theme !== theme) {
         setTheme(preferences.theme);
       }
+      if (preferences.colorMode && preferences.colorMode !== colorMode) {
+        setColorMode(preferences.colorMode);
+      }
       if (
         !hasExplicitLanguagePreference() &&
         preferences.language &&
@@ -1597,7 +1702,16 @@ const BaseLayout: React.FC = () => {
       }
     }, 0);
     return () => globalThis.clearTimeout(timer);
-  }, [currentLanguage, densityMode, layoutMode, setTheme, theme, userInfo?.preferences]);
+  }, [
+    colorMode,
+    currentLanguage,
+    densityMode,
+    layoutMode,
+    setColorMode,
+    setTheme,
+    theme,
+    userInfo?.preferences,
+  ]);
 
   const changeLanguage = (language: SupportedLocale) => {
     if (language === i18n.language) {
@@ -1605,6 +1719,12 @@ const BaseLayout: React.FC = () => {
     }
     setExplicitLanguagePreference(language);
     runSilently(switchI18nLanguage(language));
+    persistPlatformPreferences({ language }, { silent: true });
+  };
+
+  const changeColorMode = (mode: PantheonColorMode) => {
+    setColorMode(mode);
+    persistPlatformPreferences({ colorMode: mode }, { silent: true });
   };
 
   const toggleLayoutMode = () => {
@@ -1680,7 +1800,7 @@ const BaseLayout: React.FC = () => {
           {t('app.preference.appearance')}
         </span>
         <div className="app-shell__preference-pills">
-          {(['light', 'dark'] as PantheonColorMode[]).map((mode) => (
+          {(['light', 'dark', 'system'] as PantheonColorMode[]).map((mode) => (
             <button
               key={mode}
               type="button"
@@ -1690,7 +1810,7 @@ const BaseLayout: React.FC = () => {
               ]
                 .join(' ')
                 .trim()}
-              onClick={() => setColorMode(mode)}
+              onClick={() => changeColorMode(mode)}
             >
               <span>{t(`app.appearance.${mode}`)}</span>
               <span>{t(`app.appearance.${mode}.description`)}</span>
@@ -1810,7 +1930,11 @@ const BaseLayout: React.FC = () => {
               t={t}
             />
             <div className="app-shell__header-meta">
-              <LayoutBreadcrumb items={breadcrumbItems} />
+              <LayoutBreadcrumb
+                items={breadcrumbItems}
+                homePath={homePath}
+                onNavigate={navigate}
+              />
             </div>
           </div>
           <Space size={12} className="app-shell__header-actions">
@@ -1917,7 +2041,7 @@ const BaseLayout: React.FC = () => {
         ) : null}
         {openedTabsContent}
         <Content className="app-shell__content">
-          <div className="app-shell__content-inner">
+          <div className="app-shell__content-inner" key={contentRefreshKey}>
             <Outlet />
           </div>
         </Content>
@@ -1974,6 +2098,7 @@ const BaseLayout: React.FC = () => {
         onCancel={() => {
           setCommandVisible(false);
           setCommandQuery('');
+          setCommandActiveIndex(0);
         }}
       >
         <Input
@@ -1983,16 +2108,44 @@ const BaseLayout: React.FC = () => {
           prefix={<IconSearch />}
           placeholder={t('app.command.placeholder')}
           className="app-command__input"
-          onChange={setCommandQuery}
+          onChange={(nextQuery) => {
+            setCommandQuery(nextQuery);
+            setCommandActiveIndex(0);
+          }}
           onKeyDown={(event) => {
-            if (event.key === 'Enter' && filteredCommandItems[0]) {
+            if (filteredCommandItems.length === 0) {
+              return;
+            }
+            if (event.key === 'ArrowDown') {
               event.preventDefault();
-              executeCommand(filteredCommandItems[0]);
+              setCommandActiveIndex((current) => (current + 1) % filteredCommandItems.length);
+              return;
+            }
+            if (event.key === 'ArrowUp') {
+              event.preventDefault();
+              setCommandActiveIndex(
+                (current) =>
+                  (current - 1 + filteredCommandItems.length) % filteredCommandItems.length,
+              );
+              return;
+            }
+            if (event.key === 'Enter') {
+              const selected = filteredCommandItems[safeCommandActiveIndex] ?? filteredCommandItems[0];
+              if (selected) {
+                event.preventDefault();
+                executeCommand(selected);
+              }
             }
           }}
         />
-        <div className="app-command__results">
-          <CommandResults items={filteredCommandItems} onExecute={executeCommand} t={t} />
+        <div className="app-command__results" role="listbox" aria-label={t('app.command.title')}>
+          <CommandResults
+            items={filteredCommandItems}
+            activeIndex={safeCommandActiveIndex}
+            onHoverIndex={setCommandActiveIndex}
+            onExecute={executeCommand}
+            t={t}
+          />
         </div>
       </AppModal>
     </Layout>

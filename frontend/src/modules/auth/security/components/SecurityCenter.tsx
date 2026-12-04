@@ -1,25 +1,38 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
+  Alert,
   Button,
   Card,
   Form,
   Grid,
+  Input,
   Popconfirm,
   Space,
   Tag,
   Typography,
 } from '@arco-design/web-react';
+import { QRCodeSVG } from 'qrcode.react';
 import PasswordInput from '../../../../components/patterns/forms/PasswordInput';
 import { message } from '../../../../components/feedback/message';
-import { IconEye, IconLock } from '@arco-design/web-react/icon';
+import { IconCopy, IconEye, IconLock, IconRefresh, IconSafe } from '@arco-design/web-react/icon';
 import type { ColumnProps } from '@arco-design/web-react/es/Table/interface';
 import { useTranslation } from 'react-i18next';
 import { formatDateTime } from '../../../../core/format/dateTime';
 import { resolveRouteWarmData } from '../../../../core/router/prefetch';
 import {
+  disableMFA,
+  enableMFA,
+  getMFAStatus,
+  regenerateMFARecoveryCodes,
+  setupMFA,
+  type MFASelfSetupResp,
+  type MFAStatusResp,
+} from '../../mfa/api';
+import {
   getOwnLoginLogs,
   getSecurityOverview,
   getSessions,
+  revokeOtherSessions,
   revokeSession,
   updatePassword,
   type AuthSession,
@@ -31,6 +44,7 @@ import {
 import { formatClientSummary, renderClientInfo } from '../../session/clientInfo';
 import { useAuthStore } from '../../../../store/useAuthStore';
 import {
+  AppModal,
   AppTable,
   buildStandardPagination,
   DateTimeMeta,
@@ -46,6 +60,7 @@ import {
   getPagedItems,
   TABLE_ACTION_COLUMN_WIDTH,
 } from '../../../../components';
+import { copyTextToClipboard } from '../../../../components/operational/codeHelpers';
 import SessionDetailModal from '../../session/components/SessionDetailModal';
 import '../../../../assets/list-page.css';
 import '../../auth.css';
@@ -368,6 +383,7 @@ const SecurityCenter: React.FC = () => {
   const [loading, setLoading] = useState(false);
   const [savingPassword, setSavingPassword] = useState(false);
   const [revokingSessionId, setRevokingSessionId] = useState<string | null>(null);
+  const [revokingOthers, setRevokingOthers] = useState(false);
   const [loadError, setLoadError] = useState<unknown>(null);
   const [overview, setOverview] = useState<SecurityOverview | null>(null);
   const [sessions, setSessions] = useState<AuthSession[]>([]);
@@ -376,16 +392,26 @@ const SecurityCenter: React.FC = () => {
   const [sessionPagination, setSessionPagination] = useState({ current: 1, pageSize: 5 });
   const [passwordForm] = Form.useForm<UserPasswordUpdatePayload & { confirmPassword: string }>();
 
+  const [mfaStatus, setMfaStatus] = useState<MFAStatusResp | null>(null);
+  const [mfaActionLoading, setMfaActionLoading] = useState(false);
+  const [mfaSetupVisible, setMfaSetupVisible] = useState(false);
+  const [mfaSetupData, setMfaSetupData] = useState<MFASelfSetupResp | null>(null);
+  const [mfaEnableCode, setMfaEnableCode] = useState('');
+  const [mfaDisableVisible, setMfaDisableVisible] = useState(false);
+  const [mfaDisableCode, setMfaDisableCode] = useState('');
+  const [recoveryCodesModalCodes, setRecoveryCodesModalCodes] = useState<string[] | null>(null);
+
   const loadSecurityContext = useCallback(async () => {
     setLoading(true);
     setLoadError(null);
     try {
-      const [overviewResp, sessionsResp, loginLogsResp] = await Promise.all([
+      const [overviewResp, sessionsResp, loginLogsResp, mfaStatusResp] = await Promise.all([
         resolveRouteWarmData('/auth/security', 'overview', () => getSecurityOverview()),
         resolveRouteWarmData('/auth/security', 'sessions', () => getSessions()),
         resolveRouteWarmData('/auth/security', 'login-logs', () =>
           getOwnLoginLogs({ page: 1, pageSize: 10 }),
         ),
+        getMFAStatus().catch(() => null),
       ]);
       setOverview(overviewResp);
       if (overviewResp.user) {
@@ -393,6 +419,9 @@ const SecurityCenter: React.FC = () => {
       }
       setSessions(sessionsResp);
       setLoginLogs(loginLogsResp.items);
+      if (mfaStatusResp) {
+        setMfaStatus(mfaStatusResp);
+      }
     } catch (requestError) {
       setLoadError(requestError);
       message.error(t('common.loadFailed'));
@@ -459,6 +488,105 @@ const SecurityCenter: React.FC = () => {
       setRevokingSessionId(null);
     }
   };
+
+  const handleRevokeOtherSessions = async () => {
+    setRevokingOthers(true);
+    try {
+      const resp = await revokeOtherSessions();
+      message.success(
+        t('auth.session.revokeOthersSuccess', { count: resp.revokedCount ?? 0 }),
+      );
+      await loadSecurityContext();
+    } catch {
+      message.error(t('common.actionFailed'));
+    } finally {
+      setRevokingOthers(false);
+    }
+  };
+
+  const handleBeginMfaSetup = async () => {
+    setMfaActionLoading(true);
+    try {
+      const resp = await setupMFA();
+      setMfaSetupData(resp);
+      setMfaEnableCode('');
+      setMfaSetupVisible(true);
+    } catch {
+      message.error(t('common.actionFailed'));
+    } finally {
+      setMfaActionLoading(false);
+    }
+  };
+
+  const handleConfirmMfaEnable = async () => {
+    const code = mfaEnableCode.trim();
+    if (!code) {
+      message.warning(t('auth.mfa.codeRequired'));
+      return;
+    }
+    setMfaActionLoading(true);
+    try {
+      const resp = await enableMFA({ code });
+      setMfaSetupVisible(false);
+      setMfaSetupData(null);
+      setMfaEnableCode('');
+      message.success(t('auth.mfa.enableSuccess'));
+      if (resp.recoveryCodes?.length) {
+        setRecoveryCodesModalCodes(resp.recoveryCodes);
+      }
+      await loadSecurityContext();
+    } catch {
+      message.error(t('common.actionFailed'));
+    } finally {
+      setMfaActionLoading(false);
+    }
+  };
+
+  const handleConfirmMfaDisable = async () => {
+    const code = mfaDisableCode.trim();
+    if (!code) {
+      message.warning(t('auth.mfa.codeRequired'));
+      return;
+    }
+    setMfaActionLoading(true);
+    try {
+      await disableMFA({ code });
+      setMfaDisableVisible(false);
+      setMfaDisableCode('');
+      message.success(t('auth.mfa.disableSuccess'));
+      await loadSecurityContext();
+    } catch {
+      message.error(t('common.actionFailed'));
+    } finally {
+      setMfaActionLoading(false);
+    }
+  };
+
+  const handleRegenerateRecoveryCodes = async () => {
+    setMfaActionLoading(true);
+    try {
+      const resp = await regenerateMFARecoveryCodes();
+      message.success(t('auth.mfa.regenerateSuccess'));
+      setRecoveryCodesModalCodes(resp.recoveryCodes ?? []);
+      await loadSecurityContext();
+    } catch {
+      message.error(t('common.actionFailed'));
+    } finally {
+      setMfaActionLoading(false);
+    }
+  };
+
+  const handleCopyMfaText = async (text: string) => {
+    const ok = await copyTextToClipboard(text);
+    if (ok) {
+      message.success(t('common.codeEditor.copied'));
+    }
+  };
+
+  const otherSessionCount = useMemo(
+    () => sessions.filter((item) => !item.isCurrent).length,
+    [sessions],
+  );
 
   const successCount = loginLogs.filter((item) => item.status === 1).length;
   const failedCount = loginLogs.filter((item) => item.status !== 1).length;
@@ -633,9 +761,100 @@ const SecurityCenter: React.FC = () => {
 
           <Card
             className="page-panel"
+            title={t('auth.mfa.manageTitle')}
+            extra={
+              <Tag color={mfaStatus?.enabled ? 'green' : 'gray'}>
+                {mfaStatus?.enabled ? t('auth.mfa.statusEnabled') : t('auth.mfa.statusDisabled')}
+              </Tag>
+            }
+          >
+            <Space direction="vertical" size={16} className="auth-section-stack">
+              <div className="auth-inline-note">
+                <div className="auth-inline-note__copy">
+                  <span className="auth-inline-note__title">{t('auth.mfa.totpTitle')}</span>
+                  <span className="auth-inline-note__desc">
+                    {mfaStatus?.enabled
+                      ? t('auth.mfa.enabledSummary', {
+                          count: mfaStatus.recoveryCodesRemaining ?? 0,
+                        })
+                      : t('auth.mfa.disabledSummary')}
+                  </span>
+                  {mfaStatus?.enabled && mfaStatus.verifiedAt ? (
+                    <span className="auth-inline-note__desc">
+                      {t('auth.mfa.verifiedAt')}:{' '}
+                      {formatDateTime(mfaStatus.verifiedAt, { withSeconds: true })}
+                    </span>
+                  ) : null}
+                </div>
+                <Space wrap>
+                  {mfaStatus?.enabled ? (
+                    <>
+                      <Popconfirm
+                        title={t('auth.mfa.regenerateConfirm')}
+                        onOk={() => {
+                          void handleRegenerateRecoveryCodes();
+                        }}
+                      >
+                        <Button
+                          size="small"
+                          icon={<IconRefresh />}
+                          loading={mfaActionLoading}
+                        >
+                          {t('auth.mfa.regenerateCodes')}
+                        </Button>
+                      </Popconfirm>
+                      <Button
+                        size="small"
+                        status="danger"
+                        onClick={() => {
+                          setMfaDisableCode('');
+                          setMfaDisableVisible(true);
+                        }}
+                      >
+                        {t('auth.mfa.disableAction')}
+                      </Button>
+                    </>
+                  ) : (
+                    <Button
+                      type="primary"
+                      size="small"
+                      icon={<IconSafe />}
+                      loading={mfaActionLoading}
+                      onClick={() => {
+                        void handleBeginMfaSetup();
+                      }}
+                    >
+                      {t('auth.mfa.enableAction')}
+                    </Button>
+                  )}
+                </Space>
+              </div>
+            </Space>
+          </Card>
+
+          <Card
+            className="page-panel"
             title={t('auth.security.sessions')}
             extra={
-              <Tag color="arcoblue">{t('common.totalWithCount', { count: sessions.length })}</Tag>
+              <Space size={8}>
+                <Popconfirm
+                  title={t('auth.session.revokeOthersConfirm', { count: otherSessionCount })}
+                  disabled={otherSessionCount === 0}
+                  onOk={() => {
+                    void handleRevokeOtherSessions();
+                  }}
+                >
+                  <Button
+                    size="small"
+                    status="danger"
+                    disabled={otherSessionCount === 0}
+                    loading={revokingOthers}
+                  >
+                    {t('auth.session.revokeOthers')}
+                  </Button>
+                </Popconfirm>
+                <Tag color="arcoblue">{t('common.totalWithCount', { count: sessions.length })}</Tag>
+              </Space>
             }
           >
             <Space direction="vertical" size={16} className="auth-table-stack">
@@ -721,6 +940,155 @@ const SecurityCenter: React.FC = () => {
         session={detailSession}
         onCancel={() => setDetailSession(null)}
       />
+
+      <AppModal
+        title={t('auth.mfa.setupTitle')}
+        visible={mfaSetupVisible}
+        size="md"
+        onCancel={() => {
+          setMfaSetupVisible(false);
+          setMfaSetupData(null);
+          setMfaEnableCode('');
+        }}
+        footer={
+          <Space>
+            <Button
+              onClick={() => {
+                setMfaSetupVisible(false);
+                setMfaSetupData(null);
+                setMfaEnableCode('');
+              }}
+            >
+              {t('common.cancel')}
+            </Button>
+            <Button
+              type="primary"
+              loading={mfaActionLoading}
+              onClick={() => {
+                void handleConfirmMfaEnable();
+              }}
+            >
+              {t('auth.mfa.confirmEnable')}
+            </Button>
+          </Space>
+        }
+      >
+        <Space direction="vertical" size={16} className="auth-section-stack">
+          <Typography.Text type="secondary">{t('auth.mfa.setupDesc')}</Typography.Text>
+          {mfaSetupData ? (
+            <div className="auth-mfa-setup-grid">
+              <div className="auth-mfa-qr">
+                <QRCodeSVG value={mfaSetupData.otpauthUrl} size={160} />
+              </div>
+              <Space direction="vertical" size={8} className="auth-section-stack">
+                <Typography.Text>{t('auth.mfa.secretLabel')}</Typography.Text>
+                <Space wrap>
+                  <Typography.Text code>{mfaSetupData.secret}</Typography.Text>
+                  <Button
+                    type="text"
+                    size="mini"
+                    icon={<IconCopy />}
+                    onClick={() => {
+                      void handleCopyMfaText(mfaSetupData.secret);
+                    }}
+                  >
+                    {t('common.codeEditor.copy')}
+                  </Button>
+                </Space>
+                <Input
+                  value={mfaEnableCode}
+                  placeholder={t('auth.mfa.codePlaceholder')}
+                  maxLength={12}
+                  onChange={setMfaEnableCode}
+                  onPressEnter={() => {
+                    void handleConfirmMfaEnable();
+                  }}
+                />
+              </Space>
+            </div>
+          ) : null}
+        </Space>
+      </AppModal>
+
+      <AppModal
+        title={t('auth.mfa.disableTitle')}
+        visible={mfaDisableVisible}
+        size="sm"
+        onCancel={() => {
+          setMfaDisableVisible(false);
+          setMfaDisableCode('');
+        }}
+        footer={
+          <Space>
+            <Button
+              onClick={() => {
+                setMfaDisableVisible(false);
+                setMfaDisableCode('');
+              }}
+            >
+              {t('common.cancel')}
+            </Button>
+            <Button
+              type="primary"
+              status="danger"
+              loading={mfaActionLoading}
+              onClick={() => {
+                void handleConfirmMfaDisable();
+              }}
+            >
+              {t('auth.mfa.disableAction')}
+            </Button>
+          </Space>
+        }
+      >
+        <Space direction="vertical" size={12} className="auth-section-stack">
+          <Typography.Text type="secondary">{t('auth.mfa.disableDesc')}</Typography.Text>
+          <Input
+            value={mfaDisableCode}
+            placeholder={t('auth.mfa.disableCodePlaceholder')}
+            maxLength={24}
+            onChange={setMfaDisableCode}
+            onPressEnter={() => {
+              void handleConfirmMfaDisable();
+            }}
+          />
+        </Space>
+      </AppModal>
+
+      <AppModal
+        title={t('auth.mfa.recoveryCodesTitle')}
+        visible={Boolean(recoveryCodesModalCodes)}
+        size="md"
+        onCancel={() => setRecoveryCodesModalCodes(null)}
+        footer={
+          <Space>
+            <Button
+              icon={<IconCopy />}
+              onClick={() => {
+                if (recoveryCodesModalCodes) {
+                  void handleCopyMfaText(recoveryCodesModalCodes.join('\n'));
+                }
+              }}
+            >
+              {t('auth.mfa.copyRecoveryCodes')}
+            </Button>
+            <Button type="primary" onClick={() => setRecoveryCodesModalCodes(null)}>
+              {t('common.confirm')}
+            </Button>
+          </Space>
+        }
+      >
+        <Space direction="vertical" size={12} className="auth-section-stack">
+          <Alert type="warning" content={t('auth.mfa.recoveryCodesWarning')} />
+          <div className="auth-mfa-recovery-grid">
+            {(recoveryCodesModalCodes ?? []).map((code) => (
+              <div key={code} className="auth-mfa-recovery-code">
+                {code}
+              </div>
+            ))}
+          </div>
+        </Space>
+      </AppModal>
     </PageContainer>
   );
 };

@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "taskId": "2026-12-04-base-ops-workbench-extensions",
+  "title": "Deliver Plan B shared workbench extensions (charts, code/YAML diff, dashboard slots, shutdown hook) and publish Foundation release",
+  "goal": "Provide narrow, non-breaking Base extension points and visualization/editor primitives required by Ops Plan B without refactoring the Base shell, and publish the Foundation release for Ops consumption.",
+  "status": "completed",
+  "priority": "P1",
+  "deliveryTier": "L2",
+  "primaryLayer": "platform",
+  "dependencyLayers": [
+    "platform",
+    "system/config",
+    "system/iam"
+  ],
+  "runtimeSensitive": true,
+  "activation": "core",
+  "dependencies": [
+    "2026-12-04-base-security-and-tenant-hardening"
+  ],
+  "taskDoc": "docs/harness/tasks/2026-12-04-base-ops-workbench-extensions.task.md",
+  "qualityProfiles": [
+    "ui-runtime",
+    "runtime-quality"
+  ],
+  "scope": {
+    "in": [
+      "Backend: add contracts.RegisterShutdownHook invoked in reverse order during cmd/server/main.go graceful shutdown; add optional contracts.DashboardSectionProvider to platform/dashboard with per-provider error isolation.",
+      "Frontend Dashboard & Shell: add optional custom render slot to DashboardOperationalWidget (backward-compatible fallback to list), support business-first Dashboard layout and business quick-action priority, de-hardcode /dashboard home tab and default landing path, and add 'Refresh current tab' action in LayoutOpenedTabs.",
+      "Frontend Visualization & Editor Primitives: add tree-shaken echarts/core with a theme/dark-mode/ResizeObserver-aware <ChartBox /> wrapper; add lazy-loaded CodeMirror 6 wrapper supporting YAML/JSON/Shell highlighting, validation, and unified/split line-level Diff (also upgrading Base CodePreview, SettingGroupForm JSON, and OperationLogList).",
+      "Frontend Operational Primitives & Command Palette: complete TaskLogViewer (wire paused freeze, follow-tail, level/source filters, copy/download), ExecutionStepRail (human duration + subtitle slot), ConditionBuilder (non-HTTPS ID fallback), TimeRangeFilter (explicit dayjs dependency + decoupled i18n keys + custom presets), and Command Palette ArrowUp/ArrowDown selection + external provider registration.",
+      "Publish an official immutable Foundation release so pantheon-ops can consume via 2026-12-04-ops-base-plan-b-consumption."
+    ],
+    "out": [
+      "Rewriting AppLayout, routing architecture, or Arco Design theme system.",
+      "Ops business pages and business API adapters (owned by pantheon-ops Batch 3).",
+      "Deferred general-admin feature backlog (tracked in 2026-12-04-base-general-admin-backlog)."
+    ]
+  },
+  "linkage": {
+    "taskManifest": ".harness/tasks/2026-12-04-base-ops-workbench-extensions/manifest.json",
+    "taskDoc": "docs/harness/tasks/2026-12-04-base-ops-workbench-extensions.task.md",
+    "evidenceDir": ".harness/evidence/2026-12-04-base-ops-workbench-extensions/",
+    "reviewFile": ".harness/evidence/2026-12-04-base-ops-workbench-extensions/review.md",
+    "changeRef": "none",
+    "planRefs": []
+  },
+  "acceptanceCriteria": [
+    "Registered backend shutdown hooks drain cleanly in reverse order on SIGTERM/SIGINT before process exit; DashboardSectionProvider failures are isolated per provider.",
+    "ChartBox adapts to light/dark/brand themes and container resize; lazy-loaded CodeMirror 6 chunk does not bloat initial login/dashboard bundle and supports YAML/JSON edit and line-level Diff.",
+    "Dashboard custom render slot, business-first ordering, refresh-current-tab, command palette keyboard navigation, and upgraded operational primitives pass unit tests, UI/shell contracts, 1440x900/390px light+dark visual checks, and full platform/system smoke.",
+    "Official Foundation release tag and verified SHA256 assets are published for Ops consumption."
+  ],
+  "verificationPlan": {
+    "commands": [
+      "Windows MinGW + CGO go test -race ./...",
+      "npm run --prefix frontend type-check && npm run --prefix frontend lint && npm run --prefix frontend build && npm run --prefix frontend test:unit",
+      "npm run --prefix frontend test:smoke:platform && npm run --prefix frontend test:smoke:system"
+    ],
+    "runtimeEvidence": [
+      "1440x900 and 390px light/dark screenshots of Dashboard slots, ChartBox, CodeMirror/Diff, and upgraded TaskLogViewer",
+      "Graceful shutdown drain test and bundle chunk analysis"
+    ],
+    "visualEvidence": {
+      "routes": [
+        "/dashboard",
+        "/system/audit/operation-log",
+        "/system/config/setting"
+      ],
+      "viewports": [
+        "1440x900",
+        "390x844"
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "states": [
+        "loading",
+        "empty",
+        "error",
+        "forbidden",
+        "partial-failure",
+        "stale"
+      ],
+      "accessibility": [
+        "keyboard-path",
+        "non-color-status",
+        "reduced-motion",
+        "screen-reader-name",
+        "visible-focus",
+        "zoom-200"
+      ]
+    }
+  },
+  "executionRoles": {
+    "implementerPosture": "Primary agent implements narrow extension points and primitives following Minimal Complexity Rung and impeccable UI standards.",
+    "reviewerPosture": [
+      "Architecture boundary review",
+      "UX-QA and bundle/performance review"
+    ]
+  },
+  "humanGates": [
+    "Maintainer approval before adding frontend dependencies (echarts/core, CodeMirror 6) and before publishing the official Foundation release."
+  ],
+  "workspaceContext": {
+    "targetRepository": "pantheon-base",
+    "repositoryRole": "foundation-source",
+    "contextSyncExpectation": "required",
+    "releaseRequirement": "foundation-release"
+  }
+}

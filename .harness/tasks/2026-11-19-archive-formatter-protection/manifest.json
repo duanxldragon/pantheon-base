@@ -3,7 +3,7 @@
   "taskId": "2026-11-19-archive-formatter-protection",
   "title": "Preserve historical archive bytes during default formatting",
   "goal": "Protect archived task/evidence bytes from Prettier while keeping active document formatting.",
-  "status": "in-progress",
+  "status": "completed",
   "deliveryTier": "L2",
   "primaryLayer": "platform",
   "runtimeSensitive": false,

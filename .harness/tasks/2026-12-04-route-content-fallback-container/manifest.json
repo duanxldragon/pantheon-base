@@ -42,7 +42,34 @@
       "npm run build",
       "npm run test:unit"
     ],
-    "runtimeEvidence": []
+    "runtimeEvidence": [],
+    "visualEvidence": {
+      "routes": [
+        "/dashboard"
+      ],
+      "viewports": [
+        "1440x900",
+        "390x844"
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "states": [
+        "loading",
+        "empty",
+        "error",
+        "forbidden"
+      ],
+      "accessibility": [
+        "keyboard-path",
+        "non-color-status",
+        "reduced-motion",
+        "screen-reader-name",
+        "visible-focus",
+        "zoom-200"
+      ]
+    }
   },
   "executionRoles": {
     "implementerPosture": "Primary agent applied the locally preserved working-tree change onto a branch.",

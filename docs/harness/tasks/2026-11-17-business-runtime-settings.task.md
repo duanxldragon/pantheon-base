@@ -2,7 +2,7 @@
 title: Owned business runtime settings supply
 doc_type: Remediation
 layer: system/config
-status: Active
+status: Archived
 updated_at: 2026-11-17
 linked_contracts:
   - docs/contracts/SYSTEM_CONFIG_CONTRACT.md

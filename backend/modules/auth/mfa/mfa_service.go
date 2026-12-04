@@ -177,9 +177,23 @@ func (s *Service) VerifyChallengeWithContext(ctx context.Context, req *MFAVerify
 	if err != nil {
 		return nil, err
 	}
-	if !ValidateTOTPCode(secret, req.Code, now) {
+	validCode := ValidateTOTPCode(secret, req.Code, now)
+	if !validCode && challenge.SetupRequired == 0 {
+		if consumed, rErr := s.consumeRecoveryCode(ctx, challenge.UserID, req.Code, now); rErr == nil && consumed {
+			validCode = true
+		}
+	}
+	if !validCode {
+		if recordChallengeFailure(challenge.ChallengeID) {
+			_ = s.db.WithContext(ctx).Model(&SystemAuthMFAChallenge{}).
+				Where("id = ? AND consumed_at IS NULL", challenge.ID).
+				Update("consumed_at", &now).Error
+			clearChallengeFailures(challenge.ChallengeID)
+			return nil, errors.New("auth.mfa.challenge_locked")
+		}
 		return nil, errors.New("auth.mfa.code_invalid")
 	}
+	clearChallengeFailures(challenge.ChallengeID)
 
 	currentUser, err := s.identity.LoadUserByID(challenge.UserID)
 	if err != nil {

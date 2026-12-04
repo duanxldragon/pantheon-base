@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "taskId": "2026-12-04-base-security-and-tenant-hardening",
+  "repo": "pantheon-base",
+  "evidenceState": "exercised",
+  "runtimeSensitive": true,
+  "runtimeLogs": [
+    ".harness/evidence/2026-12-04-base-security-and-tenant-hardening/runtime-verification.log"
+  ],
+  "agent": {
+    "tool": "other",
+    "adapter": "windows"
+  },
+  "candidate": {
+    "worktree": "feat/base-v020-plan-b-and-admin",
+    "baseCommit": "abcf7cb7",
+    "foundation": "pantheon-base-v0.20.0"
+  },
+  "commands": [
+    {
+      "command": "go vet ./...",
+      "cwd": "backend",
+      "status": "passed",
+      "notes": "Windows MinGW + CGO_ENABLED=1 clean."
+    },
+    {
+      "command": "go test -race -count=1 ./... (with PANTHEON_TEST_DSN_REQUIRED=1 against local MySQL 8.0)",
+      "cwd": "backend",
+      "status": "passed",
+      "notes": "All backend packages passed with race detector enabled, including new data_scope_union_test.go, locker_test.go, and health_probes_test.go."
+    },
+    {
+      "command": "npm run check:security-patterns && npm run check:structure && npm run check:harness-docs && npm run check:harness-encoding",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "0 findings across all static security, structure, docs, and encoding gates."
+    }
+  ],
+  "knownGaps": [
+    "Hosted Linux CI and Playwright smoke suites run on the PR before merge to main."
+  ],
+  "linkage": {
+    "taskPacket": "docs/harness/tasks/2026-12-04-base-security-and-tenant-hardening.task.md",
+    "taskManifest": ".harness/tasks/2026-12-04-base-security-and-tenant-hardening/manifest.json",
+    "evidenceDir": ".harness/evidence/2026-12-04-base-security-and-tenant-hardening/",
+    "reviewFile": ".harness/evidence/2026-12-04-base-security-and-tenant-hardening/review.md",
+    "changeRef": "none",
+    "planRefs": []
+  }
+}

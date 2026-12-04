@@ -2,7 +2,7 @@
 title: Authorize durable business jobs from current owner permissions
 doc_type: Remediation
 layer: system/auth
-status: Active
+status: Archived
 updated_at: 2026-11-14
 linked_contracts:
   - docs/contracts/SYSTEM_AUTH_CONTRACT.md
