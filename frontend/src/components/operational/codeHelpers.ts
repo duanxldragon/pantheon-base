@@ -82,7 +82,7 @@ function isYamlBlockScalarHeader(content: string): boolean {
     return false;
   }
   const tail = content.slice(colonIdx + 1).trim();
-  if (!tail || (tail[0] !== '|' && tail[0] !== '>')) {
+  if (!tail || (!tail.startsWith('|') && !tail.startsWith('>'))) {
     return false;
   }
   return /^[|>][+-]?\d*$/.test(tail);
@@ -99,42 +99,58 @@ function isYamlStructuralLine(content: string): boolean {
   return first === '{' || first === '[' || first === '}' || first === ']';
 }
 
+function isYamlLineContentValid(
+  content: string,
+  indent: number,
+  totalLines: number,
+): boolean {
+  if (hasUnclosedYamlQuotes(content)) {
+    return false;
+  }
+  if (indent === 0 && totalLines > 1 && !isYamlStructuralLine(content)) {
+    return false;
+  }
+  return true;
+}
+
+function evaluateYamlLine(
+  rawLine: string,
+  totalLines: number,
+  blockScalarIndent: number | null,
+): { valid: boolean; nextBlockScalarIndent: number | null } {
+  const content = rawLine.trim();
+  if (!content || content.startsWith('#')) {
+    return { valid: true, nextBlockScalarIndent: blockScalarIndent };
+  }
+  const leading = getLeadingWhitespaceLength(rawLine);
+  if (leading.hasTab) {
+    return { valid: false, nextBlockScalarIndent: null };
+  }
+  if (blockScalarIndent !== null && leading.length > blockScalarIndent) {
+    return { valid: true, nextBlockScalarIndent: blockScalarIndent };
+  }
+  if (content === '---' || content === '...') {
+    return { valid: true, nextBlockScalarIndent: null };
+  }
+  if (isYamlBlockScalarHeader(content)) {
+    return { valid: true, nextBlockScalarIndent: leading.length };
+  }
+  return {
+    valid: isYamlLineContentValid(content, leading.length, totalLines),
+    nextBlockScalarIndent: null,
+  };
+}
+
 function validateYamlSyntax(source: string): CodeValidationResult {
   const lines = source.split(/\r?\n/);
   let blockScalarIndent: number | null = null;
 
   for (let index = 0; index < lines.length; index += 1) {
-    const rawLine = lines[index];
-    const content = rawLine.trim();
-    if (!content || content.startsWith('#')) {
-      continue;
-    }
-
-    const leading = getLeadingWhitespaceLength(rawLine);
-    if (leading.hasTab) {
+    const step = evaluateYamlLine(lines[index], lines.length, blockScalarIndent);
+    if (!step.valid) {
       return { valid: false, detail: `L${index + 1}` };
     }
-
-    if (blockScalarIndent !== null) {
-      if (leading.length > blockScalarIndent) {
-        continue;
-      }
-      blockScalarIndent = null;
-    }
-
-    if (content === '---' || content === '...') {
-      continue;
-    }
-    if (isYamlBlockScalarHeader(content)) {
-      blockScalarIndent = leading.length;
-      continue;
-    }
-    if (hasUnclosedYamlQuotes(content)) {
-      return { valid: false, detail: `L${index + 1}` };
-    }
-    if (leading.length === 0 && lines.length > 1 && !isYamlStructuralLine(content)) {
-      return { valid: false, detail: `L${index + 1}` };
-    }
+    blockScalarIndent = step.nextBlockScalarIndent;
   }
 
   return { valid: true };
@@ -167,7 +183,7 @@ function skipInlineSpaces(line: string, start: number): number {
 }
 
 function isKeyChar(ch: string): boolean {
-  const code = ch.charCodeAt(0);
+  const code = ch.codePointAt(0) ?? -1;
   const isUpper = code >= 65 && code <= 90;
   const isLower = code >= 97 && code <= 122;
   const isDigit = code >= 48 && code <= 57;
