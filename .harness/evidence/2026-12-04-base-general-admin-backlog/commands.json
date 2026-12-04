@@ -5,7 +5,7 @@
   "evidenceState": "exercised",
   "runtimeSensitive": true,
   "runtimeLogs": [
-    ".harness/evidence/2026-12-04-base-general-admin-backlog/runtime-verification.log"
+    ".harness/evidence/2026-12-04-base-general-admin-backlog/runtime-verification.txt"
   ],
   "agent": {
     "tool": "other",

@@ -1,0 +1,3 @@
+[2026-12-04] Windows MinGW + CGO go vet ./...: PASS
+[2026-12-04] Windows MinGW + CGO go test -race -count=1 ./... (PANTHEON_TEST_DSN_REQUIRED=1, MySQL 8.0.36): PASS (all packages green, including internal/middleware 21.045s, modules/auth/login 268.735s, modules/auth/mfa 2.099s, modules/auth/security 23.197s, modules/auth/session 17.371s, modules/lowcode/dynamicmodule 58.935s, modules/lowcode/generator 1.683s, modules/platform 4.513s, modules/system/iam/user 103.542s, pkg/maintenance 1.056s, pkg/telemetry 1.088s)
+[2026-12-04] Cross-repo DTO/Response/Permission/Audit strict contracts: 0 findings
