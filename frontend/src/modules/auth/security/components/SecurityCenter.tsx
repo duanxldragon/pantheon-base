@@ -49,12 +49,13 @@ import {
 import SessionDetailModal from '../../session/components/SessionDetailModal';
 import '../../../../assets/list-page.css';
 import '../../auth.css';
+import type { TFunction } from 'i18next';
 
 const FormItem = Form.Item;
 const Row = Grid.Row;
 const Col = Grid.Col;
 
-type TranslateFn = (key: string, options?: Record<string, unknown>) => string;
+type TranslateFn = TFunction;
 
 const renderActivityTime = (value?: string | null) => {
   if (!value) {

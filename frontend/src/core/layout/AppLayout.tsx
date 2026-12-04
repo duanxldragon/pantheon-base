@@ -110,6 +110,7 @@ import {
 } from './layoutTabs';
 import { findMenuNodeByPath, useLayoutMenu } from './useLayoutMenu';
 import './index.css';
+import type { TFunction } from 'i18next';
 
 const { Header, Footer, Content } = Layout;
 type UserMenuActionKey = 'profile' | 'security' | 'lock' | 'logout';
@@ -156,7 +157,7 @@ interface NoticeRecentItem {
   message: string;
 }
 
-type TranslateLabel = (key: string, options?: Record<string, unknown>) => string;
+type TranslateLabel = TFunction;
 type NavigateToPath = (path: string) => void;
 
 async function resolveSilently<T>(task: Promise<T>): Promise<T | undefined> {

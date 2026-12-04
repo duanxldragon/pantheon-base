@@ -63,6 +63,7 @@ import {
 import { formatDateTime } from '../../../core/format/dateTime';
 import { usePermission } from '../../../hooks/usePermission';
 import '../../../assets/list-page.css';
+import type { TFunction } from 'i18next';
 const httpMethodSet = new Set(['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS', 'HEAD']);
 
 type JsonValue = string | number | boolean | null | JsonValue[] | { [key: string]: JsonValue };
@@ -294,10 +295,7 @@ function formatHandlerName(method: string) {
   return trimmed.replace(/-fm$/, '').replace(/^.*\//, '');
 }
 
-function getBusinessTypeMeta(
-  businessType: number,
-  t: (key: string, options?: Record<string, unknown>) => string,
-) {
+function getBusinessTypeMeta(businessType: number, t: TFunction) {
   const mapping: Record<number, { key: string; color: string }> = {
     0: { key: 'system.audit.businessType.other', color: 'gray' },
     1: { key: 'system.audit.businessType.insert', color: 'green' },
@@ -474,7 +472,7 @@ function getFailureMeta(
   };
 }
 
-type TranslateFn = (key: string, options?: Record<string, unknown>) => string;
+type TranslateFn = TFunction;
 
 const i18nLifecycleActionKeys: Record<string, string> = {
   observe: 'i18n.lifecycle.observe',
@@ -1301,9 +1299,7 @@ const OperationLogList: React.FC = () => {
     if (selectedRowKeys.length > 0) {
       const selectedRows = data.filter((item) => selectedRowKeys.includes(item.id));
       if (selectedRows.length !== selectedRowKeys.length) {
-        message.warning(
-          t('common.exportCurrentPageSelectionOnly'),
-        );
+        message.warning(t('common.exportCurrentPageSelectionOnly'));
         return;
       }
       exportSelectedOperationLogs(selectedRows);

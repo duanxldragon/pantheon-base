@@ -4,8 +4,9 @@ import { IconClose, IconPushpin } from '@arco-design/web-react/icon';
 import { preloadRouteComponent } from '../router/prefetch';
 import type { ShellLayoutMode } from '../shellState';
 import type { OpenedPageTab, TabActionKey } from './layoutTabs';
+import type { TFunction } from 'i18next';
 
-type TranslateLabel = (key: string, options?: Record<string, unknown>) => string;
+type TranslateLabel = TFunction;
 
 interface LayoutOpenedTabsProps {
   enabled: boolean;
