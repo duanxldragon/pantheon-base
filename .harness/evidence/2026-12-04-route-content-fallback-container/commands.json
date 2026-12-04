@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "taskId": "2026-12-04-route-content-fallback-container",
+  "repo": "pantheon-base",
+  "evidenceState": "exercised",
+  "agent": {
+    "tool": "codebuff",
+    "adapter": "windows"
+  },
+  "candidate": {
+    "worktree": "fix/route-content-fallback-container",
+    "baseCommit": "c5b8327f",
+    "foundation": "n/a (no backend change)"
+  },
+  "commands": [
+    {
+      "command": "npm run type-check",
+      "cwd": "frontend",
+      "status": "passed",
+      "notes": "tsc -b clean after the fallback container change."
+    },
+    {
+      "command": "npm run lint",
+      "cwd": "frontend",
+      "status": "passed",
+      "notes": "eslint . clean."
+    },
+    {
+      "command": "npm run build",
+      "cwd": "frontend",
+      "status": "passed",
+      "notes": "prebuild ran the static UI/shell contract checks including check:shell-visual-contract and check:ui-contract; vite build finished in 1.51s."
+    },
+    {
+      "command": "npm run test:unit",
+      "cwd": "frontend",
+      "status": "passed",
+      "notes": "35 files, 240 tests passed."
+    },
+    {
+      "command": "npx prettier --check src/components/feedback/RouteContentFallback.tsx src/index.css",
+      "cwd": "frontend",
+      "status": "passed",
+      "notes": "Both edited files already formatted."
+    }
+  ],
+  "gaps": [
+    "Playwright smoke suites were not executed: they require a running backend, database and browser stack in this environment.",
+    "The skeleton fallback was not visually inspected in a browser."
+  ]
+}
