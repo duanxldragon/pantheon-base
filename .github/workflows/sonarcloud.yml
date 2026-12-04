@@ -1,0 +1,45 @@
+name: SonarCloud
+
+# CI-based SonarCloud analysis.
+#
+# The SonarCloud GitHub App stopped reporting analyses for this repository on
+# 2026-11-30 (no analysis for main merges or any PR since), which left the
+# required `SonarCloud Code Analysis` status permanently missing and blocked
+# PRs. This workflow submits the analysis itself, keeps the branch metric
+# current, and gives .github/workflows/release-gate.yml an analysis to read for
+# the candidate commit.
+#
+# The job name must stay exactly `SonarCloud Code Analysis`: it is the required
+# status-check context in the `solo dev merge rules` branch ruleset.
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - release/**
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sonarcloud-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  sonarcloud:
+    name: SonarCloud Code Analysis
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: SonarCloud Scan
+        uses: SonarSource/sonarqube-scan-action@d209202bc7d53ff1cc128f7f907dac145c9d6ae9
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
