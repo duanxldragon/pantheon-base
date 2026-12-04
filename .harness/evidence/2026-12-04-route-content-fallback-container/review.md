@@ -22,3 +22,35 @@
   verified because the smoke stack was not available.
 - pantheon-ops still renders the fallback through `PageContainer`; if ops wants the same
   guarantee it needs the change through base foundation consumption.
+
+## Machine Readable
+
+```json
+{
+  "taskId": "2026-12-04-route-content-fallback-container",
+  "reviewer": "Primary agent self-review (L1 small diff; independent-review gap documented)",
+  "verdict": "approved",
+  "decision": "approved",
+  "scope": "RouteContentFallback container class and .route-content-fallback layout block",
+  "taskManifest": ".harness/tasks/2026-12-04-route-content-fallback-container/manifest.json",
+  "evidenceDir": ".harness/evidence/2026-12-04-route-content-fallback-container/",
+  "summaryFile": ".harness/evidence/2026-12-04-route-content-fallback-container/summary.md",
+  "reviewFile": ".harness/evidence/2026-12-04-route-content-fallback-container/review.md",
+  "changeRef": "none",
+  "planRefs": [
+    ".harness/tasks/2026-12-04-route-content-fallback-container/plan.md"
+  ],
+  "findings": [],
+  "linkage": {
+    "taskManifest": ".harness/tasks/2026-12-04-route-content-fallback-container/manifest.json",
+    "evidence": ".harness/evidence/2026-12-04-route-content-fallback-container/commands.json",
+    "evidenceDir": ".harness/evidence/2026-12-04-route-content-fallback-container/",
+    "summaryFile": ".harness/evidence/2026-12-04-route-content-fallback-container/summary.md",
+    "reviewFile": ".harness/evidence/2026-12-04-route-content-fallback-container/review.md",
+    "changeRef": "none",
+    "planRefs": [
+      ".harness/tasks/2026-12-04-route-content-fallback-container/plan.md"
+    ]
+  }
+}
+```
