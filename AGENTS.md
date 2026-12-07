@@ -10,6 +10,8 @@ English quick guide: [AGENTS.en.md](./AGENTS.en.md)
 
 开工和收口运行 `node ../pantheon-harness/scripts/harness/check-method-consumption.mjs --root . --source ../pantheon-harness`。`.harness/method-consumption.json` 固定本地消费的方法版本与规则哈希；验证时不得自动刷新。
 
+遵循消费方法中的轻量化执行纪律：单会话聚焦 1 个可验收垂直切片（显式复用既有公共 Helper，完成后开新会话）；审查限定明确用户路径与 P0/P1 阻断项，不做开放式“全面评估”；`pantheon-base` 优先由下游 `pantheon-ops` 暴露的真实共享缺口拉动演进；CI 仅阻断真实工程/安全/契约/编码/UI 门禁，纯过程仪式检查默认 Advisory。
+
 ## 必守规则
 
 - 任务先分层：`platform / system/auth / system/iam / system/org / system/config / business/*`；跨层先说边界再动手。
