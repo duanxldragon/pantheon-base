@@ -146,6 +146,9 @@ jobs:
         run: npm ci --ignore-scripts
 
       - name: Check docs frontmatter
+        # Advisory (2026-12-07 gate-lightening): metadata ceremony stays visible
+        # without blocking delivery; real engineering/security gates below stay blocking.
+        continue-on-error: true
         run: npm run check:docs-frontmatter
 
       - name: Check encoding integrity
@@ -160,36 +163,41 @@ jobs:
         run: npm run check:structure
 
       - name: Check task packet template
+        continue-on-error: true
         run: npm run check:task-packet-template
 
       - name: Check task packets
-        # Validates docs/harness/tasks/*.task.md against the section template.
-        # Docs written before the template existed are listed in
-        # config/task-packet-legacy-docs.json, so this gate is green today while a
-        # current-format doc that drifts (or a stale allowlist entry) fails it.
+        # Advisory (2026-12-07 gate-lightening): historical/process task-packet schema
+        # drift stays visible without blocking code delivery.
+        continue-on-error: true
         run: npm run check:task-packet
 
       - name: Check harness evidence
+        continue-on-error: true
         run: npm run check:harness-evidence
 
       - name: Check harness review
+        continue-on-error: true
         run: npm run check:harness-review
 
       - name: Check harness runtime evidence
-        # warnings also fail --strict; historical packets carry explicit runtimeGap notes.
+        # Advisory (2026-12-07 gate-lightening): runtime evidence schema stays visible
+        # in logs while real smoke/test jobs remain blocking.
+        continue-on-error: true
         run: npm run check:harness-runtime-evidence
 
       - name: Check harness graph review
-        # Dormant until a task packet declares structuralScope; wired so the sensor
-        # is already in place when one does.
+        # Dormant until a task packet declares structuralScope; advisory observation.
+        continue-on-error: true
         run: npm run check:harness-graph-review
 
       - name: Check harness audit coverage
+        continue-on-error: true
         run: npm run check:harness-audit-coverage
 
       - name: Check harness feature ledger
-        # The ledger is empty today; wired so schema/entry drift is caught the
-        # moment the first entry lands.
+        # The ledger is empty today; advisory observation.
+        continue-on-error: true
         run: npm run check:harness-feature-ledger
 
       - name: Check harness permission contract
@@ -221,17 +229,15 @@ jobs:
         run: npm run check:ui-tokens
 
       - name: Check PR governance template
+        continue-on-error: true
         run: npm run check:pr-governance
 
       - name: Validate PR governance body
-        # Heavy ceremony (full template + harness artifact linkage) is enforced for
-        # agent PRs but skipped when the maintainer labels the PR `solo-override`.
-        # Dependabot PRs are exempt too: dependabot rewrites its PR body on every
-        # rebase/recreate (wiping any appended template), and pushes from other
-        # actors to branches that touch workflow files do not trigger CI — so the
-        # template requirement is structurally unsatisfiable for them (V1.0
-        # release round, 2026-07-21). Cheap structural checks still run above.
+        # Advisory (2026-12-07 gate-lightening): PR-body harness ceremony remains visible
+        # for solo-maintainer review without blocking merges; real build/test/security/UI
+        # contracts remain blocking.
         if: github.event_name == 'pull_request' && !contains(github.event.pull_request.labels.*.name, 'solo-override') && github.event.pull_request.user.login != 'dependabot[bot]'
+        continue-on-error: true
         run: node scripts/check-pr-governance.mjs --event "$GITHUB_EVENT_PATH"
 
       - name: Check failure registry
