@@ -1,9 +1,9 @@
 ## 变更摘要
 
 - 改动层级：`platform`
-- 改动模块：`frontend/src/core/layout/{AppLayout.tsx,LayoutSideMenu.tsx,useLayoutMenu.tsx,index.css}`, `frontend/tests/unit/core/layout/useLayoutMenu.test.tsx`
-- 目标问题：共享侧栏在可路由父菜单（如 `业务域`、`服务目录`）与目录型父菜单上存在直达不自动展开与焦点高亮缺失、内嵌 `<button>` 键盘 `Enter` 双次触发秒关、缺少 `Space` / `ArrowRight` / `ArrowLeft` 键盘导航、单授权可见子项未按 `isPathAccessible` 降级跳转、空目录 `type: 'M'` 未剔除以及叶子点击双次 `navigate()` 重复推入浏览器历史的问题。
-- 预期影响：共享侧栏鼠标与键盘展开收起一致可靠，直达父/子路由自动展开且保持唯一焦点高亮（`aria-current="page"` + `.app-shell__submenu--self-selected`），无权父路由自动回退至首个有权可见子项，0 可见子项下可路由父项退化为无箭头叶子、空目录自动隐藏，叶子点击仅推入 1 条历史记录；登录页保持 0 改动。
+- 改动模块：`VERSION`, `docs/release-notes/*`, `frontend/src/core/layout/{LayoutSideMenu.tsx,useLayoutMenu.tsx}`, `frontend/tests/unit/core/layout/useLayoutMenu.test.tsx`, `frontend/tests/smoke/platform/shell-visual-contract.spec.ts`
+- 目标问题：清零 PR #550 合入后 SonarCloud 检出的 3 项前端 Code Smell（`LayoutSideMenu.tsx:41` `typescript:S1871` 相同箭头键分支合并、`useLayoutMenu.tsx:102` `typescript:S6606` 空值合并运算符 `??`、`useLayoutMenu.test.tsx:274` `typescript:S5906` `toHaveLength` 断言），收紧 `shell-visual-contract.spec.ts` 在多页签 DOM 缓存下等待当前可见 `SearchToolbar` 控件的就绪判定，并将产品 `VERSION` 与发布说明同步至 `0.21.1` 以准备 `pantheon-base-v0.21.1` Foundation Release。
+- 预期影响：SonarCloud 未决问题清零（0 Bug / 0 Vulnerability / 0 Code Smell），共享壳层烟测在多页签懒加载切换下稳定无竞态，`VERSION` 与即将发行的 `pantheon-base-v0.21.1` 严格一致；共享侧栏交互行为与登录页保持零回归。
 
 ## Harness 链路
 

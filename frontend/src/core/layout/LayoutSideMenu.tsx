@@ -35,10 +35,7 @@ function handleMenuContainerKeyDown(event: KeyboardEvent) {
     return;
   }
   const isExpanded = header.getAttribute('aria-expanded') === 'true';
-  if (event.key === 'ArrowRight' && !isExpanded) {
-    event.preventDefault();
-    header.click();
-  } else if (event.key === 'ArrowLeft' && isExpanded) {
+  if ((event.key === 'ArrowRight' && !isExpanded) || (event.key === 'ArrowLeft' && isExpanded)) {
     event.preventDefault();
     header.click();
   }
