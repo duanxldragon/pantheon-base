@@ -491,9 +491,12 @@ input.arco-input,
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
+  :root[data-pantheon-theme][data-pantheon-theme] *,
+  :root[data-pantheon-theme][data-pantheon-theme] *::before,
+  :root[data-pantheon-theme][data-pantheon-theme] *::after,
+  html:not([data-pantheon-theme]) body *,
+  html:not([data-pantheon-theme]) body *::before,
+  html:not([data-pantheon-theme]) body *::after {
     animation-duration: 0.01ms;
     animation-iteration-count: 1;
     scroll-behavior: auto;
