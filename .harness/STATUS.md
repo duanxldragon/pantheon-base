@@ -5,6 +5,7 @@
 ## 当前版本与任务
 
 - **2026-12-08 v0.21.0 交付（紧凑壳层、单行治理栏、全主题 WCAG AA 对比度与分包预取治理）**：
+  - [共享侧栏父子菜单展开、键盘激活、直达高亮与可见子项边界修复](./tasks/2026-12-08-base-sidebar-submenu-expansion-and-focus/manifest.json)（P1 / `in-progress`，待维护者 Touchpoint ③ 终验）：区分 `pantheon-base` 共享侧栏机制与 `pantheon-ops` 可路由父菜单配置（`业务域`、`服务目录`），修复可路由父菜单直达自动展开与唯一焦点高亮（`.app-shell__submenu--self-selected` + `aria-current="page"` 及多分组 `MenuNode.activeMenu` 递归匹配）、内嵌 `<button>` `Enter` 双次切换秒关并补齐 `Space` / `ArrowRight` / `ArrowLeft` 键盘交互、消除叶子点击双次 `navigate()` 历史入栈，并按 `isPathAccessible` 处理单授权子项回退与 0 可见子项（可路由 `C` 退化为无箭头叶子、空目录 `M` 隐藏）。9/9 单测、15 项 prebuild + `vite build`、真实 Chromium `1440×900` / `390×844` 明暗验证及独立 L2 评审（复审 `approved`）全部通过；下游 `pantheon-ops` 待 `v0.21.0` 正式发行同步。
   - [紧凑壳层、单行治理栏与共享图表/UI 契约升级](./tasks/2026-12-08-base-compact-shell-and-ui-contracts/manifest.json)（P1 / `completed`）：消除品牌区染色套框并与顶栏 `52px` 一字齐平，侧栏收敛为 `224px` 单叶子焦点与独立滚动，顶栏右侧改为无白边 Ghost 触发器并修复页签栏 ARIA 键盘导航；`GovernanceSummaryBar` 收敛为 `38px` 无框单行工作区页头并拍平权限/设置/字典/安全中心叠罗汉布局；补齐 `--brand-on-primary` / `--font-mono` 与 4 主题 × 明暗 56 组 WCAG AA 对比度门禁，扩展树摇版 `<ChartBox />`（`GraphChart` / `TreeChart` / `onNodeClick`）供下游退役 `OpsChartBox` 克隆，完成 `platform-builder` / `codemirror-vendor` 拆包与登录后空闲 API 预取风暴节流。
 - **2026-12-04 v0.20.0 交付（已完工，准备正式 Foundation Release）**：
   - [Base 安全与多租户边界加固](./tasks/2026-12-04-base-security-and-tenant-hardening/manifest.json)（P1 / `completed`）：修复 Lowcode 缺 `PlatformCapabilityMiddleware`、登录日志/会话清理漏租户上下文、用户单条/批量缺 DataScope、4 处 `system_setting` 未限 `tenant_id=0`、拆分 `/healthz`/`/readyz` 并修 K8s 探针、会话筛选 bug 与维护任务 Redis 分布式锁。

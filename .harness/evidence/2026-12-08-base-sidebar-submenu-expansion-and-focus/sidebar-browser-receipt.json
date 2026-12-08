@@ -1,0 +1,18 @@
+{
+  "verifiedAt": "2026-12-08T02:14:05.611Z",
+  "targetRepository": "pantheon-base",
+  "checks": {
+    "singleHistoryPushOnLeafClick": "PASS",
+    "childDirectLandingExpandAndHighlight": "PASS",
+    "singleAuthorizedVisibleChild": "PASS",
+    "zeroVisibleChildrenPresentation": "PASS",
+    "mouseAndKeyboardExpansion": "PASS"
+  },
+  "screenshots": [
+    "01-sidebar-expanded-light-1440.png",
+    "02-sidebar-zero-children-leaf-light-1440.png",
+    "03-sidebar-child-landing-dark-1440.png",
+    "04-sidebar-mobile-drawer-light-390.png"
+  ],
+  "consoleErrors": []
+}
