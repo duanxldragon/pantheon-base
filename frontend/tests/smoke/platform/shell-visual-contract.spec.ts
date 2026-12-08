@@ -720,7 +720,7 @@ test('setting workspace keeps summary and single-group config view on the shared
     };
   });
 
-  expect(overviewContract.summary?.display).toBe('flex');
+  expect(overviewContract.summary?.display).toBe('grid');
   expect(overviewContract.summary?.paddingTop).toBe('2px');
   expect(overviewContract.summary?.paddingBottom).toBe('4px');
   expect(overviewContract.anchorGrid?.display).toBe('flex');
@@ -826,7 +826,7 @@ test('high-sensitivity config pages keep a single summary shell without hero wal
   expect(moduleShellContract.alertCount).toBe(1);
   expect(moduleShellContract.alertDisplay).toBeTruthy();
   expect(moduleShellContract.hasDataTable || moduleShellContract.hasEmptyState).toBeTruthy();
-  expect(moduleShellContract.governanceDisplay).toBe('flex');
+  expect(moduleShellContract.governanceDisplay).toBe('grid');
   expect(moduleShellContract.metricCount).toBe(5);
   expect(new Set(moduleShellContract.metricTopOffsets).size).toBe(1);
   expect(moduleShellContract.tableBody?.paddingTop).toBe(modulePaddingTop);
