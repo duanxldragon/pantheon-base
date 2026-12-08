@@ -271,7 +271,7 @@ describe('shared sidebar submenu expansion, keyboard activation, direct landing,
     expect(bizHeader.getAttribute('aria-expanded')).toBe('false');
     fireEvent.keyDown(bizButton, { key: 'ArrowRight' });
     expect(bizHeader.getAttribute('aria-expanded')).toBe('true');
-    expect(navCalls.length).toBe(countBeforeArrows);
+    expect(navCalls).toHaveLength(countBeforeArrows);
 
     // Space on outer .arco-menu-inline-header toggles expansion cleanly.
     const svcButton = screen.getByRole('button', { name: '服务目录' });

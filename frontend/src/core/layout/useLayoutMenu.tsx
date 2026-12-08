@@ -99,7 +99,7 @@ function isRoutablePageMenu(
   if (!canNavigateToPath(item.path)) {
     return false;
   }
-  return Boolean(findRouteByPath(item.path) || item.component);
+  return Boolean(findRouteByPath(item.path) ?? item.component);
 }
 
 function findFirstAccessibleChildPath(
