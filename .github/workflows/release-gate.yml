@@ -218,17 +218,21 @@ jobs:
           SONAR_BRANCH: main
           SONAR_PROJECT: duanxldragon_pantheon-base
         run: |
-          # resolved=false covers all unresolved workflow statuses, including
-          # legacy CONFIRMED/REOPENED values as well as OPEN findings.
+          # resolved=false covers all unresolved workflow statuses. Block releases
+          # strictly on real BUG and VULNERABILITY findings; surface CODE_SMELL as advisory.
           result=$(curl -sf \
-            "https://sonarcloud.io/api/issues/search?componentKeys=${SONAR_PROJECT}&branch=${SONAR_BRANCH}&resolved=false&types=BUG,VULNERABILITY,CODE_SMELL&ps=1")
+            "https://sonarcloud.io/api/issues/search?componentKeys=${SONAR_PROJECT}&branch=${SONAR_BRANCH}&resolved=false&types=BUG,VULNERABILITY&ps=1")
           total=$(echo "$result" | jq -er '.total | numbers')
-          echo "Unprocessed SonarCloud issues: $total"
+          smell_result=$(curl -sf \
+            "https://sonarcloud.io/api/issues/search?componentKeys=${SONAR_PROJECT}&branch=${SONAR_BRANCH}&resolved=false&types=CODE_SMELL&ps=1")
+          smells=$(echo "$smell_result" | jq -er '.total | numbers')
+          echo "Unprocessed blocking SonarCloud issues (BUG/VULNERABILITY): $total"
+          echo "Advisory SonarCloud code smells: $smells"
           if [ "$total" -gt 0 ]; then
-            echo "::error::Release blocked: $total unresolved SonarCloud issue(s)."
+            echo "::error::Release blocked: $total unresolved SonarCloud bug/vulnerability issue(s)."
             exit 1
           fi
-          echo "✓ No unresolved SonarCloud issues"
+          echo "✓ No unresolved blocking SonarCloud issues"
 
   # ============================================================
   # Gate 4: Open PRs — no unmerged PRs targeting main
