@@ -4,6 +4,8 @@
 
 ## 当前版本与任务
 
+- **2026-12-08 v0.21.0 交付（紧凑壳层、单行治理栏、全主题 WCAG AA 对比度与分包预取治理）**：
+  - [紧凑壳层、单行治理栏与共享图表/UI 契约升级](./tasks/2026-12-08-base-compact-shell-and-ui-contracts/manifest.json)（P1 / `completed`）：消除品牌区染色套框并与顶栏 `52px` 一字齐平，侧栏收敛为 `224px` 单叶子焦点与独立滚动，顶栏右侧改为无白边 Ghost 触发器并修复页签栏 ARIA 键盘导航；`GovernanceSummaryBar` 收敛为 `38px` 无框单行工作区页头并拍平权限/设置/字典/安全中心叠罗汉布局；补齐 `--brand-on-primary` / `--font-mono` 与 4 主题 × 明暗 56 组 WCAG AA 对比度门禁，扩展树摇版 `<ChartBox />`（`GraphChart` / `TreeChart` / `onNodeClick`）供下游退役 `OpsChartBox` 克隆，完成 `platform-builder` / `codemirror-vendor` 拆包与登录后空闲 API 预取风暴节流。
 - **2026-12-04 v0.20.0 交付（已完工，准备正式 Foundation Release）**：
   - [Base 安全与多租户边界加固](./tasks/2026-12-04-base-security-and-tenant-hardening/manifest.json)（P1 / `completed`）：修复 Lowcode 缺 `PlatformCapabilityMiddleware`、登录日志/会话清理漏租户上下文、用户单条/批量缺 DataScope、4 处 `system_setting` 未限 `tenant_id=0`、拆分 `/healthz`/`/readyz` 并修 K8s 探针、会话筛选 bug 与维护任务 Redis 分布式锁。
   - [Ops 方案 B 共享工作台扩展与发行](./tasks/2026-12-04-base-ops-workbench-extensions/manifest.json)（P1 / `completed`）：新增后端 `RegisterShutdownHook` / `DashboardSectionProvider` / `RegisterUserStatusChangeHook`、前端 Dashboard 业务优先与自定义 `render` 插槽、默认首签去硬编码与刷新页签、`<ChartBox>`（`echarts/core` 按需）、懒加载 CodeMirror 6（YAML/JSON/行级 Diff）、运维原语补齐与命令面板注册口。

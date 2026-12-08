@@ -6,6 +6,12 @@ Pantheon Base 方法追踪记录。方法论本体位于 `pantheon-harness`。
 
 ---
 
+## [pantheon-base-v0.21.0] — 2026-12-08
+
+- Compact platform shell (`platform`) and single-focus navigation: align `.app-shell__brand` and `.app-shell__header` at a flush `52px` neutral solid bar (`var(--panel-bg-solid)`), narrow sider to `224px` (`64px` collapsed) with independent `.app-shell__menu-scroll` and single active-leaf selection focus, convert right top-bar controls to Ghost borderless triggers without dark-mode white borders, compact `.app-shell__tabs` to `36px` while fixing `ArrowLeft`/`ArrowRight` navigation and unnesting close buttons from `[role="tab"]`, and support optional `VITE_DEFAULT_SITE_NAME` build fallback while keeping `Pantheon Base` default.
+- Compact workspace headers across `platform` and `system/*`: refactor `GovernanceSummaryBar` into a `36~38px` borderless single-line workspace header (`<h1 className="governance-summary-bar__title">` + inline `tabular-nums` metric pills + secondary drawer trigger) without `eyebrow` chrome; flatten stacked panels on `PermissionList`/`PermissionWorkbenchTab`, `SettingOverviewPage`/`SettingGroupPage`, `DictItemTab`, `SecurityCenter`, `GovernanceCleanupBar`, and `Dashboard` while keeping `Login` untouched.
+- WCAG AA contrast across 4 themes × light/dark, bundle splitting, and post-login prefetch throttling: add `--brand-on-primary` and `--font-mono`, tune light `emerald` (`#007f56`) and dark `violet`/`slate` tokens so all 56 token/button pairs pass `check:contrast` (wired into `prebuild`), extend `<ChartBox />` with tree-shaken `GraphChart`/`TreeChart` + `onNodeClick` (`echartsRuntime.ts`), split `platform-builder` and `codemirror-vendor` Vite chunks, disable post-login idle API data prefetch bursts (`includeData: false`), and add `no-transition-all` / `no-undefined-legacy-token` rules to `check:ui-contract`.
+
 ## [pantheon-base-v0.20.0] — 2026-12-04
 
 - Harden multi-tenant isolation and DataScope boundaries: mount `PlatformCapabilityMiddleware` on `lowcode/generator` and `lowcode/dynamicmodule`, bind tenant context in `CleanupLoginLogs`/`CleanupHistoricSessions`, enforce `DataScope` on single/batch user endpoints, fix multi-role `custom` + `dept` union and empty-role fail-closed default, scope platform settings to `tenant_id = 0`, split `/healthz` and `/readyz` probes (with `/api/v1/health` compat), add Redis distributed locking to `pkg/maintenance`, configure OTLP propagator/sampler, and close Redis gracefully on shutdown.

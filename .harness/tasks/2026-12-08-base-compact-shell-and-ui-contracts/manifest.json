@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "taskId": "2026-12-08-base-compact-shell-and-ui-contracts",
+  "title": "Compact platform shell, single-line governance bar, WCAG AA contrast, and ChartBox graph extensions for v0.21.0",
+  "goal": "Reclaim above-the-fold operational workspace height across platform and system/*, enforce WCAG AA contrast across 4 themes x light/dark, split heavy Vite chunks, throttle post-login API prefetch bursts, and extend ChartBox for downstream pantheon-ops v0.21.0 consumption while keeping auth/login untouched.",
+  "status": "completed",
+  "priority": "P1",
+  "deliveryTier": "L2",
+  "primaryLayer": "platform",
+  "dependencyLayers": [
+    "platform",
+    "system/auth",
+    "system/iam",
+    "system/org",
+    "system/config"
+  ],
+  "runtimeSensitive": true,
+  "activation": "core",
+  "dependencies": [],
+  "taskDoc": "docs/harness/tasks/2026-12-08-base-compact-shell-and-ui-contracts.task.md",
+  "qualityProfiles": [
+    "ui-runtime",
+    "runtime-quality"
+  ],
+  "scope": {
+    "in": [
+      "Shell & navigation (platform): flush 52px neutral .app-shell__brand and .app-shell__header, 224px/64px sider with independent .app-shell__menu-scroll and single leaf focus, Ghost borderless right toolbar triggers, 36px .app-shell__tabs with horizontal ArrowLeft/ArrowRight roving focus and unnested close button, and optional VITE_DEFAULT_SITE_NAME fallback.",
+      "Compact GovernanceSummaryBar & system pages: 36-38px borderless single-line workspace header (<h1> + inline tabular-nums metric pills + secondary drawer toggle) without eyebrow chrome; flatten stacked panels across PermissionList/PermissionWorkbenchTab, SettingOverviewPage/SettingGroupPage, DictItemTab, SecurityCenter, GovernanceCleanupBar, and Dashboard.",
+      "WCAG AA contrast, bundle splitting & prefetch throttling: --brand-on-primary and --font-mono, emerald/violet/slate AA tuning with 56-pair check:contrast wired into prebuild, tree-shaken echartsRuntime.ts + ChartBox GraphChart/TreeChart/onNodeClick, platform-builder and codemirror-vendor chunks, includeData: false on post-login idle warmup, and check:ui-contract rules.",
+      "Publish official immutable Foundation Release pantheon-base-v0.21.0 for pantheon-ops consumption."
+    ],
+    "out": [
+      "Login page (frontend/src/modules/auth/login/*) layout or visual edits (0 diff enforced).",
+      "Business-domain (business/*) pages and APIs (owned by pantheon-ops)."
+    ]
+  },
+  "linkage": {
+    "taskManifest": ".harness/tasks/2026-12-08-base-compact-shell-and-ui-contracts/manifest.json",
+    "taskDoc": "docs/harness/tasks/2026-12-08-base-compact-shell-and-ui-contracts.task.md",
+    "evidenceDir": ".harness/evidence/2026-12-08-base-compact-shell-and-ui-contracts/",
+    "reviewFile": ".harness/evidence/2026-12-08-base-compact-shell-and-ui-contracts/review.md",
+    "changeRef": "none",
+    "planRefs": []
+  },
+  "acceptanceCriteria": [
+    "Brand bar and top header align at 52px without tinted inner card boxes; sider is 224px with single active-leaf focus; top-bar controls have zero dark-mode chalk-white borders; login page has 0 git diff.",
+    "GovernanceSummaryBar renders as a <=40px borderless single-line workspace header without eyebrow DOM, moving primary table workspace top offset to ~223px on 1440x900 desktop.",
+    "All 4 themes x light/dark (56 token/button pairs) pass check:contrast; all 15 frontend prebuild contracts, 40/40 unit test suites (264 tests), and 5-locale i18n audit pass.",
+    "Official Foundation Release pantheon-base-v0.21.0 tag and 4 SHA256-verified assets are published after Release Gate Summary turns green."
+  ],
+  "verificationPlan": {
+    "commands": [
+      "npm run --prefix frontend lint && npm run --prefix frontend type-check && npm run --prefix frontend build && npm run --prefix frontend test:unit && npm run --prefix frontend audit:i18n-locales",
+      "npm run check:ui-quality-gate && npm run check:ui-tokens && npm run check:structure && npm run check:harness-encoding && npm run test:foundation-release"
+    ],
+    "runtimeEvidence": [
+      "Chromium 1440x900 light/dark and 390x844 mobile rendered shell geometry & overflow verification (brandHeight=52, headerHeight=52, tabsHeight=37, governanceHeight=38, tableTopOffsetPx=223, overflow=false, consoleErrors=0)",
+      "Production Vite bundle chunk split verification (entry index-*.js 7.43 kB; lazy platform-builder, codemirror-vendor, echartsRuntime chunks)"
+    ],
+    "visualEvidence": {
+      "routes": [
+        "/dashboard",
+        "/system/user",
+        "/system/permission",
+        "/system/setting"
+      ],
+      "viewports": [
+        "1440x900",
+        "390x844"
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "states": [
+        "loading",
+        "empty",
+        "error",
+        "forbidden",
+        "partial-failure",
+        "stale"
+      ],
+      "accessibility": [
+        "keyboard-path",
+        "non-color-status",
+        "reduced-motion",
+        "screen-reader-name",
+        "visible-focus",
+        "zoom-200"
+      ]
+    }
+  },
+  "executionRoles": {
+    "implementerPosture": "Primary agent implements Base-first shell, governance bar, token contrast, bundle chunking, and mechanical UI contract gates.",
+    "reviewerPosture": [
+      "Architecture & Base-Ops inheritance boundary review",
+      "WCAG AA contrast, shell visual contract, and bundle/runtime verification review"
+    ]
+  },
+  "humanGates": [
+    "Maintainer approval received for compact shell/governance strategy and pantheon-base-v0.21.0 Foundation Release publication."
+  ],
+  "workspaceContext": {
+    "targetRepository": "pantheon-base",
+    "repositoryRole": "foundation-source",
+    "contextSyncExpectation": "required",
+    "releaseRequirement": "foundation-release"
+  }
+}

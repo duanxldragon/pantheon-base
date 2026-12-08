@@ -21,21 +21,17 @@ interface LayoutOpenedTabsProps {
   t: TranslateLabel;
 }
 
-// Keyboard model (manual-activation tabs): every tab is a tab stop; Enter and
-// Space activate the focused tab; Arrow keys / Home / End move focus between
-// tabs (Left/Right in horizontal mode, Up/Down in vertical mode). The close
-// button inside each tab is its own keyboard-accessible control.
+// Keyboard model (manual-activation horizontal tablist): active tab owns the
+// roving tab stop (tabIndex=0, inactive tabs=-1); Enter and Space activate the
+// focused tab; ArrowLeft/ArrowRight/Home/End move focus across the horizontal
+// tab strip in both shell layout modes. The close button is a sibling outside
+// [role="tab"] so interactive controls are never nested inside a tab role.
 function getTabFocusOffset(
-  layoutMode: ShellLayoutMode,
+  _layoutMode: ShellLayoutMode,
   key: string,
 ): number | 'home' | 'end' | null {
-  if (layoutMode === 'horizontal') {
-    if (key === 'ArrowRight') return 1;
-    if (key === 'ArrowLeft') return -1;
-  } else {
-    if (key === 'ArrowDown') return 1;
-    if (key === 'ArrowUp') return -1;
-  }
+  if (key === 'ArrowRight') return 1;
+  if (key === 'ArrowLeft') return -1;
   if (key === 'Home') return 'home';
   if (key === 'End') return 'end';
   return null;
@@ -125,16 +121,6 @@ const LayoutOpenedTabs: React.FC<LayoutOpenedTabsProps> = ({
             }
           >
             <div
-              role="tab"
-              tabIndex={0}
-              aria-selected={active}
-              ref={(element) => {
-                if (element) {
-                  tabRefs.current.set(item.path, element);
-                } else {
-                  tabRefs.current.delete(item.path);
-                }
-              }}
               className={[
                 'app-shell__tab',
                 active ? 'app-shell__tab--active' : '',
@@ -145,14 +131,9 @@ const LayoutOpenedTabs: React.FC<LayoutOpenedTabsProps> = ({
                 .filter(Boolean)
                 .join(' ')}
               draggable={!isHomeTab}
-              onClick={() => onNavigate(item.path)}
               onMouseEnter={() => {
                 preloadRouteComponent(item.path).catch(() => undefined);
               }}
-              onFocus={() => {
-                preloadRouteComponent(item.path).catch(() => undefined);
-              }}
-              onDoubleClick={() => onTabAction(item.path, 'close')}
               onMouseDown={(event) => {
                 if (event.button === 1) {
                   event.preventDefault();
@@ -208,23 +189,42 @@ const LayoutOpenedTabs: React.FC<LayoutOpenedTabsProps> = ({
                 setDraggingTabPath(null);
                 setDragOverTabPath(null);
               }}
-              onKeyDown={(event) => {
-                if (event.key === 'Enter' || event.key === ' ') {
-                  event.preventDefault();
-                  onNavigate(item.path);
-                  return;
-                }
-                const offset = getTabFocusOffset(layoutMode, event.key);
-                if (offset !== null) {
-                  event.preventDefault();
-                  moveTabFocus(offset, itemIndex);
-                }
-              }}
             >
-              {item.pinned ? <IconPushpin className="app-shell__tab-pin" /> : null}
-              <span className="app-shell__tab-label">
-                {item.titleKey ? t(item.titleKey) : item.fallbackTitle}
-              </span>
+              <div
+                role="tab"
+                tabIndex={active ? 0 : -1}
+                aria-selected={active}
+                className="app-shell__tab-trigger"
+                ref={(element) => {
+                  if (element) {
+                    tabRefs.current.set(item.path, element);
+                  } else {
+                    tabRefs.current.delete(item.path);
+                  }
+                }}
+                onClick={() => onNavigate(item.path)}
+                onDoubleClick={() => onTabAction(item.path, 'close')}
+                onFocus={() => {
+                  preloadRouteComponent(item.path).catch(() => undefined);
+                }}
+                onKeyDown={(event) => {
+                  if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    onNavigate(item.path);
+                    return;
+                  }
+                  const offset = getTabFocusOffset(layoutMode, event.key);
+                  if (offset !== null) {
+                    event.preventDefault();
+                    moveTabFocus(offset, itemIndex);
+                  }
+                }}
+              >
+                {item.pinned ? <IconPushpin className="app-shell__tab-pin" /> : null}
+                <span className="app-shell__tab-label">
+                  {item.titleKey ? t(item.titleKey) : item.fallbackTitle}
+                </span>
+              </div>
               {canCloseCurrent ? (
                 <button
                   type="button"

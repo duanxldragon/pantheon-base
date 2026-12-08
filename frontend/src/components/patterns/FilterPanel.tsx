@@ -11,6 +11,10 @@ interface FilterPanelProps {
   mobileCollapsed?: boolean;
 }
 
+/**
+ * @deprecated List pages must use SearchToolbar (`docs/frontend/DESIGN_ENGINEERING_GUIDE.md` §8.1).
+ * Kept exported in `src/components/index.ts` only for backward compatibility across foundation releases.
+ */
 const FilterPanel: React.FC<FilterPanelProps> = ({
   children,
   title,

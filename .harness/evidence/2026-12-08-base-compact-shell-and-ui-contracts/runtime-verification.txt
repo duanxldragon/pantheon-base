@@ -1,0 +1,4 @@
+Chromium Playwright rendered shell verification (1440x900 light/dark + 390x844 mobile):
+brandHeight=52 headerHeight=52 tabsHeight=37 governanceHeight=38 tableTopOffsetPx=223 eyebrowCount=0 horizontalOverflow=false mobile390Overflow=false consoleErrors=[]
+Vite production build entry chunk: dist/assets/index-BMPqtsja.js 7.43 kB (gzip 2.96 kB); platform-builder 246.00 kB; codemirror-vendor 365.82 kB.
+WCAG AA contrast check: 56/56 pairs passed across indigo/emerald/violet/slate x light/dark.
