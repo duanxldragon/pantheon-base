@@ -1392,6 +1392,15 @@
   align-self: stretch;
   gap: 6px;
   min-width: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
+  text-align: inherit;
+  appearance: none;
   outline: none;
   cursor: pointer;
 }

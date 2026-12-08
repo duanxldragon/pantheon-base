@@ -50,7 +50,7 @@ const LayoutOpenedTabs: React.FC<LayoutOpenedTabsProps> = ({
 }) => {
   const [draggingTabPath, setDraggingTabPath] = useState<string | null>(null);
   const [dragOverTabPath, setDragOverTabPath] = useState<string | null>(null);
-  const tabRefs = useRef(new Map<string, HTMLDivElement>());
+  const tabRefs = useRef(new Map<string, HTMLButtonElement>());
 
   const moveTabFocus = (offset: number | 'home' | 'end', currentIndex: number) => {
     if (tabs.length === 0) {
@@ -130,71 +130,14 @@ const LayoutOpenedTabs: React.FC<LayoutOpenedTabsProps> = ({
               ]
                 .filter(Boolean)
                 .join(' ')}
-              draggable={!isHomeTab}
-              onMouseEnter={() => {
-                preloadRouteComponent(item.path).catch(() => undefined);
-              }}
-              onMouseDown={(event) => {
-                if (event.button === 1) {
-                  event.preventDefault();
-                }
-              }}
-              onAuxClick={(event) => {
-                if (event.button === 1) {
-                  event.preventDefault();
-                  onTabAction(item.path, 'close');
-                }
-              }}
-              onDragStart={(event) => {
-                if (isHomeTab) {
-                  event.preventDefault();
-                  return;
-                }
-                setDraggingTabPath(item.path);
-                event.dataTransfer.effectAllowed = 'move';
-                event.dataTransfer.setData('text/plain', item.path);
-              }}
-              onDragOver={(event) => {
-                if (!draggingTabPath || draggingTabPath === item.path) {
-                  return;
-                }
-                const dragTab = tabs.find((tab) => tab.path === draggingTabPath);
-                if (
-                  !dragTab ||
-                  dragTab.path === homePath ||
-                  Boolean(dragTab.pinned) !== Boolean(item.pinned)
-                ) {
-                  return;
-                }
-                event.preventDefault();
-                event.dataTransfer.dropEffect = 'move';
-                if (dragOverTabPath !== item.path) {
-                  setDragOverTabPath(item.path);
-                }
-              }}
-              onDragLeave={() => {
-                if (dragOverTabPath === item.path) {
-                  setDragOverTabPath(null);
-                }
-              }}
-              onDrop={(event) => {
-                event.preventDefault();
-                if (draggingTabPath) {
-                  onMoveTab(draggingTabPath, item.path);
-                }
-                setDraggingTabPath(null);
-                setDragOverTabPath(null);
-              }}
-              onDragEnd={() => {
-                setDraggingTabPath(null);
-                setDragOverTabPath(null);
-              }}
             >
-              <div
+              <button
+                type="button"
                 role="tab"
                 tabIndex={active ? 0 : -1}
                 aria-selected={active}
                 className="app-shell__tab-trigger"
+                draggable={!isHomeTab}
                 ref={(element) => {
                   if (element) {
                     tabRefs.current.set(item.path, element);
@@ -204,6 +147,64 @@ const LayoutOpenedTabs: React.FC<LayoutOpenedTabsProps> = ({
                 }}
                 onClick={() => onNavigate(item.path)}
                 onDoubleClick={() => onTabAction(item.path, 'close')}
+                onMouseEnter={() => {
+                  preloadRouteComponent(item.path).catch(() => undefined);
+                }}
+                onMouseDown={(event) => {
+                  if (event.button === 1) {
+                    event.preventDefault();
+                  }
+                }}
+                onAuxClick={(event) => {
+                  if (event.button === 1) {
+                    event.preventDefault();
+                    onTabAction(item.path, 'close');
+                  }
+                }}
+                onDragStart={(event) => {
+                  if (isHomeTab) {
+                    event.preventDefault();
+                    return;
+                  }
+                  setDraggingTabPath(item.path);
+                  event.dataTransfer.effectAllowed = 'move';
+                  event.dataTransfer.setData('text/plain', item.path);
+                }}
+                onDragOver={(event) => {
+                  if (!draggingTabPath || draggingTabPath === item.path) {
+                    return;
+                  }
+                  const dragTab = tabs.find((tab) => tab.path === draggingTabPath);
+                  if (
+                    !dragTab ||
+                    dragTab.path === homePath ||
+                    Boolean(dragTab.pinned) !== Boolean(item.pinned)
+                  ) {
+                    return;
+                  }
+                  event.preventDefault();
+                  event.dataTransfer.dropEffect = 'move';
+                  if (dragOverTabPath !== item.path) {
+                    setDragOverTabPath(item.path);
+                  }
+                }}
+                onDragLeave={() => {
+                  if (dragOverTabPath === item.path) {
+                    setDragOverTabPath(null);
+                  }
+                }}
+                onDrop={(event) => {
+                  event.preventDefault();
+                  if (draggingTabPath) {
+                    onMoveTab(draggingTabPath, item.path);
+                  }
+                  setDraggingTabPath(null);
+                  setDragOverTabPath(null);
+                }}
+                onDragEnd={() => {
+                  setDraggingTabPath(null);
+                  setDragOverTabPath(null);
+                }}
                 onFocus={() => {
                   preloadRouteComponent(item.path).catch(() => undefined);
                 }}
@@ -224,7 +225,7 @@ const LayoutOpenedTabs: React.FC<LayoutOpenedTabsProps> = ({
                 <span className="app-shell__tab-label">
                   {item.titleKey ? t(item.titleKey) : item.fallbackTitle}
                 </span>
-              </div>
+              </button>
               {canCloseCurrent ? (
                 <button
                   type="button"
