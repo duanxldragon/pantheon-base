@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "taskId": "2026-12-08-base-compact-shell-and-ui-contracts",
+  "repo": "pantheon-base",
+  "evidenceState": "exercised",
+  "runtimeSensitive": true,
+  "runtimeLogs": [
+    ".harness/evidence/2026-12-08-base-compact-shell-and-ui-contracts/runtime-verification.txt"
+  ],
+  "agent": {
+    "tool": "other",
+    "adapter": "windows"
+  },
+  "candidate": {
+    "worktree": "feat/base-v021-compact-shell-and-ui-contracts",
+    "baseCommit": "2a82a196",
+    "foundation": "pantheon-base-v0.21.0"
+  },
+  "commands": [
+    {
+      "command": "npm run lint && npm run type-check && npm run build && npm run test:unit && npm run audit:i18n-locales",
+      "cwd": "frontend",
+      "status": "passed",
+      "notes": "0 ESLint warnings/errors; all 15 prebuild contracts passed (including 56/56 check:contrast and 287-file check:ui-contract); 40/40 Vitest files (264 tests) passed; 5 locales x 3101 keys passed."
+    },
+    {
+      "command": "npm run check:ui-quality-gate && npm run check:ui-tokens && npm run check:structure && npm run check:harness-encoding && npm run test:foundation-release",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "All root UI, token, structure, UTF-8 encoding, and foundation-release gates passed."
+    }
+  ],
+  "knownGaps": [
+    "Hosted CI Playwright smoke suites and official GitHub Release pantheon-base-v0.21.0 publication execute immediately after PR checks and Release Gate Summary turn green."
+  ],
+  "linkage": {
+    "taskPacket": "docs/harness/tasks/2026-12-08-base-compact-shell-and-ui-contracts.task.md",
+    "taskManifest": ".harness/tasks/2026-12-08-base-compact-shell-and-ui-contracts/manifest.json",
+    "evidenceDir": ".harness/evidence/2026-12-08-base-compact-shell-and-ui-contracts/",
+    "reviewFile": ".harness/evidence/2026-12-08-base-compact-shell-and-ui-contracts/review.md",
+    "changeRef": "none",
+    "planRefs": []
+  }
+}
