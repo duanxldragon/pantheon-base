@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "taskId": "2026-12-08-base-sidebar-submenu-expansion-and-focus",
+  "repo": "pantheon-base",
+  "evidenceState": "exercised",
+  "runtimeSensitive": true,
+  "runtimeLogs": [
+    ".harness/evidence/2026-12-08-base-sidebar-submenu-expansion-and-focus/sidebar-browser-receipt.json"
+  ],
+  "agent": {
+    "tool": "other",
+    "adapter": "windows"
+  },
+  "candidate": {
+    "workingTreeDirty": true,
+    "baseCommit": "fb625e7b",
+    "foundation": "pantheon-base-v0.21.0"
+  },
+  "commands": [
+    {
+      "command": "npm run type-check && npm run lint && npx vitest run tests/unit/core/layout/useLayoutMenu.test.tsx && npm run build",
+      "cwd": "frontend",
+      "status": "passed",
+      "exitCode": 0,
+      "notes": "0 TS errors, 0 ESLint errors/warnings, 8/8 useLayoutMenu unit tests passed, all 15 prebuild contracts passed (including check:shell-visual-contract, check:ui-contract across 287 files, check:contrast 56/56 AA pairs), Vite production build succeeded."
+    },
+    {
+      "command": "node ../pantheon-harness/scripts/harness/check-method-consumption.mjs --root . --source ../pantheon-harness && npm run check:ui-quality-gate && npm run check:structure && npm run check:task-packet && npm run check:harness-encoding",
+      "cwd": ".",
+      "status": "passed",
+      "exitCode": 0,
+      "notes": "Method consumption OK, UI quality gate 0 findings, structure contract 0 findings across 4852 files, task packet PASS, UTF-8 encoding strict 0 findings across 3674 files."
+    },
+    {
+      "command": "Real Chromium Playwright sidebar interaction matrix (1440x900 light/dark & 390x844 mobile across /dashboard, /system/user, /system/menu and routable parent submenu fixtures)",
+      "cwd": "frontend",
+      "status": "passed",
+      "exitCode": 0,
+      "notes": "All 5 checks PASS (mouse click & keyboard Enter/Space/ArrowRight/ArrowLeft expansion, child & routable-parent direct-landing auto-expand & unique aria-current='page', single authorized visible child fallback, 0-visible-child leaf degradation vs directory hiding, and single-step browser Back on leaf clicks); 0 console errors, 0px overflow."
+    }
+  ],
+  "browserEvidence": [
+    {
+      "viewport": "1440x900",
+      "url": "/dashboard",
+      "checkedStates": [
+        "loading",
+        "empty",
+        "forbidden"
+      ],
+      "consoleErrors": [],
+      "screenshot": ".harness/evidence/2026-12-08-base-sidebar-submenu-expansion-and-focus/01-sidebar-expanded-light-1440.png",
+      "screenshots": [
+        ".harness/evidence/2026-12-08-base-sidebar-submenu-expansion-and-focus/01-sidebar-expanded-light-1440.png",
+        ".harness/evidence/2026-12-08-base-sidebar-submenu-expansion-and-focus/02-sidebar-zero-children-leaf-light-1440.png"
+      ]
+    },
+    {
+      "viewport": "1440x900",
+      "url": "/system/menu",
+      "checkedStates": [
+        "loading",
+        "error",
+        "partial-failure",
+        "stale"
+      ],
+      "consoleErrors": [],
+      "screenshot": ".harness/evidence/2026-12-08-base-sidebar-submenu-expansion-and-focus/03-sidebar-child-landing-dark-1440.png",
+      "screenshots": [
+        ".harness/evidence/2026-12-08-base-sidebar-submenu-expansion-and-focus/03-sidebar-child-landing-dark-1440.png"
+      ]
+    },
+    {
+      "viewport": "390x844",
+      "url": "/system/user",
+      "checkedStates": [
+        "loading"
+      ],
+      "consoleErrors": [],
+      "screenshot": ".harness/evidence/2026-12-08-base-sidebar-submenu-expansion-and-focus/04-sidebar-mobile-drawer-light-390.png",
+      "screenshots": [
+        ".harness/evidence/2026-12-08-base-sidebar-submenu-expansion-and-focus/04-sidebar-mobile-drawer-light-390.png"
+      ]
+    }
+  ],
+  "knownGaps": [
+    "pantheon-ops remains locked to pantheon-base-v0.20.0 (0 shared drift) per Base-first contract and will inherit this shared sidebar fix upon consuming pantheon-base-v0.21.0 Foundation Release."
+  ],
+  "linkage": {
+    "taskPacket": "docs/harness/tasks/2026-12-08-base-sidebar-submenu-expansion-and-focus.task.md",
+    "taskManifest": ".harness/tasks/2026-12-08-base-sidebar-submenu-expansion-and-focus/manifest.json",
+    "evidenceDir": ".harness/evidence/2026-12-08-base-sidebar-submenu-expansion-and-focus/",
+    "reviewFile": ".harness/evidence/2026-12-08-base-sidebar-submenu-expansion-and-focus/review.md",
+    "changeRef": "none",
+    "planRefs": []
+  }
+}

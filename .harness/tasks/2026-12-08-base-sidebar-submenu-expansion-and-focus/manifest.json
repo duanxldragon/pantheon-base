@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "taskId": "2026-12-08-base-sidebar-submenu-expansion-and-focus",
+  "title": "Shared sidebar submenu expansion, keyboard activation, direct-landing highlight, and visibility boundary fixes",
+  "goal": "Fix shared sidebar mouse/keyboard submenu expansion, direct-landing auto-expand and highlight on routable and directory parents, single authorized child fallback, zero visible child presentation, and duplicate leaf history pushes.",
+  "status": "in-progress",
+  "priority": "P1",
+  "deliveryTier": "L2",
+  "primaryLayer": "platform",
+  "dependencyLayers": [
+    "platform",
+    "system/iam"
+  ],
+  "runtimeSensitive": true,
+  "activation": "core",
+  "dependencies": [
+    "2026-12-08-base-compact-shell-and-ui-contracts"
+  ],
+  "taskDoc": "docs/harness/tasks/2026-12-08-base-sidebar-submenu-expansion-and-focus.task.md",
+  "qualityProfiles": [
+    "ui-runtime",
+    "runtime-quality"
+  ],
+  "scope": {
+    "in": [
+      "Distinguish pantheon-base shared sidebar ownership from pantheon-ops routable parent menu config (业务域 / 服务目录) and document v0.20.0 vs HEAD behavior.",
+      "Auto-expand and highlight routable parent submenus on direct landing / activeMenu match while preserving single active visual focus.",
+      "Fix nested button Enter double-toggle on SubMenu, add Space activation on menu headers/items, and eliminate duplicate leaf navigate history pushes.",
+      "Handle single authorized visible child navigation via isPathAccessible and hide empty type-M / unauthorized zero-child parent groups while degrading authorized routable zero-child parents to clean leaves."
+    ],
+    "out": [
+      "Hand-copying shared layout files into pantheon-ops or modifying pantheon-ops/foundation-release.lock.json prior to an official Foundation Release.",
+      "Login page (frontend/src/modules/auth/login/*) edits."
+    ]
+  },
+  "linkage": {
+    "taskManifest": ".harness/tasks/2026-12-08-base-sidebar-submenu-expansion-and-focus/manifest.json",
+    "taskDoc": "docs/harness/tasks/2026-12-08-base-sidebar-submenu-expansion-and-focus.task.md",
+    "evidenceDir": ".harness/evidence/2026-12-08-base-sidebar-submenu-expansion-and-focus/",
+    "reviewFile": ".harness/evidence/2026-12-08-base-sidebar-submenu-expansion-and-focus/review.md",
+    "changeRef": "none",
+    "planRefs": []
+  },
+  "acceptanceCriteria": [
+    "Mouse click and keyboard (Enter / Space) reliably expand and collapse both routable parent submenus (业务域 / 服务目录 pattern) and directory submenus without snap-shut.",
+    "Direct landing on a child route or a routable parent route auto-expands the parent submenu and highlights the single active target.",
+    "A parent with a single authorized visible child navigates cleanly to that authorized child when the parent route itself is unroutable or unauthorized; zero visible children degrade authorized routable parents to a leaf without chevron and hide empty directory/unauthorized groups.",
+    "Clicking or pressing Enter on a sidebar leaf pushes at most one browser history entry so a single browser Back returns to the previous route."
+  ],
+  "verificationPlan": {
+    "commands": [
+      "npm run --prefix frontend type-check && npm run --prefix frontend lint && npm run --prefix frontend build && npm run --prefix frontend test:unit",
+      "npm run check:ui-quality-gate && npm run check:structure && npm run check:harness-encoding"
+    ],
+    "runtimeEvidence": [
+      "Real Chromium 1440x900 light/dark and 390x844 mobile sidebar mouse click, keyboard Enter/Space expansion, direct-landing highlight, and single-step browser Back verification"
+    ],
+    "visualEvidence": {
+      "routes": [
+        "/dashboard",
+        "/system/user",
+        "/system/menu"
+      ],
+      "viewports": [
+        "1440x900",
+        "390x844"
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "states": [
+        "loading",
+        "empty",
+        "error",
+        "forbidden",
+        "partial-failure",
+        "stale"
+      ],
+      "accessibility": [
+        "keyboard-path",
+        "non-color-status",
+        "reduced-motion",
+        "screen-reader-name",
+        "visible-focus",
+        "zoom-200"
+      ]
+    }
+  },
+  "executionRoles": {
+    "implementerPosture": "Primary agent diagnoses Base vs Ops boundary and implements Base-first shared sidebar fixes and regression tests.",
+    "reviewerPosture": [
+      "Independent code review verifying keyboard accessibility, single-focus styling, permission fallback, and Base-Ops release boundary."
+    ]
+  },
+  "humanGates": [
+    "Maintainer final visual/functional acceptance and authorization for next official Foundation Release consumption in pantheon-ops."
+  ],
+  "workspaceContext": {
+    "targetRepository": "pantheon-base",
+    "repositoryRole": "foundation-source",
+    "contextSyncExpectation": "deferred",
+    "releaseRequirement": "foundation-release"
+  }
+}

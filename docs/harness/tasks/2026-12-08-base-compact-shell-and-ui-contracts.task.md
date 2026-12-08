@@ -2,7 +2,7 @@
 title: Compact platform shell, single-line governance bar, WCAG AA contrast, and ChartBox graph extensions
 doc_type: Acceptance
 layer: platform
-status: Active
+status: Archived
 updated_at: 2026-12-08
 linked_contracts:
   - docs/contracts/PLATFORM_CONTRACT.md
