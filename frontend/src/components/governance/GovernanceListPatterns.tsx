@@ -3,7 +3,6 @@ import GovernanceSummaryBar, { type GovernanceSummaryMetric } from './Governance
 import { GovernanceRailToggleButton } from './GovernanceRail';
 
 export interface GovernanceListSummaryProps {
-  eyebrow?: React.ReactNode;
   title: React.ReactNode;
   description?: React.ReactNode;
   metrics: GovernanceSummaryMetric[];

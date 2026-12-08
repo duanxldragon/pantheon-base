@@ -14,7 +14,6 @@ export interface GovernanceSummaryMetric {
 
 export interface GovernanceSummaryBarProps {
   icon?: React.ReactNode;
-  eyebrow?: React.ReactNode;
   title?: React.ReactNode;
   description?: React.ReactNode;
   metrics: GovernanceSummaryMetric[];
