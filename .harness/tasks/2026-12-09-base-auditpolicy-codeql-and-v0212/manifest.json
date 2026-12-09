@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "taskId": "2026-12-09-base-auditpolicy-codeql-and-v0212",
+  "title": "Eliminate platform auditpolicy/logging CodeQL log-injection taint and prepare v0.21.2 release",
+  "goal": "Break CodeQL go/log-injection static taint flow in pkg/auditpolicy.Match and pkg/logging.SanitizeLogValue following Base-first rules, and synchronize VERSION + release notes for pantheon-base-v0.21.2.",
+  "status": "in-progress",
+  "priority": "P1",
+  "deliveryTier": "L2",
+  "primaryLayer": "platform",
+  "dependencyLayers": [
+    "platform"
+  ],
+  "runtimeSensitive": false,
+  "activation": "core",
+  "dependencies": [],
+  "taskDoc": "docs/harness/tasks/2026-12-09-base-auditpolicy-codeql-and-v0212.task.md",
+  "qualityProfiles": [
+    "auth-security"
+  ],
+  "scope": {
+    "in": [
+      "Store startup-registered Route values in auditpolicy registry.routes (map[Route]Route) so Match(c) returns the untainted registered Route on match and zero Route{} on miss.",
+      "Pre-strip CR/LF via strings.ReplaceAll in logging.SanitizeLogValue before strings.Map Unicode control scrubbing so CodeQL go/log-injection recognizes the sanitizer barrier.",
+      "Update VERSION to 0.21.2 and add RELEASE_NOTES_v0.21.2.md + index entries for pantheon-base-v0.21.2."
+    ],
+    "out": [
+      "Frontend UI or system domain API contract changes.",
+      "Direct hand-copying of shared files into pantheon-ops prior to pantheon-base-v0.21.2 release."
+    ]
+  },
+  "linkage": {
+    "taskManifest": ".harness/tasks/2026-12-09-base-auditpolicy-codeql-and-v0212/manifest.json",
+    "taskDoc": "docs/harness/tasks/2026-12-09-base-auditpolicy-codeql-and-v0212.task.md",
+    "evidenceDir": ".harness/evidence/2026-12-09-base-auditpolicy-codeql-and-v0212/",
+    "reviewFile": ".harness/evidence/2026-12-09-base-auditpolicy-codeql-and-v0212/review.md",
+    "changeRef": "none",
+    "planRefs": []
+  },
+  "acceptanceCriteria": [
+    "auditpolicy.Match(c) returns the startup-registered Route value when matched and zero Route{} when unmatched, with zero dataflow from c.Request.Method.",
+    "logging.SanitizeLogValue preserves identical CR/LF/Unicode control sanitization while invoking strings.ReplaceAll on CR/LF.",
+    "All pkg/auditpolicy, pkg/logging, and internal/middleware tests, golangci-lint, SonarCloud, and CodeQL gates pass with 0 findings, and VERSION is updated to 0.21.2."
+  ],
+  "verificationPlan": {
+    "commands": [
+      "cd backend && go test -v -count=1 ./pkg/auditpolicy/... ./pkg/logging/... ./internal/middleware/...",
+      "cd backend && golangci-lint run --timeout=5m --new-from-rev=main ./pkg/auditpolicy/... ./pkg/logging/... ./internal/middleware/...",
+      "npm run check:docs-frontmatter && npm run check:task-packet && npm run check:harness-evidence && npm run check:harness-review && npm run check:harness-adoption"
+    ],
+    "runtimeEvidence": []
+  },
+  "executionRoles": {
+    "implementerPosture": "Primary agent implements Base-first platform log-injection taint fix and prepares v0.21.2 release metadata.",
+    "reviewerPosture": [
+      "Independent read-only L2 review verifying taint-break semantics, backward compatibility, zero SonarCloud smells, and release metadata hygiene."
+    ]
+  },
+  "humanGates": [
+    "Maintainer final verification after pantheon-base-v0.21.2 consumption in pantheon-ops clears all CodeQL and SonarCloud issues."
+  ],
+  "workspaceContext": {
+    "targetRepository": "pantheon-base",
+    "repositoryRole": "foundation-source",
+    "contextSyncExpectation": "required",
+    "releaseRequirement": "foundation-release"
+  }
+}

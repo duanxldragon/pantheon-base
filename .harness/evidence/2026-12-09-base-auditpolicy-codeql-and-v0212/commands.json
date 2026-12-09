@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "taskId": "2026-12-09-base-auditpolicy-codeql-and-v0212",
+  "repo": "pantheon-base",
+  "evidenceState": "exercised",
+  "runtimeSensitive": false,
+  "agent": {
+    "tool": "other",
+    "adapter": "windows"
+  },
+  "candidate": {
+    "workingTreeDirty": false,
+    "baseCommit": "f18687a4",
+    "foundation": "pantheon-base-v0.21.1"
+  },
+  "commands": [
+    {
+      "command": "cd backend && go test -v -count=1 ./pkg/auditpolicy/... ./pkg/logging/... ./internal/middleware/...",
+      "cwd": "backend",
+      "status": "passed",
+      "exitCode": 0,
+      "notes": "All auditpolicy, logging (including TestSanitizeLogMessage / TestSanitizeLogFields), and request_context_middleware tests passed."
+    },
+    {
+      "command": "cd backend && golangci-lint run --timeout=5m --new-from-rev=main ./pkg/auditpolicy/... ./pkg/logging/... ./internal/middleware/...",
+      "cwd": "backend",
+      "status": "passed",
+      "exitCode": 0,
+      "notes": "0 issues reported by golangci-lint."
+    },
+    {
+      "command": "npm run check:docs-frontmatter && npm run check:task-packet && npm run check:harness-evidence && npm run check:harness-review && npm run check:harness-adoption && npm run check:structure && npm run check:harness-encoding",
+      "cwd": ".",
+      "status": "passed",
+      "exitCode": 0,
+      "notes": "All strict L2 Harness and repository governance checks passed with 0 findings."
+    }
+  ],
+  "knownGaps": [],
+  "linkage": {
+    "taskPacket": "docs/harness/tasks/2026-12-09-base-auditpolicy-codeql-and-v0212.task.md",
+    "taskManifest": ".harness/tasks/2026-12-09-base-auditpolicy-codeql-and-v0212/manifest.json",
+    "evidenceDir": ".harness/evidence/2026-12-09-base-auditpolicy-codeql-and-v0212/",
+    "summary": ".harness/evidence/2026-12-09-base-auditpolicy-codeql-and-v0212/summary.md",
+    "review": ".harness/evidence/2026-12-09-base-auditpolicy-codeql-and-v0212/review.md",
+    "reviewFile": ".harness/evidence/2026-12-09-base-auditpolicy-codeql-and-v0212/review.md",
+    "changeRef": "none",
+    "planRefs": []
+  }
+}
