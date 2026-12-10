@@ -46,8 +46,13 @@ IAM 负责成员读取授权和角色、用户列表。平台层验证入口启�
 
 ## 审核留痕
 
-- 高风险范围为 IAM 成员统计授权与租户边界。独立评审记录见 `.harness/evidence/2026-12-11-base-iam-ui-foundation/review.md`。
-- 正式发行校验四份资产及 tag commit。后续 Ops 消费另行验证锁和业务 overlay。
+- Copilot review：`automatic-policy`。两份独立审查记录附在任务证据中。
+- CodeQL 结果：本地安全模式检查通过。候选提交由 GitHub CodeQL 扫描。
+- GitHub checks 结果：本地发版前检查通过。PR 合并依照托管必过检查。
+- Auto-merge：`not-enabled`。PR 创建后按仓库流程检查合并状态。
+- Duplication Gate 结果：托管分析随候选提交执行。
+- 是否高风险改动：`yes`。独立评审覆盖 IAM 成员统计授权与租户边界。
+- Residual risk / follow-up：合并 SHA 通过 Release Gate Summary 后校验正式发行的 tag 和四个资产。Ops 消费验证锁和业务 overlay。
 
 ## 检查清单
 
