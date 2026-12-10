@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 1,
+  "taskId": "2026-12-11-base-iam-ui-foundation",
+  "repo": "pantheon-base",
+  "evidenceState": "exercised",
+  "runtimeSensitive": true,
+  "runtimeLogs": [
+    ".harness/evidence/2026-12-11-base-iam-ui-foundation/runtime.json"
+  ],
+  "agent": {
+    "tool": "codex",
+    "adapter": "windows"
+  },
+  "candidate": {
+    "workingTreeDirty": true,
+    "baseCommit": "f1ba3232ece8d14a80a901f63b9e600f8bb1d328",
+    "foundation": "pantheon-base-v0.22.0"
+  },
+  "commands": [
+    {
+      "command": "npm run verify:slice -- --infra local --race-mode host --full-race --report ../.local/ui-migration-20261210/base-verify-slice-canonical.json",
+      "cwd": ".",
+      "status": "passed",
+      "exitCode": 0,
+      "notes": "13 steps green. Local helper provisions disposable MySQL and two Redis instances. The standard verify:slice runs directly with MinGW CGO, go test -race -count=1 ./..., 271 frontend unit tests, Vite production build, and 18 system and workspace routes on real Chromium."
+    },
+    {
+      "command": "npm --prefix frontend run test:smoke:scripts",
+      "cwd": ".",
+      "status": "passed",
+      "exitCode": 0,
+      "notes": "32 passes. Isolated web port overrides the command's preset runner port and Playwright only receives its test arguments. The actual Windows Playwright child returns code null and signal SIGTERM, and the runner returns 1. With the prior handling restored, the runner returns 0 and the new regression fails."
+    },
+    {
+      "command": "node --test frontend/scripts/run-smoke-suite.test.mjs",
+      "cwd": ".",
+      "status": "passed",
+      "exitCode": 0,
+      "notes": "Windows subprocesses start hidden. The runner cases cover the isolated port, preserved test arguments, Windows signal termination and the original failure counterexample."
+    },
+    {
+      "command": "node .local/ui-migration-20261210/verify-local.mjs base --runtime ../.local/ui-migration-20261210/verify-ops-template.mjs --base-iam-visual",
+      "cwd": "..",
+      "status": "passed",
+      "exitCode": 0,
+      "notes": "Two real-browser scenarios. Dark theme, 200% CSS zoom, reduced motion, and permission-denied, loading, empty and failure fixtures. The actual role endpoint permission/tenant counterexamples run in the Go suite."
+    },
+    {
+      "command": "npm run check:security-patterns",
+      "cwd": ".",
+      "status": "passed",
+      "exitCode": 0,
+      "notes": "No new findings."
+    },
+    {
+      "command": "node ../pantheon-harness/scripts/harness/check-method-consumption.mjs --root . --source ../pantheon-harness --allow-descendant",
+      "cwd": ".",
+      "status": "passed",
+      "exitCode": 0,
+      "notes": "Seven policies match the recorded pin and the current descendant. Receipt unchanged."
+    }
+  ],
+  "browserEvidence": [
+    {
+      "url": "/system/role",
+      "viewport": "1440x900",
+      "theme": "light",
+      "checkedStates": [
+        "populated"
+      ],
+      "screenshots": [
+        ".harness/evidence/2026-12-11-base-iam-ui-foundation/screenshots/role-list-1440.png"
+      ],
+      "screenshot": ".harness/evidence/2026-12-11-base-iam-ui-foundation/screenshots/role-list-1440.png",
+      "consoleErrors": []
+    },
+    {
+      "url": "/system/role",
+      "viewport": "390x844",
+      "theme": "light",
+      "checkedStates": [
+        "drawer-open"
+      ],
+      "screenshots": [
+        ".harness/evidence/2026-12-11-base-iam-ui-foundation/screenshots/role-authorization-390.png"
+      ],
+      "screenshot": ".harness/evidence/2026-12-11-base-iam-ui-foundation/screenshots/role-authorization-390.png",
+      "consoleErrors": []
+    },
+    {
+      "url": "/system/role",
+      "viewport": "1440x900",
+      "theme": "dark",
+      "checkedStates": [
+        "populated"
+      ],
+      "screenshots": [
+        ".harness/evidence/2026-12-11-base-iam-ui-foundation/screenshots/role-dark-1440.png"
+      ],
+      "screenshot": ".harness/evidence/2026-12-11-base-iam-ui-foundation/screenshots/role-dark-1440.png",
+      "consoleErrors": []
+    },
+    {
+      "url": "/system/user",
+      "viewport": "1440x900",
+      "theme": "dark",
+      "checkedStates": [
+        "populated"
+      ],
+      "screenshots": [
+        ".harness/evidence/2026-12-11-base-iam-ui-foundation/screenshots/user-dark-1440.png"
+      ],
+      "screenshot": ".harness/evidence/2026-12-11-base-iam-ui-foundation/screenshots/user-dark-1440.png",
+      "consoleErrors": []
+    },
+    {
+      "url": "/system/role",
+      "viewport": "390x844",
+      "theme": "dark",
+      "checkedStates": [
+        "loading",
+        "empty",
+        "error",
+        "forbidden"
+      ],
+      "screenshots": [
+        ".harness/evidence/2026-12-11-base-iam-ui-foundation/screenshots/role-loading-390.png",
+        ".harness/evidence/2026-12-11-base-iam-ui-foundation/screenshots/role-empty-390.png",
+        ".harness/evidence/2026-12-11-base-iam-ui-foundation/screenshots/role-error-390.png",
+        ".harness/evidence/2026-12-11-base-iam-ui-foundation/screenshots/role-forbidden-390.png"
+      ],
+      "screenshot": ".harness/evidence/2026-12-11-base-iam-ui-foundation/screenshots/role-loading-390.png",
+      "consoleErrors": [
+        "Expected error and access-denied fixture responses were exercised."
+      ]
+    },
+    {
+      "url": "/system/user",
+      "viewport": "390x844",
+      "theme": "light",
+      "checkedStates": [
+        "selected",
+        "cleared",
+        "partial-permission"
+      ],
+      "screenshots": [
+        ".harness/evidence/2026-12-11-base-iam-ui-foundation/screenshots/mobile-selected.png",
+        ".harness/evidence/2026-12-11-base-iam-ui-foundation/screenshots/mobile-cleared.png"
+      ],
+      "screenshot": ".harness/evidence/2026-12-11-base-iam-ui-foundation/screenshots/mobile-selected.png",
+      "consoleErrors": []
+    }
+  ],
+  "knownGaps": [
+    "Hosted release checks and downstream lock follow the candidate merge."
+  ],
+  "linkage": {
+    "taskPacket": "docs/harness/tasks/2026-12-11-base-iam-ui-foundation.task.md",
+    "taskManifest": ".harness/tasks/2026-12-11-base-iam-ui-foundation/manifest.json",
+    "evidenceDir": ".harness/evidence/2026-12-11-base-iam-ui-foundation/",
+    "summaryFile": ".harness/evidence/2026-12-11-base-iam-ui-foundation/summary.md",
+    "reviewFile": ".harness/evidence/2026-12-11-base-iam-ui-foundation/review.md",
+    "changeRef": "none",
+    "planRefs": []
+  }
+}

@@ -617,6 +617,7 @@ export async function executeSliceVerification(options) {
     const sliceId = `${Date.now().toString(36)}${crypto.randomBytes(2).toString('hex')}`;
     let infra = null;
     let backendChild = null;
+    let backendStderr = '';
     const tmpDir = path.join(root, '.tmp');
     fs.mkdirSync(tmpDir, { recursive: true });
     const serverBin = path.join(
@@ -758,33 +759,27 @@ export async function executeSliceVerification(options) {
             PANTHEON_WORKSPACE_ROOT: root,
             PANTHEON_API_BASE_URL: `http://127.0.0.1:${backendPort}/api/v1`,
             PANTHEON_API_PROXY_TARGET: `http://127.0.0.1:${backendPort}`,
+            PANTHEON_SMOKE_WEB_PORT: String(vitePort),
           };
 
-          let backendStderr = '';
           backendChild = spawn(serverBin, [], {
             cwd: backendDir,
             env: serverEnv,
-            stdio: ['ignore', 'pipe', 'pipe'],
+            stdio: ['ignore', 'ignore', 'pipe'],
             shell: false,
             windowsHide: true,
           });
           backendChild.stderr?.setEncoding('utf8');
           backendChild.stderr?.on('data', (chunk) => {
-            backendStderr = (backendStderr + redactSecrets(chunk, secretValues)).slice(-8000);
+            backendStderr = redactSecrets(backendStderr + chunk, secretValues).slice(-8000);
           });
 
           await waitForHttpOk(`http://127.0.0.1:${backendPort}/api/v1/health`, 90000).catch(async () => {
             await waitForHttpOk(`http://127.0.0.1:${backendPort}/healthz`, 15000);
           });
 
-          const frontendPkg = JSON.parse(fs.readFileSync(path.join(feDir, 'package.json'), 'utf8')).scripts ?? {};
           for (const suiteName of plan.smokeSuites) {
-            const rawCmd = frontendPkg[suiteName] ?? '';
-            const usesSmokeRunner = rawCmd.includes('scripts/run-smoke-suite.mjs');
-            const npmArgs = usesSmokeRunner
-              ? ['run', suiteName, '--', '--port', String(vitePort), '--proxy-target', `http://127.0.0.1:${backendPort}`, '--api-base-url', `http://127.0.0.1:${backendPort}/api/v1`]
-              : ['run', suiteName];
-            const npmCmd = resolveNpmCommand(npmArgs);
+            const npmCmd = resolveNpmCommand(['run', suiteName]);
             const smokeRes = await runHiddenCommand(npmCmd.command, npmCmd.args, {
               cwd: feDir,
               env: serverEnv,
@@ -811,6 +806,7 @@ export async function executeSliceVerification(options) {
         durationMs: 0,
         stderrTail: redactSecrets(infraErr instanceof Error ? infraErr.message : String(infraErr), secretValues),
         stdoutTail: '',
+        ...(backendStderr ? { backendStderrTail: backendStderr } : {}),
       });
     } finally {
       await stopBackend();
