@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "taskId": "2026-12-11-base-iam-ui-foundation",
+  "title": "Base IAM list improvements and Foundation v0.22.0",
+  "goal": "Bring role metadata and responsive batch selection to the existing Base lists and publish the verified Foundation for Ops.",
+  "status": "in-progress",
+  "priority": "P1",
+  "deliveryTier": "L2",
+  "primaryLayer": "system/iam",
+  "dependencyLayers": [
+    "platform"
+  ],
+  "runtimeSensitive": true,
+  "activation": "core",
+  "dependencies": [],
+  "taskDoc": "docs/harness/tasks/2026-12-11-base-iam-ui-foundation.task.md",
+  "qualityProfiles": [
+    "permission-policy",
+    "ui-runtime"
+  ],
+  "scope": {
+    "in": [
+      "Role list metadata and authorization matrix entry",
+      "Narrow user batch selection",
+      "Canonical smoke runner and Foundation v0.22.0"
+    ],
+    "out": [
+      "Shared shell redesign",
+      "New permission codes or schema migrations",
+      "Ops business UI"
+    ]
+  },
+  "linkage": {
+    "taskManifest": ".harness/tasks/2026-12-11-base-iam-ui-foundation/manifest.json",
+    "taskDoc": "docs/harness/tasks/2026-12-11-base-iam-ui-foundation.task.md",
+    "evidenceDir": ".harness/evidence/2026-12-11-base-iam-ui-foundation/",
+    "reviewFile": ".harness/evidence/2026-12-11-base-iam-ui-foundation/review.md",
+    "changeRef": "none",
+    "planRefs": []
+  },
+  "acceptanceCriteria": [
+    "Role member counts follow concrete role member-read permission and tenant scope.",
+    "The authorization matrix opens from the authorized role action menu and supports keyboard focus.",
+    "Batch controls appear after user row selection at mobile widths and pagination remains accessible.",
+    "Canonical isolated gates and Foundation Release Gate Summary pass."
+  ],
+  "verificationPlan": {
+    "commands": [
+      "npm run verify:slice -- --infra local --race-mode host --full-race",
+      "npm --prefix frontend run test:smoke:scripts"
+    ],
+    "runtimeEvidence": [
+      "Real backend Chromium role list and authorization drawer plus narrow user selection rendering."
+    ],
+    "visualEvidence": {
+      "routes": [
+        "/system/role",
+        "/system/user"
+      ],
+      "viewports": [
+        "1440x900",
+        "390x844"
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "states": [
+        "loading",
+        "empty",
+        "error",
+        "forbidden",
+        "populated",
+        "selected",
+        "drawer-open"
+      ],
+      "accessibility": [
+        "keyboard-path",
+        "visible-focus",
+        "non-color-status",
+        "reduced-motion",
+        "screen-reader-name",
+        "zoom-200"
+      ]
+    }
+  },
+  "executionRoles": {
+    "implementerPosture": "Implement and verify the Base shared slice.",
+    "reviewerPosture": [
+      "Independent IAM/security review",
+      "Independent UI/runtime and release review"
+    ]
+  },
+  "humanGates": [
+    "Maintainer final visual and functional acceptance."
+  ],
+  "workspaceContext": {
+    "targetRepository": "pantheon-base",
+    "repositoryRole": "foundation-source",
+    "contextSyncExpectation": "required",
+    "releaseRequirement": "foundation-release"
+  }
+}

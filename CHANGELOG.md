@@ -6,6 +6,11 @@ Pantheon Base 方法追踪记录。方法论本体位于 `pantheon-harness`。
 
 ---
 
+## [pantheon-base-v0.22.0] — 2026-12-11
+
+- Show role data scope, permission and authorized member counts, with direct access to the authorization matrix.
+- Reveal mobile user batch controls on selection and fix isolated browser runner endpoint configuration.
+
 ## [pantheon-base-v0.21.0] — 2026-12-08
 
 - Compact platform shell (`platform`) and single-focus navigation: align `.app-shell__brand` and `.app-shell__header` at a flush `52px` neutral solid bar (`var(--panel-bg-solid)`), narrow sider to `224px` (`64px` collapsed) with independent `.app-shell__menu-scroll` and single active-leaf selection focus, convert right top-bar controls to Ghost borderless triggers without dark-mode white borders, compact `.app-shell__tabs` to `36px` while fixing `ArrowLeft`/`ArrowRight` navigation and unnesting close buttons from `[role="tab"]`, and support optional `VITE_DEFAULT_SITE_NAME` build fallback while keeping `Pantheon Base` default.

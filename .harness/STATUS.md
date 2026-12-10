@@ -4,6 +4,7 @@
 
 ## 当前版本与任务
 
+- **2026-12-11 v0.22.0 候选**。角色列表显示数据范围与权限、成员统计，用户列表支持窄屏批量操作。Base 发版后由 Ops 重建消费。 [任务清单](./tasks/2026-12-11-base-iam-ui-foundation/manifest.json)
 - **2026-12-09 v0.21.2 交付（平台层 CodeQL 日志注入污点根因切断与 Foundation Release 准备）**：
   - [平台层 auditpolicy/logging CodeQL 日志注入污点消除与 v0.21.2 发行准备](./tasks/2026-12-09-base-auditpolicy-codeql-and-v0212/manifest.json)（P1 / `in-progress`）：将 `auditpolicy.Match(c)` 改为返回启动期静态注册的 `Route` 值（切断 `c.Request.Method` 污点，未命中返回零值 `Route{}`），并在 `logging.SanitizeLogValue` 中前置 `strings.ReplaceAll` 消除 `\n`/`\r` 匹配 CodeQL Go 净化屏障，同步 `VERSION` 与发布说明至 `0.21.2`。
 - **2026-12-08 v0.21.0 交付（紧凑壳层、单行治理栏、全主题 WCAG AA 对比度与分包预取治理）**：

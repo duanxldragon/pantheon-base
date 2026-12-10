@@ -1,0 +1,11 @@
+# IAM list changes and Foundation v0.22.0
+
+The role list displays the saved data scope, explicit permission count and authorized member count. It opens the existing authorization matrix from the row menu. The user list reveals actions after selection at 768px and below.
+
+- The member-count query and member lists use the current tenant and membership binding. Role-specific read policy permits the count, including an explicit zero when there are no members.
+- The isolated smoke runner passes the backend and web endpoints through environment variables. The runner regression covers a preset CLI port, the isolated override and forwarded Playwright arguments.
+- Chromium captured the role list at 1440×900 and the authorization drawer at 390×844 against a real backend. A browser fixture exercised 390px user selection, partial permission and clearing, plus the 768px breakpoint. Pagination is below the table after mobile selection. [Role list](screenshots/role-list-1440.png) · [Authorization drawer](screenshots/role-authorization-390.png) · [User selection](screenshots/mobile-selected.png) · [Cleared selection](screenshots/mobile-cleared.png)
+- The canonical isolated verifier passed all 13 steps, including full Windows CGO race, 271 frontend unit cases, the production build and 18 real-backend route smoke cases. [Runtime receipt](runtime.json)
+- The final smoke-script suite passed 32 cases. The Windows signal regression fails against the prior runner behavior and passes with the repaired exit handling. Two independent reviews approved the candidate. [Review](review.md)
+- A targeted browser pass exercised both lists in dark mode, reduced motion and 200% CSS zoom. Response fixtures covered role loading, empty, failure and denied states. [Dark role list](screenshots/role-dark-1440.png) · [Dark user list](screenshots/user-dark-1440.png) · [Role empty state](screenshots/role-empty-390.png)
+- The hosted release gate targets the SHA merged to `main`. Ops adoption follows the verified GitHub release assets. [Release notes](notes/release-notes.md) · [Upgrade notes](notes/upgrade-notes.md)
