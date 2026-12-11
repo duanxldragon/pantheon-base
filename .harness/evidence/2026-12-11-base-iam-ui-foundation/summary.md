@@ -9,3 +9,11 @@ The role list displays the saved data scope, explicit permission count and autho
 - The final smoke-script suite passed 32 cases. The Windows signal regression fails against the prior runner behavior and passes with the repaired exit handling. Two independent reviews approved the candidate. [Review](review.md)
 - A targeted browser pass exercised both lists in dark mode, reduced motion and 200% CSS zoom. Response fixtures covered role loading, empty, failure and denied states. [Dark role list](screenshots/role-dark-1440.png) · [Dark user list](screenshots/user-dark-1440.png) · [Role empty state](screenshots/role-empty-390.png)
 - The hosted release gate targets the SHA merged to `main`. Ops adoption follows the verified GitHub release assets. [Release notes](notes/release-notes.md) · [Upgrade notes](notes/upgrade-notes.md)
+
+## Full Smoke follow-up
+
+PR #553 merged as `70d124e7`. The hosted Full Smoke run stopped when the control-thickness test measured zero visible controls on the department page, and Release Gate Summary failed on the same SHA. [Full Smoke run](https://github.com/duanxldragon/pantheon-base/actions/runs/48643133909) · [Release Gate](https://github.com/duanxldragon/pantheon-base/actions/runs/48643133976)
+
+The original assertion passed on a focused Windows rerun. The follow-up test waits for the textbox in the current search region before measuring the existing control styles. All 44 cases in `backoffice-ui-visual.spec.ts` passed against an isolated backend with Chromium after the change. Hosted verification of the follow-up and publication of Foundation v0.22.0 are pending.
+
+The scoped verifier passed all 11 steps, including 271 frontend unit tests, the production build and 18 real-backend route smoke cases. The smoke-script suite passed all 32 cases on a serial rerun after a port occupation test timed out waiting for readiness during parallel execution. Independent review found no P0 or P1 issue in the follow-up.
