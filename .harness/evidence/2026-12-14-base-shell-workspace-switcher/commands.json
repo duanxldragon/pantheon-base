@@ -72,7 +72,7 @@
     }
   ],
   "knownGaps": [
-    "Base standalone authorizes a single workspace, so the two-workspace Chromium proof runs in pantheon-ops after Foundation consumption (O01 packet), where the Ops module registers /ops/workbench."
+    "EXTERNAL_PROVIDER_UNAVAILABLE: Base standalone has no second consumer workspace; the two-workspace Chromium proof runs in pantheon-ops after Foundation consumption (O01), outside this repository."
   ],
   "linkage": {
     "taskManifest": ".harness/tasks/2026-12-14-base-shell-workspace-switcher/manifest.json",
@@ -83,5 +83,6 @@
     "reviewFile": ".harness/evidence/2026-12-14-base-shell-workspace-switcher/review.md",
     "changeRef": "none",
     "planRefs": []
-  }
+  },
+  "runtimeGap": "EXTERNAL_PROVIDER_UNAVAILABLE: Base standalone has no second consumer workspace; the two-workspace Chromium proof runs in pantheon-ops after Foundation consumption (O01), outside this repository."
 }

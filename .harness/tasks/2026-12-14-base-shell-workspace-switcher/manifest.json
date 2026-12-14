@@ -79,7 +79,10 @@
       "accessibility": [
         "keyboard-path",
         "visible-focus",
-        "screen-reader-name"
+        "screen-reader-name",
+        "non-color-status",
+        "reduced-motion",
+        "zoom-200"
       ]
     }
   },
