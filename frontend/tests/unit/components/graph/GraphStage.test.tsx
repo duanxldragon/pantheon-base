@@ -1,5 +1,5 @@
-import { cleanup, render, screen } from '@testing-library/react';
-import { afterEach, beforeAll, describe, expect, it } from 'vitest';
+import { cleanup, render, screen, waitFor } from '@testing-library/react';
+import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import GraphStage from '@/components/graph/GraphStage';
 import type { GraphStageLabels } from '@/components/graph/types';
 
@@ -41,7 +41,19 @@ describe('GraphStage', () => {
     expect(screen.getByRole('alert').textContent).toBe('boom');
   });
 
-  it('mounts the React Flow canvas for a non-empty graph', () => {
+  it('mounts the React Flow canvas for a non-empty graph', async () => {
+    const rectSpy = vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue({
+      x: 0,
+      y: 0,
+      top: 0,
+      left: 0,
+      right: 800,
+      bottom: 600,
+      width: 800,
+      height: 600,
+      toJSON: () => ({}),
+    } as DOMRect);
+
     const { container } = render(
       <GraphStage
         nodes={[
@@ -53,6 +65,7 @@ describe('GraphStage', () => {
       />,
     );
 
-    expect(container.querySelector('.react-flow')).not.toBeNull();
+    await waitFor(() => expect(container.querySelector('.react-flow')).not.toBeNull());
+    rectSpy.mockRestore();
   });
 });

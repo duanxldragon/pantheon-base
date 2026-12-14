@@ -1,17 +1,10 @@
-import { createContext, useContext, type ReactNode } from 'react';
+import { useContext } from 'react';
 import { Handle, Position, type Node, type NodeProps } from '@xyflow/react';
-import type { GraphStageLabels, GraphStageNode, GraphStageNodeData } from './types';
+import { GraphNodeRenderContext } from './GraphNodeContext';
+import type { GraphStageLabels, GraphStageNodeData } from './types';
 import './graph-stage.css';
 
 export type PantheonGraphNode = Node<GraphStageNodeData, 'pantheon'>;
-
-export interface GraphNodeRenderContextValue {
-  readonly labels: GraphStageLabels;
-  readonly readOnly: boolean;
-  readonly renderNode?: (node: GraphStageNode) => ReactNode;
-}
-
-export const GraphNodeRenderContext = createContext<GraphNodeRenderContextValue | null>(null);
 
 function resolveNodeAriaLabel(
   data: GraphStageNodeData,

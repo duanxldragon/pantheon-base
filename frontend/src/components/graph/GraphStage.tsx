@@ -17,17 +17,10 @@ import {
   type EdgeMouseHandler,
 } from '@xyflow/react';
 import '@xyflow/react/base.css';
-import GraphNodeCard, {
-  GraphNodeRenderContext,
-  type PantheonGraphNode,
-} from './GraphNode';
+import GraphNodeCard, { type PantheonGraphNode } from './GraphNode';
+import { GraphNodeRenderContext } from './GraphNodeContext';
 import { layoutGraph } from './layout';
-import type {
-  GraphStageEdge,
-  GraphStageLabels,
-  GraphStageNode,
-  GraphStageProps,
-} from './types';
+import type { GraphStageEdge, GraphStageLabels, GraphStageNode, GraphStageProps } from './types';
 import './graph-stage.css';
 
 const NODE_TYPES = { pantheon: GraphNodeCard };
@@ -89,10 +82,7 @@ function toFlowNodes(
   }));
 }
 
-function toFlowEdges(
-  edges: GraphStageEdge[],
-  selectedEdgeId: string | null | undefined,
-): Edge[] {
+function toFlowEdges(edges: GraphStageEdge[], selectedEdgeId: string | null | undefined): Edge[] {
   return edges.map((edge) => ({
     id: edge.id,
     source: edge.source,
@@ -146,11 +136,11 @@ function GraphStageCanvas({
 
   useEffect(() => {
     setFlowNodes(toFlowNodes(laidOut.nodes, selectedNodeId, readOnly));
-  }, [laidOut.nodes, readOnly, selectedNodeId]);
+  }, [laidOut.nodes, readOnly, selectedNodeId, setFlowNodes]);
 
   useEffect(() => {
     setFlowEdges(toFlowEdges(edges, selectedEdgeId));
-  }, [edges, selectedEdgeId]);
+  }, [edges, selectedEdgeId, setFlowEdges]);
 
   const reactFlow = useReactFlow<PantheonGraphNode, Edge>();
   const canvasRef = useRef<HTMLDivElement | null>(null);
@@ -167,9 +157,9 @@ function GraphStageCanvas({
         setReady(true);
       }
     };
-    update();
+    queueMicrotask(update);
     if (typeof ResizeObserver === 'undefined') {
-      setReady(true);
+      queueMicrotask(() => setReady(true));
       return;
     }
     const observer = new ResizeObserver(update);
@@ -340,7 +330,7 @@ function GraphStageCanvas({
               <Panel position="top-right">
                 <StageToolbar labels={labels} />
               </Panel>
-              {legend ?? labels.legend ? (
+              {(legend ?? labels.legend) ? (
                 <Panel position="bottom-left" className="pantheon-graph-stage__legend">
                   {legend ?? labels.legend}
                 </Panel>
@@ -358,9 +348,7 @@ function GraphStageCanvas({
           </GraphNodeRenderContext.Provider>
         )}
       </div>
-      {inspector ? (
-        <aside className="pantheon-graph-stage__inspector">{inspector}</aside>
-      ) : null}
+      {inspector ? <aside className="pantheon-graph-stage__inspector">{inspector}</aside> : null}
     </div>
   );
 }

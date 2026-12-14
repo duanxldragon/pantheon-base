@@ -5,13 +5,7 @@ import type { ReactNode } from 'react';
  * adapters map their own state machine values onto these tones.
  */
 export type GraphStageStatus =
-  | 'neutral'
-  | 'pending'
-  | 'running'
-  | 'success'
-  | 'warning'
-  | 'danger'
-  | 'skipped';
+  'neutral' | 'pending' | 'running' | 'success' | 'warning' | 'danger' | 'skipped';
 
 export type GraphStageEdgeStatus = 'default' | 'active' | 'error' | 'cycle';
 

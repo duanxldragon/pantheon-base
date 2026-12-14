@@ -98,16 +98,22 @@
         "dark"
       ],
       "states": [
-        "ready",
+        "loading",
         "empty",
         "error",
+        "forbidden",
+        "submitting",
+        "success",
+        "ready",
         "read-only"
       ],
       "accessibility": [
         "keyboard-path",
         "visible-focus",
+        "non-color-status",
         "reduced-motion",
-        "screen-reader-name"
+        "screen-reader-name",
+        "zoom-200"
       ]
     }
   },
