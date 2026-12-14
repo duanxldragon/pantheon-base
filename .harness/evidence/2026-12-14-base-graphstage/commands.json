@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "taskId": "2026-12-14-base-graphstage",
+  "repo": "pantheon-base",
+  "evidenceState": "exercised",
+  "runtimeSensitive": false,
+  "agent": {
+    "tool": "other",
+    "adapter": "windows"
+  },
+  "candidate": {
+    "workingTreeDirty": true,
+    "baseCommit": "8606ca97",
+    "foundation": "pantheon-base-v0.23.0"
+  },
+  "commands": [
+    {
+      "command": "npm install @xyflow/react@13.1.0 @dagrejs/dagre@3.1.5 --save --no-audit --no-fund",
+      "cwd": "frontend",
+      "status": "passed",
+      "exitCode": 0,
+      "notes": "21 packages added; exact versions later pinned in package.json and lock refreshed."
+    },
+    {
+      "command": "npm run type-check",
+      "cwd": "frontend",
+      "status": "passed",
+      "exitCode": 0,
+      "notes": "TypeScript project build passed."
+    },
+    {
+      "command": "npx vitest run tests/unit/components/graph",
+      "cwd": "frontend",
+      "status": "passed",
+      "exitCode": 0,
+      "notes": "2 test files and 6 tests passed: layered layout, siblings, dangling/self edges, empty graph, empty/error slots, non-empty mount."
+    },
+    {
+      "command": "npm run test:unit",
+      "cwd": "frontend",
+      "status": "passed",
+      "exitCode": 0,
+      "notes": "43 test files and 287 tests passed. Vitest logged worker termination timeouts after completion, but the run exited 0."
+    },
+    {
+      "command": "npm run build",
+      "cwd": "frontend",
+      "status": "passed",
+      "exitCode": 0,
+      "notes": "All 14 prebuild contracts passed plus Vite production build."
+    },
+    {
+      "command": "npm run build:lib",
+      "cwd": "frontend",
+      "status": "passed",
+      "exitCode": 0,
+      "notes": "Library build and declaration generation passed; index.esm.js 515.8 kB / 149.0 kB gzip."
+    },
+    {
+      "command": "node .tmp/graph-stage-preview/shoot.mjs",
+      "cwd": "frontend",
+      "status": "passed",
+      "exitCode": 0,
+      "notes": "Chromium captured light/dark 1440 and light 390; 0 console errors. React Flow width/height warnings appeared only during Playwright fullPage capture; a normal viewport load had 0 warnings."
+    }
+  ],
+  "browserEvidence": [
+    {
+      "viewport": "1440x900",
+      "url": ".tmp/graph-stage-preview/index.html",
+      "checkedStates": [
+        "ready",
+        "selected",
+        "running",
+        "success",
+        "danger",
+        "read-only"
+      ],
+      "consoleErrors": [],
+      "screenshot": ".harness/evidence/2026-12-14-base-graphstage/browser/graph-stage-light-1440.png",
+      "screenshots": [
+        ".harness/evidence/2026-12-14-base-graphstage/browser/graph-stage-light-1440.png"
+      ]
+    },
+    {
+      "viewport": "1440x900",
+      "url": ".tmp/graph-stage-preview/index.html",
+      "checkedStates": [
+        "ready",
+        "dark",
+        "selected",
+        "read-only"
+      ],
+      "consoleErrors": [],
+      "screenshot": ".harness/evidence/2026-12-14-base-graphstage/browser/graph-stage-dark-1440.png",
+      "screenshots": [
+        ".harness/evidence/2026-12-14-base-graphstage/browser/graph-stage-dark-1440.png"
+      ]
+    },
+    {
+      "viewport": "390x844",
+      "url": ".tmp/graph-stage-preview/index.html",
+      "checkedStates": [
+        "ready",
+        "mobile",
+        "inspector-stacked"
+      ],
+      "consoleErrors": [],
+      "screenshot": ".harness/evidence/2026-12-14-base-graphstage/browser/graph-stage-light-390.png",
+      "screenshots": [
+        ".harness/evidence/2026-12-14-base-graphstage/browser/graph-stage-light-390.png"
+      ]
+    }
+  ],
+  "knownGaps": [
+    "No product route consumes GraphStage yet; real deploy-template integration is the Ops task 2026-12-14-ops-deploy-template-drag-canvas.",
+    "Independent L2 review is pending; review.md is implementer self-review.",
+    "Application bundle delta is not measured because GraphStage is tree-shaken until a route imports it; library build includes it.",
+    "Browser-level drag-connect automation is deferred to the Ops integration task."
+  ],
+  "linkage": {
+    "taskManifest": ".harness/tasks/2026-12-14-base-graphstage/manifest.json",
+    "taskPacket": "docs/harness/tasks/2026-12-14-base-graphstage.task.md",
+    "evidence": ".harness/evidence/2026-12-14-base-graphstage/commands.json",
+    "evidenceDir": ".harness/evidence/2026-12-14-base-graphstage/",
+    "summaryFile": ".harness/evidence/2026-12-14-base-graphstage/summary.md",
+    "reviewFile": ".harness/evidence/2026-12-14-base-graphstage/review.md",
+    "changeRef": "none",
+    "planRefs": [
+      "docs/designs/FRONTEND_COMPONENT_PLAN.md",
+      "docs/designs/FOUNDATION_RELEASE_MODEL.md"
+    ]
+  }
+}
