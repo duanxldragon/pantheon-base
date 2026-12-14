@@ -4,6 +4,7 @@
 
 ## 当前版本与任务
 
+- **2026-12-14 v0.23.0 候选（共享壳层工作区切换）**。共享壳层按授权在 `系统管理` 与消费方登记的工作区之间切换；工作区由 `ModuleConfig.workspace` 声明，激活工作区跟随 URL，登录落点取有授权的菜单路径；仅一个工作区时保持现有单工作区壳层。 [任务](./tasks/2026-12-14-base-shell-workspace-switcher/manifest.json)
 - **2026-12-11 v0.22.0 候选**。角色列表显示数据范围与权限、成员统计，用户列表支持窄屏批量操作。Base 发版后由 Ops 重建消费。 [任务清单](./tasks/2026-12-11-base-iam-ui-foundation/manifest.json)
 - **2026-12-09 v0.21.2 交付（平台层 CodeQL 日志注入污点根因切断与 Foundation Release 准备）**：
   - [平台层 auditpolicy/logging CodeQL 日志注入污点消除与 v0.21.2 发行准备](./tasks/2026-12-09-base-auditpolicy-codeql-and-v0212/manifest.json)（P1 / `in-progress`）：将 `auditpolicy.Match(c)` 改为返回启动期静态注册的 `Route` 值（切断 `c.Request.Method` 污点，未命中返回零值 `Route{}`），并在 `logging.SanitizeLogValue` 中前置 `strings.ReplaceAll` 消除 `\n`/`\r` 匹配 CodeQL Go 净化屏障，同步 `VERSION` 与发布说明至 `0.21.2`。

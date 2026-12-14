@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "taskId": "2026-12-14-base-shell-workspace-switcher",
+  "title": "Base shell workspace switcher and Foundation v0.23.0",
+  "goal": "Let the shared shell switch between the authorized workspaces, keep the workspace in the URL, and publish the change as Foundation v0.23.0.",
+  "status": "in-progress",
+  "priority": "P1",
+  "deliveryTier": "L2",
+  "primaryLayer": "platform",
+  "dependencyLayers": [
+    "platform"
+  ],
+  "runtimeSensitive": true,
+  "activation": "core",
+  "dependencies": [],
+  "taskDoc": "docs/harness/tasks/2026-12-14-base-shell-workspace-switcher.task.md",
+  "qualityProfiles": [
+    "ui-runtime"
+  ],
+  "scope": {
+    "in": [
+      "Workspace registry, path ownership and authorized workspace visibility",
+      "Header workspace switcher and workspace-aware login landing",
+      "Foundation v0.23.0 release notes and consumer handoff"
+    ],
+    "out": [
+      "Consumer workbench pages and business menus",
+      "Platform governance data changes"
+    ]
+  },
+  "linkage": {
+    "taskManifest": ".harness/tasks/2026-12-14-base-shell-workspace-switcher/manifest.json",
+    "taskDoc": "docs/harness/tasks/2026-12-14-base-shell-workspace-switcher.task.md",
+    "evidenceDir": ".harness/evidence/2026-12-14-base-shell-workspace-switcher/",
+    "reviewFile": ".harness/evidence/2026-12-14-base-shell-workspace-switcher/review.md",
+    "changeRef": "none",
+    "planRefs": [
+      "docs/ops-ui-3000-migration/packets/B01.md"
+    ]
+  },
+  "acceptanceCriteria": [
+    "Only authorized workspaces appear in the switcher; a single workspace keeps the Base default shell.",
+    "The active workspace follows the URL, so refresh, share and re-login stay on the same page.",
+    "A consumer module declares a workspace through ModuleConfig without shell code.",
+    "Full unit suite, production build, smoke scripts and the Foundation Release Gate Summary pass."
+  ],
+  "verificationPlan": {
+    "commands": [
+      "node node_modules/vitest/vitest.mjs run (frontend)",
+      "node node_modules/typescript/bin/tsc -b (frontend)",
+      "node node_modules/vite/bin/vite.js build (frontend)",
+      "node ./scripts/check-menu-contract.mjs (frontend)",
+      "node ./scripts/check-shell-visual-contract.mjs (frontend)"
+    ],
+    "runtimeEvidence": [
+      "Real backend Chromium route smoke for the single-workspace Base shell; two-workspace switching is verified in pantheon-ops after Foundation consumption."
+    ],
+    "visualEvidence": {
+      "routes": [
+        "/dashboard",
+        "/system/user",
+        "/ops/workbench"
+      ],
+      "viewports": [
+        "1440x900",
+        "390x844"
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "states": [
+        "loading",
+        "empty",
+        "error",
+        "forbidden",
+        "switched"
+      ],
+      "accessibility": [
+        "keyboard-path",
+        "visible-focus",
+        "screen-reader-name"
+      ]
+    }
+  },
+  "executionRoles": {
+    "implementerPosture": "Implement and verify the Base shared slice.",
+    "reviewerPosture": [
+      "Independent platform/security review",
+      "Independent UI/runtime and release review"
+    ]
+  },
+  "humanGates": [
+    "Maintainer final visual and functional acceptance."
+  ],
+  "workspaceContext": {
+    "targetRepository": "pantheon-base",
+    "repositoryRole": "foundation-source",
+    "contextSyncExpectation": "required",
+    "releaseRequirement": "foundation-release"
+  }
+}

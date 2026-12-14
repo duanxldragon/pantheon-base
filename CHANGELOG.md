@@ -6,6 +6,11 @@ Pantheon Base 方法追踪记录。方法论本体位于 `pantheon-harness`。
 
 ---
 
+## [pantheon-base-v0.23.0] — 2026-12-14
+
+- Add the shared shell workspace switcher driven by `ModuleConfig.workspace`: a consumer declares `key`, `titleKey`, `homePath`, `matchPaths` and an optional `permission`; the switcher renders only when two or more workspaces are authorized. A single-workspace install keeps the current shell.
+- Resolve the active workspace from the URL with the longest path prefix, keep refresh and shared links on the same workspace, and land login in the authorized workspace that owns the reached menu entry. A workspace whose home is neither in the authorized menu nor covered by its permission stays hidden.
+
 ## [pantheon-base-v0.22.0] — 2026-12-11
 
 - Show role data scope, permission and authorized member counts, with direct access to the authorization matrix.
