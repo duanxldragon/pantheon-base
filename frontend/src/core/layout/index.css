@@ -566,6 +566,23 @@
   border-radius: var(--radius-md);
 }
 
+.app-shell__workspace-switch {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  min-width: 0;
+}
+
+.app-shell__workspace-switch .arco-radio-group-button {
+  border-radius: var(--radius-md);
+}
+
+.app-shell__workspace-switch .arco-radio-button {
+  font-size: var(--font-size-caption);
+  line-height: 20px;
+  padding: 0 10px;
+}
+
 .app-shell__header-meta {
   display: flex;
   align-items: center;
