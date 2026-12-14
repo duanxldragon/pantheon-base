@@ -6,6 +6,12 @@ Pantheon Base 方法追踪记录。方法论本体位于 `pantheon-harness`。
 
 ---
 
+## [pantheon-base-v0.24.0] — 2026-12-14
+
+- Add the shared `GraphStage` graph foundation: viewport, zoom/pan/fit, HTML nodes and SVG edges, selection, drag-to-connect, edge delete, layered dagre layout, toolbar, legend, inspector slot, read-only mode, empty/error slots and keyboard focus. Base owns the canvas primitives; consumers own node data, edge semantics and inspector forms.
+- Add the `--graph-*` token family and pin `@xyflow/react@13.1.0` plus `@dagrejs/dagre@3.1.5` (both MIT). Node positions are view state only; no layout persistence contract is added.
+- Include the `klauspost/compress` security bump for GHSA-fpmh-frq8-7rj8.
+
 ## [pantheon-base-v0.23.0] — 2026-12-14
 
 - Add the shared shell workspace switcher driven by `ModuleConfig.workspace`: a consumer declares `key`, `titleKey`, `homePath`, `matchPaths` and an optional `permission`; the switcher renders only when two or more workspaces are authorized. A single-workspace install keeps the current shell.
