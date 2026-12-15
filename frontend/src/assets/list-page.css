@@ -1,7 +1,22 @@
 .system-list__table-card.system-list__table-card > .arco-card-body {
+  position: relative;
   display: grid;
   gap: 12px;
   padding: var(--shell-table-card-padding);
+}
+
+.system-list__table-card > .arco-card-body:has(> .table-batch-action-bar, > .system-list__work-actions) .app-table__view-toolbar {
+  position: absolute;
+  top: var(--space-md);
+  right: var(--space-md-plus);
+  z-index: 2;
+  margin: 0;
+}
+
+.system-list__table-card > .arco-card-body:has(> .table-batch-action-bar, > .system-list__work-actions) .list-header-actions,
+.system-list__table-card > .arco-card-body:has(> .table-batch-action-bar, > .system-list__work-actions) .table-batch-action-bar__actions,
+.system-list__table-card > .arco-card-body:has(> .table-batch-action-bar, > .system-list__work-actions) .system-list__work-actions {
+  padding-right: calc(var(--shell-action-bar-min-height) + var(--space-md));
 }
 
 .system-list__table .arco-table-container {
@@ -1997,11 +2012,21 @@ body
     flex-basis: auto;
   }
 
-  .list-header-actions__utility .arco-btn,
   .list-header-actions__utility .arco-space-item,
-  .list-header-actions__primary .arco-btn,
   .list-header-actions__primary .arco-space-item {
+    display: flex;
+    flex: 1 1 100%;
+    gap: var(--space-sm);
     width: 100%;
+    min-width: 0;
+  }
+
+  .list-header-actions__utility .arco-btn,
+  .list-header-actions__primary .arco-btn {
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+    padding-inline: var(--space-sm);
   }
 
   .list-header-actions__utility .arco-popconfirm-trigger,
