@@ -159,5 +159,5 @@ platform
 - [x] Verification run or exception recorded
 - [x] Evidence saved or summarized
 - [x] Review completed
-- [ ] Dependabot PRs handled
+- [x] Dependabot PRs handled
 - [ ] Maintainer acceptance

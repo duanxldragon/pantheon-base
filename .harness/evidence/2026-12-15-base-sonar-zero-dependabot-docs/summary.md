@@ -47,9 +47,14 @@
 ## 远程收口状态
 
 - Dependabot SonarCloud secrets 已配置（`gh secret list --app dependabot` 确认 `SONAR_TOKEN` 与 `SONAR_HOST_URL`）。
-- 本任务 PR 合并后需确认 `main` SonarCloud unresolved issues = 0 并更新/合并 #556 / #557 / #558；详细命令结果见 `commands.json` 与最终交付说明。
+- 本任务主 PR #563 已合并（`6a1a384f`，全部 required checks 通过，含 Docs Governance、SonarCloud Code Analysis、PR Smoke Modules）。
+- #563 合并后 main SonarCloud 新暴露 2 个 `typescript:S5906`（`expect(.length).toBe`），follow-up PR #564 改为 `toHaveLength` 并合并（`f5f68d16`）。
+- Dependabot PR #556（root devDeps，合并 `88ea0922`）、#557（frontend deps，合并 `fc050b87`）、#558（GitHub Actions，合并 `65f1f7ab`）均已更新分支并合并；当前无开放 PR。
+- `main` 最新 commit `65f1f7abd539501eec597339a6b9fcc51f92c5ac` 的 SonarCloud 分析：Quality Gate `OK`，未解决 `BUG`/`VULNERABILITY`/`CODE_SMELL` total = `0`（analysis `51cfc797-e6ad-4bd5-ab4a-75e160719a1d`）。
+- `main` SonarCloud workflow（run `49463964689`）执行成功。
 
 ## 剩余 gap
 
-- 本地无法代替远程 `main` SonarCloud 分析与 GitHub required checks，最终以本任务 PR 合并后的 main run、SonarCloud API 查询与 Dependabot PR 检查结果为准。
+- 维护者最终验收（Human Gate）待确认。
+- 既有独立差异：`check-method-consumption` 的 `sourceCommit` pin 与 sibling `pantheon-harness` HEAD 不一致，本轮未修改 receipt/pin。
 - `pantheon-ops` 侧存在历史 in-progress 任务与既有 Dependabot PR，不在本任务范围内。
