@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "taskId": "2026-12-15-base-sonar-zero-dependabot-docs",
+  "title": "Base SonarCloud zero issues, PR gate alignment, Dependabot PRs and README truth sync",
+  "goal": "Resolve all 7 open SonarCloud issues on pantheon-base main, enforce zero Sonar issues in Release Gate, configure Dependabot Sonar secrets and handle open Dependabot PRs, and update README/status/quality docs to reflect the real project state.",
+  "status": "in-progress",
+  "priority": "P1",
+  "deliveryTier": "L2",
+  "primaryLayer": "platform",
+  "dependencyLayers": [
+    "platform",
+    "system/iam"
+  ],
+  "runtimeSensitive": false,
+  "activation": "core",
+  "dependencies": [],
+  "taskDoc": "docs/harness/tasks/2026-12-15-base-sonar-zero-dependabot-docs.task.md",
+  "qualityProfiles": [
+    "ui-runtime",
+    "ci-workflow"
+  ],
+  "baseline": {
+    "mainCommit": "6c73800a36b45eae245bb7ed85d2cc8eed0b2aef",
+    "foundationVersion": "pantheon-base-v0.24.1",
+    "foundationCommit": "6c73800a36b45eae245bb7ed85d2cc8eed0b2aef"
+  },
+  "scope": {
+    "in": [
+      "Fix 7 SonarCloud issues without suppressions",
+      "Tighten Release Gate SonarCloud zero-issue enforcement and host fallback",
+      "Configure Dependabot Sonar secrets and process open Dependabot PRs #556/#557/#558",
+      "Add colorMode branch coverage to satisfy coverage threshold",
+      "Update README/STATUS/quality docs to real current state"
+    ],
+    "out": [
+      "Backend business logic, migrations, permission/menu/audit/i18n contract changes",
+      "GraphStage public API or visual changes",
+      "Sonar suppressions (NOSONAR/eslint-disable/ts-ignore)",
+      "Unrelated historical in-progress task acceptance"
+    ]
+  },
+  "expectedFiles": {
+    "create": [
+      ".harness/tasks/2026-12-15-base-sonar-zero-dependabot-docs/manifest.json",
+      "docs/harness/tasks/2026-12-15-base-sonar-zero-dependabot-docs.task.md",
+      ".harness/evidence/2026-12-15-base-sonar-zero-dependabot-docs/summary.md",
+      ".harness/evidence/2026-12-15-base-sonar-zero-dependabot-docs/commands.json",
+      ".harness/evidence/2026-12-15-base-sonar-zero-dependabot-docs/review.md"
+    ],
+    "modify": [
+      "frontend/src/components/graph/GraphNode.tsx",
+      "frontend/src/components/graph/GraphStage.tsx",
+      "frontend/src/core/layout/AppLayout.tsx",
+      "frontend/src/core/workspace/registry.ts",
+      "frontend/tests/unit/core/theme/colorMode.test.ts",
+      "frontend/tests/unit/core/workspace/registry.test.ts",
+      "backend/modules/system/iam/role/role_member_count_test.go",
+      ".github/workflows/sonarcloud.yml",
+      ".github/workflows/release-gate.yml",
+      "tests/scripts/release-gate-workflow.test.mjs",
+      "README.md",
+      "README.en.md",
+      "docs/README.md",
+      "docs/README.en.md",
+      "docs/designs/QUALITY_AND_SECURITY_STRATEGY.md",
+      "docs/designs/QUALITY_AND_SECURITY_STRATEGY.en.md",
+      "docs/harness/tasks/2026-12-15-base-graphstage-fit-view.task.md",
+      ".harness/STATUS.md",
+      ".harness/TASK_INDEX.md"
+    ],
+    "doNotTouch": [
+      "backend business/auth/system production code and contracts",
+      "historical releases/notes/assets",
+      "pantheon-ops repository"
+    ]
+  },
+  "harnessProfile": {
+    "template": "admin-platform",
+    "overlay": "pantheon-base",
+    "ownerLayer": "platform",
+    "coverageDimensions": [
+      "behaviour",
+      "architecture-fitness",
+      "maintainability"
+    ]
+  },
+  "acceptanceCriteria": [
+    "A1 SonarCloud main unresolved BUG/VULNERABILITY/CODE_SMELL = 0, quality gate OK, Release Gate enforces zero.",
+    "A2 Frontend 44 test files / 293 tests and coverage thresholds pass; type-check/lint/build/build:lib pass.",
+    "A3 Role member count test behavior unchanged and Go test passes.",
+    "A4 Dependabot PRs #556/#557/#558 handled and green or explicit blocker recorded; no non-Dependabot open PRs.",
+    "A5 README/STATUS/quality docs match current version, capabilities, Go version, ruleset and Sonar policy."
+  ],
+  "verificationPlan": {
+    "commands": [
+      "cd frontend && npm run type-check && npm run lint && npm run test:unit:coverage && npm run build && npm run build:lib",
+      "cd backend && go test ./modules/system/iam/role/...",
+      "npm run check:docs-frontmatter && npm run test:docs-frontmatter",
+      "npm run check:task-packet && npm run check:harness-evidence && npm run check:harness-review && npm run check:harness-runtime-evidence"
+    ],
+    "runtimeEvidence": [
+      "GitHub Actions PR/main checks and SonarCloud API unresolved issue query"
+    ],
+    "visualEvidenceExemption": {
+      "scope": "governance-only",
+      "noRenderedSurfaceChanged": true,
+      "humanApprovalRequired": true,
+      "reason": "GraphNode/GraphStage/AppLayout changes only replace ARIA roles/elements and refactor render branching; class names, rendered structure, styles and visible layout are unchanged. colorMode test changes cover existing behavior only. No rendered UI surface changed."
+    }
+  },
+  "executionRoles": {
+    "implementerPosture": "fix Sonar issues without suppressions, align gates/docs, handle Dependabot PRs",
+    "reviewerPosture": [
+      "Sonar issue resolution and no behavior regression",
+      "Dependabot/CI gate correctness",
+      "README/docs truthfulness"
+    ]
+  },
+  "humanGates": [
+    "Maintainer confirms SonarCloud zero issues and documentation sync."
+  ],
+  "linkage": {
+    "taskManifest": ".harness/tasks/2026-12-15-base-sonar-zero-dependabot-docs/manifest.json",
+    "taskDoc": "docs/harness/tasks/2026-12-15-base-sonar-zero-dependabot-docs.task.md",
+    "evidenceDir": ".harness/evidence/2026-12-15-base-sonar-zero-dependabot-docs/",
+    "reviewFile": ".harness/evidence/2026-12-15-base-sonar-zero-dependabot-docs/review.md",
+    "changeRef": "none",
+    "planRefs": [
+      "docs/designs/QUALITY_AND_SECURITY_STRATEGY.md",
+      "docs/designs/FOUNDATION_RELEASE_MODEL.md"
+    ]
+  },
+  "workspaceContext": {
+    "targetRepository": "pantheon-base",
+    "repositoryRole": "foundation-source",
+    "contextSyncExpectation": "not-required",
+    "releaseRequirement": "none"
+  }
+}

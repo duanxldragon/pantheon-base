@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "taskId": "2026-12-15-base-graphstage-fit-view",
+  "repo": "pantheon-base",
+  "evidenceState": "exercised",
+  "runtimeSensitive": false,
+  "agent": {
+    "tool": "other",
+    "adapter": "windows"
+  },
+  "candidate": {
+    "workingTreeDirty": true,
+    "baseCommit": "d056c6cf3353481dc9cab7968bb8797359fddd1d",
+    "foundation": "pantheon-base-v0.24.0"
+  },
+  "commands": [
+    {
+      "command": "npm run type-check",
+      "cwd": "frontend",
+      "status": "passed",
+      "notes": "tsc -b 通过"
+    },
+    {
+      "command": "npm run lint",
+      "cwd": "frontend",
+      "status": "passed",
+      "notes": "eslint . 通过"
+    },
+    {
+      "command": "npx vitest run tests/unit/components/graph",
+      "cwd": "frontend",
+      "status": "passed",
+      "notes": "3 文件 / 9 用例通过（layout 3 + GraphStage 3 + GraphStage.fit 3）"
+    },
+    {
+      "command": "VITEST_MAX_WORKERS=4 npm run test:unit",
+      "cwd": "frontend",
+      "status": "passed",
+      "notes": "44 文件 / 290 用例通过"
+    },
+    {
+      "command": "npm run build",
+      "cwd": "frontend",
+      "status": "passed",
+      "notes": "prebuild 合约 + Vite 生产构建通过"
+    },
+    {
+      "command": "npm run build:lib",
+      "cwd": "frontend",
+      "status": "passed",
+      "notes": "library 构建与 d.ts 生成通过"
+    },
+    {
+      "command": "npm run test:foundation-release",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "126 通过 / 3 skipped（Windows leaf-symlink capability）/ 0 失败"
+    },
+    {
+      "command": "npm run check:harness-runtime-evidence",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "254 file(s), 0 error(s), 0 warning(s); 2 legacy runtime-evidence exempted"
+    },
+    {
+      "command": "node ../pantheon-harness/scripts/harness/check-method-consumption.mjs --root . --source ../pantheon-harness",
+      "cwd": ".",
+      "status": "failed",
+      "notes": "既有 sourceCommit pin 与 sibling pantheon-harness HEAD 不一致；本任务未修改 receipt/pin，不更新方法 pin"
+    },
+    {
+      "command": "npm run check:task-packet",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "Task packet check passes for 2026-12-15-base-graphstage-fit-view"
+    },
+    {
+      "command": "node scripts/harness/check-evidence.mjs --root . .harness/evidence/2026-12-15-base-graphstage-fit-view/commands.json",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "evidence schema 0 error(s), 0 warning(s)"
+    },
+    {
+      "command": "node scripts/harness/check-review.mjs --root . --strict .harness/evidence/2026-12-15-base-graphstage-fit-view/review.md",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "strict review check 0 error(s)"
+    }
+  ],
+  "linkage": {
+    "taskManifest": ".harness/tasks/2026-12-15-base-graphstage-fit-view/manifest.json",
+    "taskDoc": "docs/harness/tasks/2026-12-15-base-graphstage-fit-view.task.md",
+    "evidenceDir": ".harness/evidence/2026-12-15-base-graphstage-fit-view/",
+    "summaryFile": ".harness/evidence/2026-12-15-base-graphstage-fit-view/summary.md",
+    "reviewFile": ".harness/evidence/2026-12-15-base-graphstage-fit-view/review.md",
+    "changeRef": "none",
+    "planRefs": [
+      "docs/designs/FRONTEND_COMPONENT_PLAN.md",
+      "docs/designs/FOUNDATION_RELEASE_MODEL.md"
+    ]
+  },
+  "knownGaps": [
+    "Foundation patch release pantheon-base-v0.24.1 发布与 Ops 消费在 PR 合入与 Release Gate 后执行。",
+    "check-method-consumption sourceCommit mismatch 为既有方法 pin 差异。"
+  ]
+}

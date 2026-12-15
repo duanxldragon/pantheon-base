@@ -2,7 +2,7 @@
 
 English version: [README.en.md](./README.en.md)
 
-当前事实入口：[当前状态](../.harness/STATUS.md) · [任务索引](../.harness/TASK_INDEX.md) · [产品 VERSION](../VERSION) · [官方 Releases](https://github.com/duanxldragon/pantheon-base/releases/latest)。消费版本以业务仓库 foundation-release.lock.json 为准；11/13 的发行/消费说明保留在[原状态快照](../.harness/archive/2026-11/STATUS-before-workflow-improvement-20261124.md)，不作为最新版本声明。
+当前事实入口：[当前状态](../.harness/STATUS.md) · [任务索引](../.harness/TASK_INDEX.md) · [产品 VERSION](../VERSION) · [官方 Releases](https://github.com/duanxldragon/pantheon-base/releases/latest)。当前 `VERSION` 为 `0.24.1`，最新正式 Foundation 发行为 `pantheon-base-v0.24.1`（2026-12-15，GraphStage fitView 修复）；消费版本以业务仓库 foundation-release.lock.json 为准。11/13 的发行/消费说明保留在[原状态快照](../.harness/archive/2026-11/STATUS-before-workflow-improvement-20261124.md)，不作为最新版本声明。
 
 历史任务与执行证据见[月度归档](../.harness/ARCHIVE.md)；审计背景可查[完整审计](./reviews/PANTHEON_BASE_GLOBAL_AUDIT_2026-11-04_FULL.md)和[资产矩阵](./reviews/PANTHEON_BASE_GLOBAL_AUDIT_2026-11-04_ASSETS.md)。维护冻结、真实 provider、生产迁移和独立业务验收仍按当前状态保留。
 
