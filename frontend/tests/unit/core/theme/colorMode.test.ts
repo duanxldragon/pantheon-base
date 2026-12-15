@@ -130,11 +130,11 @@ describe('colorMode environment boundaries', () => {
     try {
       localStorage.setItem('pantheon_color_mode', 'dark')
       initializeFresh()
-      expect(listeners.length).toBe(1)
+      expect(listeners).toHaveLength(1)
       matchesDark = true
       const eventsBeforeMediaChange = events.length
       listeners.forEach((listener) => listener())
-      expect(events.length).toBe(eventsBeforeMediaChange)
+      expect(events).toHaveLength(eventsBeforeMediaChange)
       expect(document.documentElement.dataset.colorMode).toBe('dark')
       expect(events.at(-1)).toBe('dark')
 
