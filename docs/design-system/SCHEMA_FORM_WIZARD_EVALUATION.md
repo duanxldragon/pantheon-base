@@ -1,8 +1,11 @@
 ---
+
 title: P4-07 SchemaForm / Wizard 评估
-doc_type: Decision
+doc_type: Assessment
 layer: platform
 status: Active
+linked_contracts:
+  - docs/contracts/PLATFORM_CONTRACT.md
 updated_at: 2026-12-15
 task: P4-07
 ---

@@ -1,8 +1,11 @@
 ---
+
 title: P4-05 / P4-06 Form Field Contract 与复杂表单布局
 doc_type: Design
 layer: platform
 status: Active
+linked_contracts:
+  - docs/contracts/PLATFORM_CONTRACT.md
 updated_at: 2026-12-15
 task: P4-05, P4-06
 ---

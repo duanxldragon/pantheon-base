@@ -1,8 +1,11 @@
 ---
+
 title: P0-02 Shell 与 Page Pattern 盘点
-doc_type: Audit
+doc_type: Assessment
 layer: platform
 status: Active
+linked_contracts:
+  - docs/contracts/PLATFORM_CONTRACT.md
 updated_at: 2026-12-15
 task: P0-02
 baseline_commit: d54c0412 (pantheon-base main, v0.24.2)

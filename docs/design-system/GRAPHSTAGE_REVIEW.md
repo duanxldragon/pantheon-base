@@ -1,8 +1,11 @@
 ---
+
 title: P5-01 ~ P5-03 GraphStage 复核、公共契约与 Deploy Adapter 核验
-doc_type: Audit
+doc_type: Assessment
 layer: platform
 status: Active
+linked_contracts:
+  - docs/contracts/PLATFORM_CONTRACT.md
 updated_at: 2026-12-15
 task: P5-01, P5-02, P5-03
 ---

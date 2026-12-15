@@ -1,8 +1,11 @@
 ---
+
 title: Phase 7 前置状态与 Base 发版阻断报告
-doc_type: Evidence
+doc_type: Assessment
 layer: platform
 status: Active
+linked_contracts:
+  - docs/contracts/PLATFORM_CONTRACT.md
 updated_at: 2026-12-16
 ---
 

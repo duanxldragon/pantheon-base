@@ -1,8 +1,11 @@
 ---
+
 title: P0-05 GraphStage 现状专项核验与能力矩阵
-doc_type: Audit
+doc_type: Assessment
 layer: platform
 status: Active
+linked_contracts:
+  - docs/contracts/PLATFORM_CONTRACT.md
 updated_at: 2026-12-15
 task: P0-05
 baseline: pantheon-base main d54c0412 (v0.24.2); pantheon-ops main 1af44e6e (consumes pantheon-base-v0.24.2)

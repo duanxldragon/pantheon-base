@@ -1,8 +1,11 @@
 ---
+
 title: Phase 5 Task Completion Report (P5-01 ~ P5-08)
-doc_type: Completion Report
+doc_type: Acceptance
 layer: platform
 status: Active
+linked_contracts:
+  - docs/contracts/PLATFORM_CONTRACT.md
 updated_at: 2026-12-15
 phase: Phase 5
 ---

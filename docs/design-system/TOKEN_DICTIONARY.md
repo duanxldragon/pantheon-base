@@ -1,8 +1,11 @@
 ---
+
 title: Pantheon Design Token Dictionary (1.0 / Phase 1)
 doc_type: Design
 layer: platform
 status: Active
+linked_contracts:
+  - docs/contracts/PLATFORM_CONTRACT.md
 updated_at: 2026-12-15
 phase: Phase 1 (P1-01 ~ P1-08)
 ---

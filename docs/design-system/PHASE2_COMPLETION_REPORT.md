@@ -1,8 +1,11 @@
 ---
+
 title: Phase 2 Task Completion Report (P2-01 ~ P2-08)
-doc_type: Completion Report
+doc_type: Acceptance
 layer: platform
 status: Active
+linked_contracts:
+  - docs/contracts/PLATFORM_CONTRACT.md
 updated_at: 2026-12-15
 phase: Phase 2
 ---

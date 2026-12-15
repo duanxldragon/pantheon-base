@@ -1,8 +1,11 @@
 ---
+
 title: P5-04 ArgoCD Resource Flow 差异评估与架构决策
-doc_type: Decision
+doc_type: Assessment
 layer: platform
 status: Active
+linked_contracts:
+  - docs/contracts/PLATFORM_CONTRACT.md
 updated_at: 2026-12-15
 task: P5-04
 ---

@@ -1,8 +1,11 @@
 ---
+
 title: P1-08 视觉回归与四品牌验证报告
-doc_type: Evidence
+doc_type: Assessment
 layer: platform
 status: Active
+linked_contracts:
+  - docs/contracts/PLATFORM_CONTRACT.md
 updated_at: 2026-12-15
 task: P1-08
 ---

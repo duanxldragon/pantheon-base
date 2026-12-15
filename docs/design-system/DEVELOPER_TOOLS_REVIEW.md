@@ -1,8 +1,11 @@
 ---
+
 title: P5-07 Developer Tools 能力复核与优化评估
-doc_type: Audit
+doc_type: Assessment
 layer: platform
 status: Active
+linked_contracts:
+  - docs/contracts/PLATFORM_CONTRACT.md
 updated_at: 2026-12-15
 task: P5-07
 ---

@@ -1,8 +1,11 @@
 ---
+
 title: P1-05 旧 Token 迁移报告
-doc_type: Evidence
+doc_type: Assessment
 layer: platform
 status: Active
+linked_contracts:
+  - docs/contracts/PLATFORM_CONTRACT.md
 updated_at: 2026-12-15
 task: P1-05
 ---

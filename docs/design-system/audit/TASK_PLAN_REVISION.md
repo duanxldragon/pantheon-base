@@ -1,8 +1,11 @@
 ---
+
 title: Pantheon Design System 1.0 任务书修订（去 Figma / 禁用 Pencil）
-doc_type: Plan Revision
+doc_type: Plan
 layer: platform
 status: Active
+linked_contracts:
+  - docs/contracts/PLATFORM_CONTRACT.md
 updated_at: 2026-12-15
 scope: pantheon-base + pantheon-ops
 supersedes: 原任务书 Phase 6（P6-01 ~ P6-06）及依赖 Figma 的验收条目
