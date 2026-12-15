@@ -2,7 +2,7 @@
 
 由 `.harness/tasks/*/manifest.json` 生成；仅展示当前任务树。状态以 manifest 为准，completed 不代表产品或生产验收。
 
-planned: 0 · in-progress: 5 · completed: 14 · abandoned: 0（当前树共 19 项；不统计月度归档）
+planned: 0 · in-progress: 6 · completed: 14 · abandoned: 0（当前树共 20 项；不统计月度归档）
 
 | 当前任务 | 状态 | 优先级 | 最新证据 |
 | --- | --- | --- | --- |
@@ -11,5 +11,6 @@ planned: 0 · in-progress: 5 · completed: 14 · abandoned: 0（当前树共 19 
 | [Base IAM list improvements and Foundation v0.22.0](./tasks/2026-12-11-base-iam-ui-foundation/manifest.json) | in-progress | P1 | [summary](./evidence/2026-12-11-base-iam-ui-foundation/summary.md) |
 | [Base GraphStage and React Flow foundation](./tasks/2026-12-14-base-graphstage/manifest.json) | in-progress | P1 | [summary](./evidence/2026-12-14-base-graphstage/summary.md) |
 | [Base shell workspace switcher and Foundation v0.23.0](./tasks/2026-12-14-base-shell-workspace-switcher/manifest.json) | in-progress | P1 | [summary](./evidence/2026-12-14-base-shell-workspace-switcher/summary.md) |
+| [Base GraphStage fitView padding and layout-change auto-fit](./tasks/2026-12-15-base-graphstage-fit-view/manifest.json) | in-progress | P1 | [summary](./evidence/2026-12-15-base-graphstage-fit-view/summary.md) |
 
 按目标任务读取 manifest、task packet 和最新 summary；历史入口为 [ARCHIVE](./ARCHIVE.md)。
