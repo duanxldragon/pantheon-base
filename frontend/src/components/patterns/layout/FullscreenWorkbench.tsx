@@ -217,22 +217,20 @@ const FullscreenWorkbench: React.FC<FullscreenWorkbenchProps> = ({
     const next = !fullscreen;
     setFullscreen(next);
     if (typeof document === 'undefined') return;
-    try {
-      if (
-        next &&
-        !document.fullscreenElement &&
-        typeof document.documentElement.requestFullscreen === 'function'
-      ) {
-        void document.documentElement.requestFullscreen().catch(() => undefined);
-      } else if (
-        !next &&
-        document.fullscreenElement &&
-        typeof document.exitFullscreen === 'function'
-      ) {
-        void document.exitFullscreen().catch(() => undefined);
-      }
-    } catch {
-      // Fullscreen API can be blocked by browser policy; CSS mode still applies.
+    // Fullscreen API can be blocked by browser policy; CSS mode still applies
+    // and promise rejections are handled by .catch().
+    if (
+      next &&
+      !document.fullscreenElement &&
+      typeof document.documentElement.requestFullscreen === 'function'
+    ) {
+      void document.documentElement.requestFullscreen().catch(() => undefined);
+    } else if (
+      !next &&
+      document.fullscreenElement &&
+      typeof document.exitFullscreen === 'function'
+    ) {
+      void document.exitFullscreen().catch(() => undefined);
     }
   };
 
