@@ -16,7 +16,7 @@ Independent findings-first review by a dedicated read-only reviewer subagent (`s
 
 1. **Summary wording overstated published version.** Resolved: `summary.md` now states `VERSION` reads `0.24.2` with release materials prepared pending Foundation Release Cut, and the latest published release remains `pantheon-base-v0.24.1`.
 2. **Prior review prose retained stale "no visual-layout-change" claims.** Resolved: this review replaces the prior review and reflects the merged shared UI polish in #567/#568.
-3. **Pending remote publication/consumption.** Release Gate Summary, annotated tag `pantheon-base-v0.24.2`, four checksum-valid assets, SonarCloud main zero verification, and `pantheon-ops` consumption remain explicitly pending post-merge execution; task checklist items remain open until executed.
+3. **Remote publication/consumption closure.** Resolved post-merge: Release Gate Summary run `49496826070` succeeded on `3f78ec03`, annotated tag `pantheon-base-v0.24.2` points to `3f78ec03`, Foundation Release Cut run `49499318049` published four checksum-valid assets, SonarCloud main revision `3f78ec03` reports Quality Gate `OK` / unresolved `0`, and `pantheon-ops` consumed the release via PR #270 with `opsinit` work preserved.
 
 ### Nits
 
@@ -27,13 +27,13 @@ Independent findings-first review by a dedicated read-only reviewer subagent (`s
 
 - UI polish description matches code at `f19c6e92`: sidebar 6% brand tint, login brand pane 4%, list search 280px basis / 300px max with 240px at ≤1200, mobile dashboard 2×2 KPI and single-row list secondary actions, toolbar-presence-gated inline table view settings, and neutral/semantic dashboard attention colors. Rendered evidence `.harness/evidence/2026-12-15-base-ui-polish/` exists with 26 screenshots and matching commands/review/summary.
 - All release materials state shared visual/styles changed and require consumer visual verification after rebuild.
-- `VERSION=0.24.2`, CHANGELOG entry, release notes, bilingual indexes, README/docs README, and STATUS agree; pre-publication wording is truthful and latest published/consumed release remains `pantheon-base-v0.24.1`.
+- `VERSION=0.24.2`, CHANGELOG entry, release notes, bilingual indexes, README/docs README, and STATUS were consistent pre-publication and have been updated post-publication to record `pantheon-base-v0.24.2` as published and consumed by `pantheon-ops` via PR #270.
 - Manifest baseline `f19c6e92`, included PRs `#556/#557/#558/#563/#564/#567/#568`, UI polish evidence path, A1–A5 acceptance criteria, linkage, and `commands.json` are consistent.
 - Local checks recorded passing except the two documented pre-existing unrelated gaps. No credentials are present. Working-tree diff is limited to release documentation/metadata/evidence; no source, test, workflow, or lockfile changes.
 
 ## Verdict
 
-Approved for merge as v0.24.2 release materials; remote publication (tag/four assets/Release Gate/SonarCloud zero) and `pantheon-ops` consumption remain pending post-merge execution and must not be claimed until verified.
+Approved and closed out: v0.24.2 release materials were merged, Release Gate Summary and Foundation Release Cut succeeded with four verified assets and SonarCloud main zero issues, and `pantheon-ops` consumed the release via PR #270 with `opsinit` work preserved. Remaining notes are limited to the documented Base `sharedPaths.frontend` omission of `frontend/src/assets` and pre-existing unrelated repository gaps.
 
 ## Machine Readable
 
@@ -56,8 +56,8 @@ Approved for merge as v0.24.2 release materials; remote publication (tag/four as
     },
     {
       "severity": "P2",
-      "status": "pending-post-merge",
-      "summary": "Release Gate Summary, tag pantheon-base-v0.24.2, four checksum-valid assets, SonarCloud main zero verification, and pantheon-ops consumption remain pending remote execution"
+      "status": "resolved",
+      "summary": "Post-merge verification completed: Release Gate Summary run 49496826070 success, tag pantheon-base-v0.24.2 points to 3f78ec03, Foundation Release Cut run 49499318049 published four checksum-valid assets, SonarCloud main revision 3f78ec03 Quality Gate OK / unresolved 0, and pantheon-ops consumed via PR #270 with opsinit preserved"
     }
   ],
   "linkage": {

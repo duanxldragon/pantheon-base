@@ -3,7 +3,17 @@
   "taskId": "2026-12-15-base-v0242-release",
   "title": "Publish pantheon-base-v0.24.2 with SonarCloud zero gate and consume in pantheon-ops",
   "goal": "Publish the verified main maintenance changes as the immutable pantheon-base-v0.24.2 Foundation release with four checksum-valid assets, confirm SonarCloud main zero issues/Quality Gate OK, and consume the official release in pantheon-ops without committing opsinit work.",
-  "status": "in-progress",
+  "status": "completed",
+  "closedAt": "2026-12-15",
+  "disposition": "completed",
+  "closeout": {
+    "date": "2026-12-15",
+    "outcome": "completed",
+    "disposition": "completed",
+    "basis": "pantheon-base-v0.24.2 published from commit 3f78ec03770c509b76cfa354f3ae115dd71e7d98 with Release Gate Summary success, four checksum-valid assets, SonarCloud main Quality Gate OK and zero unresolved issues; pantheon-ops consumed the release via PR #270 while preserving uncommitted opsinit work.",
+    "supersededBy": [],
+    "authorizedBy": "maintainer instruction 2026-12-15: publish v0.24.2, consume in pantheon-ops, and close out release task"
+  },
   "priority": "P1",
   "deliveryTier": "L2",
   "primaryLayer": "platform",
