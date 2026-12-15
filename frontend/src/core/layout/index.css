@@ -1984,8 +1984,8 @@
   }
 
   .app-shell__search-trigger {
-    min-width: 140px;
-    flex-basis: 216px;
+    min-width: 160px;
+    flex-basis: 240px;
   }
 
   .app-shell__top-nav {

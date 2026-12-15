@@ -2996,6 +2996,7 @@ body[arco-theme='dark'] .arco-btn-primary:not(.arco-btn-disabled):active {
   min-width: var(--shell-action-bar-min-height);
   min-height: var(--shell-action-bar-min-height);
   padding: 0;
+  border-radius: var(--radius-action);
   justify-content: center;
 }
 

@@ -2,30 +2,30 @@
 
 ## Visual Review Summary
 
-- **Surface reviewed**: Pantheon Base operational admin shell, login brand pane, dashboard workbench, system list pages (users/roles/menus), settings overview and permission workbench.
+- **Surface reviewed**: Pantheon Base operational admin shell, login brand pane, dashboard workbench, system list pages (users/roles/menus/operation-log/login-log/modules), settings overview and permission workbench.
 - **Viewports checked**: `1440×900` desktop and `390×844` mobile.
-- **Themes checked**: light and dark (`data-color-mode` + Arco theme aligned).
-- **States checked**: success/default, mobile navigation, dashboard empty todo state, table settings popover (desktop/mobile), user list loading/empty/error/forbidden via route interception.
-- **Rendered evidence**: `.harness/evidence/2026-12-15-base-ui-polish/screenshots/` (20 screenshots) and `runtime-verification.txt`.
-- **Result**: no horizontal overflow (`scrollWidth == innerWidth` on checked desktop/mobile), no console errors, search placeholder fully visible (`clientWidth == scrollWidth == 141`), table settings popover visible and contained on mobile (`x=43 y=176 w=320 h=668` inside 390×844).
+- **Themes checked**: light (all captured routes) and dark (login/dashboard/users at 1440).
+- **States checked**: success/default, mobile navigation, dashboard empty todo state, table settings popover (desktop/mobile), user list loading/empty/error/forbidden via route interception; OperationLog/LoginLog mobile governance bars.
+- **Rendered evidence**: `.harness/evidence/2026-12-15-base-ui-polish/screenshots/` (26 screenshots) and `runtime-verification.txt`.
+- **Independent reviewer**: `ses_d8797879affe3HZDcl8Hw3rpN0` (read-only subagent). Findings P1/P2 were addressed in follow-up; no open P0/P1.
 
-## Findings Addressed
+## Findings & Resolutions
 
-### P1 — visual hierarchy / orphan toolbar
+### P1
 
-1. **Light-theme surface hierarchy too flat after compact shell** — Resolved: `.app-shell__sider` restores 6% brand tint (`color-mix` on existing tokens) and `.auth-login-page__brand-pane` uses 4% tint with matching divider; dark theme remains coherent.
-2. **Standalone “表格视图” toolbar row on list pages** — Resolved: `AppTable` renders an icon-only settings button with existing Tooltip/aria-label; list cards with direct `TableBatchActionBar`/`system-list__work-actions` anchor it in the top-right action row and reserve action space. Verified desktop users/roles/menus and mobile users/menus.
+1. **Inline toolbar clearance broke on governance bars / mobile** (reviewer finding on OperationLog): our initial selector padded only `.table-batch-action-bar__actions`, not `.table-batch-action-bar__meta` or governance bars, and mobile `GovernanceCleanupBar` inherited `flex-basis: 420px` producing a large vertical gap. Resolved:
+   - Reserved space now applies only when `.app-table__view-toolbar` exists, to `.table-batch-action-bar__main` (desktop) and to mobile governance meta / `ListHeaderActions` utility row.
+   - Mobile governance meta/actions reset `flex: 0 0 auto` and wrap, removing the 420px gap.
+   - Verified desktop/mobile `/system/operation-log`, `/system/login-log`, `/system/modules`: no overlap, no horizontal overflow, table visible in mobile viewport flow.
 
-### P2 — search width / mobile density / dashboard semantics
+### P2
 
-3. **Header search placeholder clipped** — Resolved: trigger widened to 280px (max 300, ≤1200 basis 216); placeholder measured `clientWidth == scrollWidth == 141` at 1440.
-4. **Mobile KPI and list toolbar too tall** — Resolved: dashboard KPI uses `xs={12}` (2×2), mobile padding tightened; mobile list secondary actions render as single-row flex buttons with primary add separate. Verified at 390×844 without page overflow.
-5. **Dashboard attention cards overly green at zero** — Resolved: `security-events` / `org-tasks` zero values use `neutral`; `success` keeps green; focus icons use neutral default and tone-aligned semantic colors.
-
-### Nits / Follow-ups
-
-- Hosted visual baseline snapshots / Playwright suites are for CI validation; this pass regenerated local Chromium evidence only.
-- Loading/error/forbidden states were captured on user list; other pages rely on shared `PageLoading`/`PageRequestError`/`PageEmpty` components and existing smoke suites.
+2. **Over-broad padding on cards without a gear / nested list actions**: Resolved — padded selectors are gated on `:has(.app-table__view-toolbar)`; `.list-header-actions` no longer receives reserved padding; ModuleManager no longer double padded. Mobile 新增 row now spans full content width while gear reserves space only in the utility row.
+3. **Evidence truthfulness/completeness**: Resolved — independent reviewer result incorporated; added OperationLog/LoginLog/ModuleManager screenshots and browserEvidence; added `check:ui-quality-gate`, `check:task-packet`, `check:harness-evidence`, `check:harness-review`, `check:harness-visual` command records (the latter two include pre-existing unrelated repo warnings noted); recorded `build:lib`; corrected runtime theme coverage text; added a11y/tooltip/aria-label notes and documented visual gaps.
+4. **Contrast claim scope**: Clarified in evidence — `check:contrast` covers base token pairs; new mixed surfaces were visually inspected in light/dark and retain readable text; icons are redundant with text/border (non-color status preserved).
+5. **Toolbar button radius / touch target**: Resolved radius alignment with `--radius-action`; button uses shared action-bar height token (32px / 28px compact), consistent with existing compact action controls (noted as design-system constraint).
+6. **Search width between breakpoints**: Updated ≤1200px basis to 240px (min 160) so 141px placeholder fits without truncation; 1440 measured `clientWidth == scrollWidth == 141`.
+7. **Compact/density alignment**: Follows shared card padding/action height; verified visually at standard density (compact token sizes share same formula).
 
 ## Contract / Boundary Verification
 
@@ -34,38 +34,45 @@
 - `type-check`, `lint`, `build`, `build:lib` and full unit suite (44 files / 294 tests) pass.
 - No credentials/secrets added to evidence or source.
 
+## Remaining Risks / Gaps
+
+- Hosted CI Playwright/visual baseline snapshots will validate the merged PR.
+- Loading/error/forbidden captured on User list; other pages rely on shared components and existing smoke suites.
+- Dark screenshots cover login/dashboard/users; other routes are verified in light desktop/mobile and use the same token system.
+- Accessibility evidence is contract-based for focus-visible/reduced-motion/non-color-status; browser capture verified accessible name/tooltip/popover behavior.
+
 ## Verdict
 
-Approved with documented CI visual-baseline follow-up; all local acceptance criteria A1–A5 pass.
+Approved with documented CI visual-baseline follow-up; acceptance A1–A5 pass after independent findings resolution.
 
 ## Machine Readable
 
 ```json
 {
   "taskId": "2026-12-15-base-ui-polish",
-  "reviewer": "Primary agent UI review with independent subagent review (pending session ses_d8797879affe3HZDcl8Hw3rpN0)",
-  "verdict": "approved",
-  "scope": "Shared shell tint, login brand tint, AppTable view settings inline, search width, mobile dashboard/list density, dashboard attention tones.",
+  "reviewer": "independent read-only subagent (ses_d8797879affe3HZDcl8Hw3rpN0)",
+  "verdict": "approved with documented P2 follow-up",
+  "scope": "Shared shell tint, login brand tint, AppTable view settings inline, search width, mobile dashboard/list density, governance cleanup bar mobile fix, dashboard attention tones.",
   "findings": [
     {
       "severity": "P1",
       "status": "resolved",
-      "summary": "Restored light/dark brand-tinted sidebar and login brand pane surface hierarchy"
-    },
-    {
-      "severity": "P1",
-      "status": "resolved",
-      "summary": "Integrated table view settings icon into list action row and removed orphan toolbar row"
+      "summary": "GovernanceCleanupBar mobile toolbar overlap/gap fixed with gated action-row clearance and flex-basis reset"
     },
     {
       "severity": "P2",
       "status": "resolved",
-      "summary": "Search placeholder fully visible, mobile KPI 2x2, mobile secondary list actions single row, attention zero tones neutral"
+      "summary": "Gated padding on toolbar presence, removed nested/list-header padding, evidence matrix updated with OperationLog/LoginLog/Modules, reviewer result incorporated"
+    },
+    {
+      "severity": "P2",
+      "status": "resolved",
+      "summary": "Search breakpoint width 240px, toolbar radius alignment, runtime matrix corrected"
     },
     {
       "severity": "P2",
       "status": "documented-gap",
-      "summary": "Hosted visual baselines and non-user pages' loading/error/forbidden states rely on CI/shared components"
+      "summary": "Hosted visual baselines and other pages' loading/error/forbidden states rely on CI/shared components; dark coverage limited to key routes"
     }
   ],
   "linkage": {

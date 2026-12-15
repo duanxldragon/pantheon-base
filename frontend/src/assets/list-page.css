@@ -13,9 +13,8 @@
   margin: 0;
 }
 
-.system-list__table-card > .arco-card-body:has(> .table-batch-action-bar, > .system-list__work-actions) .list-header-actions,
-.system-list__table-card > .arco-card-body:has(> .table-batch-action-bar, > .system-list__work-actions) .table-batch-action-bar__actions,
-.system-list__table-card > .arco-card-body:has(> .table-batch-action-bar, > .system-list__work-actions) .system-list__work-actions {
+.system-list__table-card > .arco-card-body:has(.app-table__view-toolbar) > .table-batch-action-bar > .table-batch-action-bar__main,
+.system-list__table-card > .arco-card-body:has(.app-table__view-toolbar) > .system-list__work-actions {
   padding-right: calc(var(--shell-action-bar-min-height) + var(--space-md));
 }
 
@@ -1969,9 +1968,13 @@ body
   }
 
   .table-batch-action-bar__meta,
-  .table-batch-action-bar__actions {
+  .table-batch-action-bar__actions,
+  .table-batch-action-bar--governance .table-batch-action-bar__meta,
+  .table-batch-action-bar--governance .table-batch-action-bar__actions {
     width: 100%;
+    flex: 0 0 auto;
     flex-basis: auto;
+    flex-wrap: wrap;
   }
 
   .table-batch-action-bar__prefix-actions {
@@ -2069,5 +2072,14 @@ body
 
   .menu-list-view .menu-list-view__item {
     margin-left: 0;
+  }
+
+  .system-list__table-card > .arco-card-body:has(.app-table__view-toolbar) > .table-batch-action-bar > .table-batch-action-bar__main {
+    padding-right: 0;
+  }
+
+  .system-list__table-card > .arco-card-body:has(.app-table__view-toolbar) > .table-batch-action-bar > .table-batch-action-bar__main > .table-batch-action-bar__meta:not(:has(.list-header-actions)),
+  .system-list__table-card > .arco-card-body:has(.app-table__view-toolbar) .list-header-actions__utility {
+    padding-right: calc(var(--shell-action-bar-min-height) + var(--space-md));
   }
 }

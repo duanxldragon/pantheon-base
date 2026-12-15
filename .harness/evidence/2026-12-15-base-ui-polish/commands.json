@@ -36,6 +36,12 @@
       "notes": "prebuild contracts + Vite production build passed"
     },
     {
+      "command": "npm run build:lib",
+      "cwd": "frontend",
+      "status": "passed",
+      "notes": "library build + d.ts passed"
+    },
+    {
       "command": "VITEST_MAX_WORKERS=4 npm run test:unit",
       "cwd": "frontend",
       "status": "passed",
@@ -60,10 +66,34 @@
       "notes": "WCAG AA passed across 4 themes x light/dark"
     },
     {
-      "command": "node .tmp/ui-review.mjs / interaction-check.mjs / dark-ui.mjs / state-capture.mjs",
+      "command": "node .tmp/ui-review.mjs / interaction-check.mjs / dark-ui.mjs / state-capture.mjs / verify-fix.mjs",
       "cwd": "frontend",
       "status": "passed",
-      "notes": "Chromium 1440x900/390x844 light+dark; no horizontal overflow; consoleErrors=[]; table settings popover desktop/mobile; user list loading/empty/error/forbidden captured"
+      "notes": "Chromium 1440x900/390x844 light+dark; no horizontal overflow; consoleErrors=[]; table settings popover desktop/mobile; user list loading/empty/error/forbidden; operation-log/login-log/modules desktop+mobile; OperationLog/LoginLog mobile governance bars compact"
+    },
+    {
+      "command": "npm run check:ui-quality-gate && npm run check:task-packet",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "UI quality gate strict 0 findings; task packet pass"
+    },
+    {
+      "command": "npm run check:harness-evidence && node scripts/harness/check-review.mjs --root . --strict .harness/evidence/2026-12-15-base-ui-polish/review.md",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "evidence schema 0 errors; strict review check 0 errors"
+    },
+    {
+      "command": "npm run check:harness-review",
+      "cwd": ".",
+      "status": "failed",
+      "notes": "pre-existing unrelated failure in .harness/evidence/2026-12-14-base-graphstage/review.md missing Machine Readable JSON block; current task review passes strict check"
+    },
+    {
+      "command": "npm run check:harness-visual",
+      "cwd": ".",
+      "status": "failed",
+      "notes": "pre-existing unrelated warnings on older UI tasks; current task has zero visual-evidence warnings after screenshot/browserEvidence matrix"
     }
   ],
   "browserEvidence": [
@@ -190,6 +220,54 @@
       "checkedStates": ["success"],
       "screenshot": ".harness/evidence/2026-12-15-base-ui-polish/screenshots/permission-light-1440.png",
       "consoleErrors": []
+    },
+    {
+      "viewport": "1440x900",
+      "theme": "light",
+      "url": "/system/operation-log",
+      "checkedStates": ["success", "settings-menu"],
+      "screenshot": ".harness/evidence/2026-12-15-base-ui-polish/screenshots/operation-log-light-1440.png",
+      "consoleErrors": []
+    },
+    {
+      "viewport": "390x844",
+      "theme": "light",
+      "url": "/system/operation-log",
+      "checkedStates": ["success"],
+      "screenshot": ".harness/evidence/2026-12-15-base-ui-polish/screenshots/operation-log-light-390.png",
+      "consoleErrors": []
+    },
+    {
+      "viewport": "1440x900",
+      "theme": "light",
+      "url": "/system/login-log",
+      "checkedStates": ["success"],
+      "screenshot": ".harness/evidence/2026-12-15-base-ui-polish/screenshots/login-log-light-1440.png",
+      "consoleErrors": []
+    },
+    {
+      "viewport": "390x844",
+      "theme": "light",
+      "url": "/system/login-log",
+      "checkedStates": ["success"],
+      "screenshot": ".harness/evidence/2026-12-15-base-ui-polish/screenshots/login-log-light-390.png",
+      "consoleErrors": []
+    },
+    {
+      "viewport": "1440x900",
+      "theme": "light",
+      "url": "/system/modules",
+      "checkedStates": ["success"],
+      "screenshot": ".harness/evidence/2026-12-15-base-ui-polish/screenshots/modules-light-1440.png",
+      "consoleErrors": []
+    },
+    {
+      "viewport": "390x844",
+      "theme": "light",
+      "url": "/system/modules",
+      "checkedStates": ["success"],
+      "screenshot": ".harness/evidence/2026-12-15-base-ui-polish/screenshots/modules-light-390.png",
+      "consoleErrors": []
     }
   ],
   "linkage": {
@@ -206,6 +284,8 @@
   },
   "knownGaps": [
     "Hosted CI Playwright/visual baseline suites will validate the merged PR.",
-    "Loading/error/forbidden states were captured on the user list; other pages rely on shared components and existing smoke suites."
+    "Loading/error/forbidden states were captured on the user list; other pages rely on shared components and existing smoke suites.",
+    "Dark screenshots cover login/dashboard/users at 1440; other routes are verified in light desktop/mobile and share the same token system.",
+    "Accessibility tokens recorded are design-contract based (focus-visible, reduced-motion, non-color status); automated visual capture covered accessible name and tooltip/popover behavior."
   ]
 }
