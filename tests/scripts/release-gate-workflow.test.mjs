@@ -100,6 +100,10 @@ test('SonarCloud gate binds quality status to the candidate analysis revision', 
   assert.match(workflowSource, /qualitygates\/project_status\?analysisId=\$\{analysis_id\}/);
   assert.doesNotMatch(workflowSource, /qualitygates\/project_status\?projectKey=/);
   assert.doesNotMatch(workflowSource, /statuses=OPEN/);
+  assert.match(workflowSource, /types=BUG,VULNERABILITY/);
+  assert.match(workflowSource, /types=CODE_SMELL/);
+  assert.match(workflowSource, /if \[ "\$total" -gt 0 \] \|\| \[ "\$smells" -gt 0 \]/);
+  assert.doesNotMatch(workflowSource, /Advisory SonarCloud code smells/);
 });
 
 test('security alert API failures block the release instead of using fallback proxies', () => {

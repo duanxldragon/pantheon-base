@@ -2,7 +2,7 @@
 title: Base GraphStage fitView padding 与布局变化自动适配修复
 doc_type: Remediation
 layer: platform
-status: In Progress
+status: Active
 updated_at: 2026-12-15
 linked_contracts:
   - docs/contracts/PLATFORM_CONTRACT.md

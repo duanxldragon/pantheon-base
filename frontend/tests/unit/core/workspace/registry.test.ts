@@ -53,6 +53,20 @@ describe('shell workspace registry', () => {
     expect(ops?.matchPaths).toContain('/ops/workbench');
   });
 
+  it('normalizes trailing slashes in workspace home and match paths', () => {
+    const workspaces = collectShellWorkspaces([
+      buildModule({
+        ...OPS_WORKSPACE,
+        homePath: '/ops/workbench/',
+        matchPaths: ['/ops///', 'business'],
+      }),
+    ]);
+    const ops = workspaces.find((workspace) => workspace.key === 'ops');
+    expect(ops?.homePath).toBe('/ops/workbench');
+    expect(ops?.matchPaths).toContain('/ops');
+    expect(ops?.matchPaths).toContain('/business');
+  });
+
   it('rejects a workspace without a key, title or home path', () => {
     expect(() =>
       collectShellWorkspaces([buildModule({ ...OPS_WORKSPACE, homePath: '' })]),

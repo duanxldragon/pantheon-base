@@ -4,8 +4,11 @@
 
 ## 当前版本与任务
 
-- **2026-12-14 v0.23.0 候选（共享壳层工作区切换）**。共享壳层按授权在 `系统管理` 与消费方登记的工作区之间切换；工作区由 `ModuleConfig.workspace` 声明，激活工作区跟随 URL，登录落点取有授权的菜单路径；仅一个工作区时保持现有单工作区壳层。 [任务](./tasks/2026-12-14-base-shell-workspace-switcher/manifest.json)
-- **2026-12-11 v0.22.0 候选**。角色列表显示数据范围与权限、成员统计，用户列表支持窄屏批量操作。Base 发版后由 Ops 重建消费。 [任务清单](./tasks/2026-12-11-base-iam-ui-foundation/manifest.json)
+- **2026-12-15 v0.24.1 已发布（GraphStage fitView 补丁）**：`GraphStage` fitView padding 改为 React Flow v13 可识别的 `'5%'`，并在节点布局位置变化时自动 fit（数据更新与拖拽落点不触发），修复节点贴边与最外层 handle 裁切；`pantheon-ops` 已消费 v0.24.1 并移除临时重挂载 workaround。 [任务](./tasks/2026-12-15-base-graphstage-fit-view/manifest.json) · [Base PR #562](https://github.com/duanxldragon/pantheon-base/pull/562) · [Ops 消费 PR #268](https://github.com/duanxldragon/pantheon-ops/pull/268)
+- **2026-12-14 v0.24.0 已发布（GraphStage 共享图形底座）**：新增 `frontend/src/components/graph/` 的领域无关图舞台（React Flow 13 + dagre 3）、`--graph-*` Token 与公开 types/layout 导出；`pantheon-ops` 通过 PR #266 消费，并在 PR #267 落地可拖拽部署模板画布。 [任务](./tasks/2026-12-14-base-graphstage/manifest.json) · [发布说明](./evidence/2026-12-14-base-graphstage/notes/release-notes.md)
+- **2026-12-15 质量收口与文档同步**：修复 SonarCloud main 分支 7 个未解决问题（无障碍 role、嵌套三元、正则回溯、测试认知复杂度），将 Release Gate 收紧为要求 SonarCloud Quality Gate OK 且 `BUG`/`VULNERABILITY`/`CODE_SMELL` 均清零，并同步 README / STATUS 当前真实状态。 [任务](./tasks/2026-12-15-base-sonar-zero-dependabot-docs/manifest.json)
+- **2026-12-14 v0.23.0 已发布（共享壳层工作区切换）**：共享壳层按授权在 `系统管理` 与消费方登记的工作区之间切换；工作区由 `ModuleConfig.workspace` 声明，激活工作区跟随 URL，登录落点取有授权的菜单路径；仅一个工作区时保持现有单工作区壳层。 [任务](./tasks/2026-12-14-base-shell-workspace-switcher/manifest.json)
+- **2026-12-11 v0.22.0 已发布**。角色列表显示数据范围与权限、成员统计，用户列表支持窄屏批量操作。Base 发版后由 Ops 重建消费。 [任务清单](./tasks/2026-12-11-base-iam-ui-foundation/manifest.json)
 - **2026-12-09 v0.21.2 交付（平台层 CodeQL 日志注入污点根因切断与 Foundation Release 准备）**：
   - [平台层 auditpolicy/logging CodeQL 日志注入污点消除与 v0.21.2 发行准备](./tasks/2026-12-09-base-auditpolicy-codeql-and-v0212/manifest.json)（P1 / `in-progress`）：将 `auditpolicy.Match(c)` 改为返回启动期静态注册的 `Route` 值（切断 `c.Request.Method` 污点，未命中返回零值 `Route{}`），并在 `logging.SanitizeLogValue` 中前置 `strings.ReplaceAll` 消除 `\n`/`\r` 匹配 CodeQL Go 净化屏障，同步 `VERSION` 与发布说明至 `0.21.2`。
 - **2026-12-08 v0.21.0 交付（紧凑壳层、单行治理栏、全主题 WCAG AA 对比度与分包预取治理）**：
