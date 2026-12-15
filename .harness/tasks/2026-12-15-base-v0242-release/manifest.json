@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "taskId": "2026-12-15-base-v0242-release",
+  "title": "Publish pantheon-base-v0.24.2 with SonarCloud zero gate and consume in pantheon-ops",
+  "goal": "Publish the verified main maintenance changes as the immutable pantheon-base-v0.24.2 Foundation release with four checksum-valid assets, confirm SonarCloud main zero issues/Quality Gate OK, and consume the official release in pantheon-ops without committing opsinit work.",
+  "status": "in-progress",
+  "priority": "P1",
+  "deliveryTier": "L2",
+  "primaryLayer": "platform",
+  "dependencyLayers": [
+    "platform",
+    "business/*"
+  ],
+  "runtimeSensitive": false,
+  "activation": "core",
+  "dependencies": [
+    "2026-12-15-base-sonar-zero-dependabot-docs"
+  ],
+  "taskDoc": "docs/harness/tasks/2026-12-15-base-v0242-release.task.md",
+  "qualityProfiles": [
+    "ci-workflow"
+  ],
+  "baseline": {
+    "mainCommit": "f19c6e92",
+    "foundationVersion": "pantheon-base-v0.24.1",
+    "foundationCommit": "6c73800a36b45eae245bb7ed85d2cc8eed0b2aef",
+    "includedPrs": [
+      "#556",
+      "#557",
+      "#558",
+      "#563",
+      "#564",
+      "#567",
+      "#568"
+    ],
+    "uiPolishEvidence": ".harness/evidence/2026-12-15-base-ui-polish/"
+  },
+  "scope": {
+    "in": [
+      "Prepare v0.24.2 version, changelog, release notes index and release notes/upgrade/consumer-impact notes including shared UI polish #567/#568",
+      "Synchronize README, docs index and STATUS to v0.24.2 current state",
+      "Create immutable tag and publish four verified Foundation assets after Release Gate Summary success",
+      "Verify SonarCloud main Quality Gate OK and zero unresolved issues",
+      "Consume official v0.24.2 assets in pantheon-ops with shared drift/overlay/frontend verification while preserving opsinit work"
+    ],
+    "out": [
+      "Base product source, tests, dependency locks or workflow changes",
+      "Ops business logic changes or committing opsinit work",
+      "Editing historical tags, release notes or released assets"
+    ]
+  },
+  "expectedFiles": {
+    "create": [
+      "docs/release-notes/RELEASE_NOTES_v0.24.2.md",
+      ".harness/evidence/2026-12-15-base-v0242-release/notes/release-notes.md",
+      ".harness/evidence/2026-12-15-base-v0242-release/notes/upgrade-notes.md",
+      ".harness/evidence/2026-12-15-base-v0242-release/notes/consumer-impact.md",
+      ".harness/tasks/2026-12-15-base-v0242-release/manifest.json",
+      "docs/harness/tasks/2026-12-15-base-v0242-release.task.md",
+      ".harness/evidence/2026-12-15-base-v0242-release/summary.md",
+      ".harness/evidence/2026-12-15-base-v0242-release/commands.json",
+      ".harness/evidence/2026-12-15-base-v0242-release/review.md"
+    ],
+    "modify": [
+      "VERSION",
+      "CHANGELOG.md",
+      "docs/release-notes/README.md",
+      "docs/release-notes/README.en.md",
+      "README.md",
+      "README.en.md",
+      "docs/README.md",
+      "docs/README.en.md",
+      ".harness/STATUS.md",
+      ".harness/TASK_INDEX.md"
+    ],
+    "doNotTouch": [
+      "Base product source, tests, dependency locks and workflows",
+      "pantheon-ops business source and uncommitted opsinit work",
+      "Historical release tags, assets and release notes"
+    ]
+  },
+  "harnessProfile": {
+    "template": "admin-platform",
+    "overlay": "pantheon-base",
+    "ownerLayer": "platform",
+    "coverageDimensions": [
+      "behaviour",
+      "architecture-fitness",
+      "maintainability"
+    ]
+  },
+  "acceptanceCriteria": [
+    "A1 Release materials match VERSION 0.24.2, CHANGELOG, bilingual release notes index and README/STATUS, and include shared UI polish #567/#568.",
+    "A2 Release Gate Summary succeeds on target commit; SonarCloud main Quality Gate OK with zero unresolved issues.",
+    "A3 pantheon-base-v0.24.2 publishes four checksum-valid assets and tag points to target commit.",
+    "A4 pantheon-ops consumes official v0.24.2 assets, updates lock/VERSION/inheritance anchor, rebuilds and passes shared-drift/overlay/frontend checks without including opsinit work.",
+    "A5 No credential/password/token leakage; task evidence and independent review complete."
+  ],
+  "verificationPlan": {
+    "commands": [
+      "npm run check:docs-frontmatter",
+      "npm run check:harness-inventory",
+      "npm run check:task-packet",
+      "npm run check:harness-evidence",
+      "npm run check:harness-review",
+      "npm run test:foundation-release",
+      "gh pr checks <release-pr>",
+      "gh run watch <release-gate-run>",
+      "gh workflow run foundation-release-cut.yml",
+      "gh release view pantheon-base-v0.24.2",
+      "npm run fetch:base-release -- --release pantheon-base-v0.24.2",
+      "npm run rebuild:from-base -- --target .tmp/clean-base-overlay",
+      "npm run check:shared-drift",
+      "npm run check:business-overlay",
+      "npm run test:business-overlay",
+      "npm run check:inheritance-contract",
+      "Ops rendered shell/list/dashboard spot-check after v0.24.2 rebuild"
+    ],
+    "runtimeEvidence": [
+      "GitHub Release Gate Summary success, four release assets with SHA-256 verification, SonarCloud main API zero issues and Quality Gate OK"
+    ]
+  },
+  "executionRoles": {
+    "implementerPosture": "prepare and publish v0.24.2, verify Sonar zero/assets, consume official assets in Ops",
+    "reviewerPosture": [
+      "release materials consistency and SemVer policy",
+      "release gate/Sonar zero and asset/tag binding",
+      "Ops consumption boundary and opsinit preservation"
+    ]
+  },
+  "humanGates": [
+    "Maintainer authorizes pantheon-base-v0.24.2 publication and pantheon-ops consumption (provided in user instruction)."
+  ],
+  "linkage": {
+    "taskManifest": ".harness/tasks/2026-12-15-base-v0242-release/manifest.json",
+    "taskDoc": "docs/harness/tasks/2026-12-15-base-v0242-release.task.md",
+    "evidenceDir": ".harness/evidence/2026-12-15-base-v0242-release/",
+    "summaryFile": ".harness/evidence/2026-12-15-base-v0242-release/summary.md",
+    "reviewFile": ".harness/evidence/2026-12-15-base-v0242-release/review.md",
+    "changeRef": "none",
+    "planRefs": [
+      "docs/designs/FOUNDATION_RELEASE_MODEL.md",
+      "docs/VERSION_MANAGEMENT_GUIDE.md"
+    ]
+  },
+  "workspaceContext": {
+    "targetRepository": "pantheon-base",
+    "repositoryRole": "foundation-source",
+    "contextSyncExpectation": "required",
+    "releaseRequirement": "foundation-release"
+  }
+}
