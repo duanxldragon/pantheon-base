@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "taskId": "2026-12-15-base-sonar-zero-dependabot-docs",
+  "repo": "pantheon-base",
+  "evidenceState": "exercised",
+  "runtimeSensitive": false,
+  "agent": {
+    "tool": "other",
+    "adapter": "windows"
+  },
+  "candidate": {
+    "workingTreeDirty": true,
+    "baseCommit": "6c73800a36b45eae245bb7ed85d2cc8eed0b2aef",
+    "foundation": "pantheon-base-v0.24.1"
+  },
+  "commands": [
+    {
+      "command": "npm run type-check",
+      "cwd": "frontend",
+      "status": "passed",
+      "notes": "tsc -b 通过"
+    },
+    {
+      "command": "npm run lint",
+      "cwd": "frontend",
+      "status": "passed",
+      "notes": "eslint 通过"
+    },
+    {
+      "command": "npx vitest run tests/unit/components/graph tests/unit/core/workspace tests/unit/core/theme/colorMode.test.ts",
+      "cwd": "frontend",
+      "status": "passed",
+      "notes": "受影响 5 文件 / 40 用例通过；后续补充 registry 测试后定向 colorMode+registry 2 文件 / 32 用例通过"
+    },
+    {
+      "command": "VITEST_MAX_WORKERS=4 npm run test:unit:coverage",
+      "cwd": "frontend",
+      "status": "passed",
+      "notes": "44 文件 / 294 用例通过；colorMode branch 91.83%；overall statements 94.23% / branches 89.23% / functions 98.38% / lines 94.11%"
+    },
+    {
+      "command": "npm run build",
+      "cwd": "frontend",
+      "status": "passed",
+      "notes": "预构建契约 + Vite 生产构建通过"
+    },
+    {
+      "command": "npm run build:lib",
+      "cwd": "frontend",
+      "status": "passed",
+      "notes": "library 与类型声明构建通过"
+    },
+    {
+      "command": "go test ./modules/system/iam/role/...",
+      "cwd": "backend",
+      "status": "passed",
+      "notes": "角色模块测试通过；gofmt -l 无输出"
+    },
+    {
+      "command": "npm run check:docs-frontmatter",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "504 docs checked, frontmatter check passed"
+    },
+    {
+      "command": "npm run test:docs-frontmatter",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "docs frontmatter 测试通过"
+    },
+    {
+      "command": "npm run test:release-gate-workflow",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "8 tests passed；新增 CODE_SMELL 零未解决断言"
+    },
+    {
+      "command": "npm run test:security-workflow",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "1 test passed"
+    },
+    {
+      "command": "npm run test:quality-workflow",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "6 tests passed"
+    },
+    {
+      "command": "npm run test:structure-contract",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "21 tests passed"
+    },
+    {
+      "command": "npm run check:structure",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "结构契约检查通过"
+    },
+    {
+      "command": "npm run check:duplication",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "Result: PASS"
+    },
+    {
+      "command": "npm run check:harness-encoding",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "0 finding(s) across 3744 scanned files"
+    },
+    {
+      "command": "npm run check:harness-runtime-evidence",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "255 files, 0 error, 0 warning"
+    },
+    {
+      "command": "npm run check:task-packet",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "Task packet check passes for 2026-12-15-base-sonar-zero-dependabot-docs"
+    },
+    {
+      "command": "node ../pantheon-harness/scripts/harness/render-task-index.mjs --root . --write",
+      "cwd": ".",
+      "status": "passed",
+      "notes": ".harness/TASK_INDEX.md generated"
+    }
+  ],
+  "linkage": {
+    "taskManifest": ".harness/tasks/2026-12-15-base-sonar-zero-dependabot-docs/manifest.json",
+    "taskDoc": "docs/harness/tasks/2026-12-15-base-sonar-zero-dependabot-docs.task.md",
+    "evidenceDir": ".harness/evidence/2026-12-15-base-sonar-zero-dependabot-docs/",
+    "summaryFile": ".harness/evidence/2026-12-15-base-sonar-zero-dependabot-docs/summary.md",
+    "reviewFile": ".harness/evidence/2026-12-15-base-sonar-zero-dependabot-docs/review.md",
+    "changeRef": "none",
+    "planRefs": [
+      "docs/designs/QUALITY_AND_SECURITY_STRATEGY.md",
+      "docs/designs/FOUNDATION_RELEASE_MODEL.md"
+    ]
+  },
+  "knownGaps": [
+    "远程 main SonarCloud 零未解决 issue 需本任务 PR 合并后由 main 分析确认。",
+    "Dependabot PR #556/#557/#558 需本任务 PR 合并后更新分支并确认检查通过。",
+    "check-method-consumption 的 sourceCommit pin 为既有独立差异，本轮未修改 receipt/pin。"
+  ]
+}

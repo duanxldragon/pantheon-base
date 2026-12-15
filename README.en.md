@@ -4,7 +4,7 @@
 
 Chinese version: [README.md](./README.md)
 
-Pantheon Base is an enterprise backoffice foundation built as a modular monolith. It consolidates authentication, IAM, organization, configuration, audit, i18n, dynamic menus, and a controlled low-code generation and module-governance workflow into a reusable admin platform baseline.
+Pantheon Base is an enterprise backoffice foundation built as a modular monolith. It consolidates authentication, IAM, organization, configuration, audit, i18n, dynamic menus, a shared GraphStage graph foundation, and a controlled low-code generation and module-governance workflow into a reusable admin platform baseline.
 
 The project is not intended to be just a login shell plus CRUD scaffolding. Its goal is to provide AI-friendly, sustainably evolving platform infrastructure with clear separation between system domains and business domains.
 
@@ -12,12 +12,13 @@ The project is not intended to be just a login shell plus CRUD scaffolding. Its 
 
 | Item                   | Value                                                                                                                                                                     |
 | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Current version        | Take it from [`VERSION`](./VERSION) at the repo root (this file does not restate a release number, because a hand-copied number is a number nobody re-checks)             |
-| Release notes          | [docs/release-notes/README.md](./docs/release-notes/README.md) — per-version index; full change log in [CHANGELOG.md](./CHANGELOG.md)                                     |
+| Current version        | [`VERSION`](./VERSION) currently reads `0.24.1`; the latest published Foundation release is `pantheon-base-v0.24.1` (2026-12-15)                                          |
+| Release notes          | [docs/release-notes/README.md](./docs/release-notes/README.md) — per-version index (current release: [v0.24.1](./docs/release-notes/RELEASE_NOTES_v0.24.1.md)); full change log in [CHANGELOG.md](./CHANGELOG.md) |
+| Release line           | `release/0.24` (compatibility metadata; immutable tags and official assets are authoritative)                                                                             |
 | Shell/Harness baseline | Take it from [SHELL_VERSION.json](./SHELL_VERSION.json)                                                                                                                   |
-| Deployment guide       | [docs/DEPLOYMENT_GUIDE.md](./docs/DEPLOYMENT_GUIDE.md) (MySQL 8, Redis 7, migrations + runtime seed, health checks, telemetry, backup/restore, and schema-aware rollback) |
+| Deployment guide       | [docs/DEPLOYMENT_GUIDE.md](./docs/DEPLOYMENT_GUIDE.md) (Go 1.26.11, MySQL 8, Redis 7, migrations + runtime seed, health checks, telemetry, backup/restore, and schema-aware rollback) |
 
-This repository is the source of the Foundation. Consumers such as `pantheon-ops` pin an official source snapshot in `foundation-release.lock.json` and rebuild with `npm run rebuild:from-base`. The repository version, changes by version, and published releases are recorded in [`VERSION`](./VERSION), the [release notes index](./docs/release-notes/README.en.md), and [GitHub Releases](https://github.com/duanxldragon/pantheon-base/releases/latest), respectively.
+This repository is the source of the Foundation. Consumers such as `pantheon-ops` pin an official source snapshot in `foundation-release.lock.json` and rebuild with `npm run rebuild:from-base`. The repository version, changes by version, and published releases are recorded in [`VERSION`](./VERSION), the [release notes index](./docs/release-notes/README.en.md), and [GitHub Releases](https://github.com/duanxldragon/pantheon-base/releases/latest), respectively. The latest release, `pantheon-base-v0.24.1`, has been consumed by `pantheon-ops`.
 
 ## Project and Delivery Links
 
@@ -38,6 +39,8 @@ This repository is the source of the Foundation. Consumers such as `pantheon-ops
 - **Organization management**: departments, posts, user-organization membership, hierarchy views
 - **Configuration governance**: system settings, dictionary management, cache refresh, sensitive-config protection
 - **Audit**: login logs, operation logs, key write-operation audit
+- **Shared shell and workspace switch**: collapsible sidebar, page tabs, command palette, theme/density/layout preferences, and permission-aware `ModuleConfig.workspace` switching.
+- **Shared graph foundation (GraphStage)**: `frontend/src/components/graph/` provides a domain-neutral graph stage with zoom/pan/fit viewport, node and edge primitives, selection, drag-to-connect, edge deletion, dagre layered layout, toolbar/legend/inspector slots, read-only mode and empty/error states. It uses percentage fit padding and refits automatically when layout positions change; consumers own node status semantics and inspector forms.
 - **Dynamic menus**: menu seeds, frontend manifests, component registry, build-time contract checks; registry files are discovered by name convention (frontend `*Registry.ts`, backend `*registry.go`), supporting consumer overlay injection.
 - **Low-code work domain**: the physical backend paths are `backend/modules/lowcode/generator` and `backend/modules/lowcode/dynamicmodule`, and the physical frontend paths are `frontend/src/modules/lowcode/generator` and `frontend/src/modules/lowcode/dynamicmodule`; the logical work domain is grouped under `platform.lowcode`
 - **Business integration**: platform-owned `business/*` extension seams, generator support, governance contracts; concrete business repositories evolve separately
@@ -46,9 +49,9 @@ This repository is the source of the Foundation. Consumers such as `pantheon-ops
 
 | Layer       | Technology                                             |
 | ----------- | ------------------------------------------------------ |
-| Backend     | Go、Gin、GORM、Casbin、Redis Token、MySQL、Redis       |
-| Frontend    | React, TypeScript, Vite, Arco Design, Zustand, i18next |
-| Engineering | Docker Compose, Playwright, GitHub Actions, QA flow    |
+| Backend     | Go 1.26.11, Gin, GORM, Casbin, Redis Token, MySQL, Redis |
+| Frontend    | React 19, TypeScript, Vite, Arco Design, Zustand, i18next, `@xyflow/react@13.1.0`, `@dagrejs/dagre@3.1.5` |
+| Engineering | Docker Compose, Playwright, GitHub Actions, SonarCloud, QA flow |
 
 ## Repository Layout
 
@@ -56,6 +59,8 @@ This repository is the source of the Foundation. Consumers such as `pantheon-ops
 backend/                  # Go backend entrypoint, modules, shared packages
 backend/modules/lowcode/   # platform.lowcode backend implementation for generator / dynamicmodule
 frontend/                 # React shell, page modules, smoke tests, frontend scripts
+frontend/src/core/        # shell, routing, theme, menu and workspace composition
+frontend/src/components/graph/ # shared GraphStage, node card and dagre layout adapter
 frontend/src/modules/lowcode/ # low-code generator and dynamic-module UI
 docs/                     # contracts, designs, acceptance docs, retained history
 scripts/                  # root automation, GitHub collaboration, harness checks, releases
@@ -87,7 +92,7 @@ If you need an English entry path, continue with:
 
 ## Quick Start
 
-The toolchain baseline is Go 1.26.10. Local development, CI, and container builds follow the version declared in `go.mod`.
+The toolchain baseline is Go 1.26.11. Local development, CI, and container builds follow the version declared in `go.mod`.
 
 ### 1. Start infrastructure
 
@@ -146,7 +151,11 @@ Frontend default: `http://127.0.0.1:5173`
 cd backend
 go test ./...
 cd frontend
+npm run type-check
+npm run lint
+npm run test:unit
 npm run build
+npm run build:lib
 npm run test:smoke:platform
 npm run test:smoke:system
 npm run test:smoke:all
@@ -158,13 +167,16 @@ npm run release:foundation:publish -- --release-version pantheon-base-v<X.Y.Z> -
 
 ## Quality and Security Gates
 
-This repository keeps GitHub-native merge gates only:
+The active `solo dev merge rules` ruleset on `main` requires these status checks: `Quality Gates`, `Security Gates`, `Unit Tests`, and `CI Summary` (along with pull-request, deletion, and non-fast-forward protections):
 
 - `Quality Gates` for docs governance, frontend contract checks, backend tests, duplication, and lightweight smoke
 - `Security Gates` for secret scan, workflow posture, dependency reports, CodeQL scan, and the CodeQL alert gate
+- `Unit Tests` for frontend and backend unit suites, with `CI Summary` aggregating CI results
+- SonarCloud runs `SonarCloud Code Analysis` through [`.github/workflows/sonarcloud.yml`](./.github/workflows/sonarcloud.yml) on pull requests and `main`; it is not currently in the required-check set, but it is used for code-quality tracking and Release Gate evidence
 
-SonarCloud is not a required `main` merge check, but the foundation release gate still requires `SonarCloud Code Analysis`.
-Code quality is gated by GitHub required checks, CodeQL, branch protection, and optional Copilot review. This section describes gate **definitions** only: it keeps no "last verified" date and no pass/fail snapshot, because a snapshot written here cannot be re-checked against the code and always drifts. Whether the checks currently pass is whatever the latest `main` run of the required checks reports (see [`.github/workflows/ci.yml`](./.github/workflows/ci.yml) and the repository Actions page). The `main` ruleset is expected to require `Quality Gates`; treat `Security Gates` and conversation resolution as pending verification against the ruleset itself, not against this sentence.
+The foundation release gate defined in [`.github/workflows/release-gate.yml`](./.github/workflows/release-gate.yml) additionally requires: a `main` SonarCloud analysis for the candidate commit with Quality Gate `OK` and zero unresolved `BUG`, `VULNERABILITY`, or `CODE_SMELL` issues; zero reachable govulncheck vulnerabilities; clean root/frontend npm audit; full smoke success; and required CI checks green on the candidate commit (open pull requests are reported as an advisory warning and do not block release).
+
+This section describes gate **definitions** and checked-in policy only; pass/fail status is whatever the latest `main` run of the required checks reports (see [`.github/workflows/ci.yml`](./.github/workflows/ci.yml) and the repository Actions page).
 
 For remediation and acceptance progress, see [Current Status](./.harness/STATUS.md). Completed tasks and historical checkpoints are listed in the [Archive Index](./.harness/ARCHIVE.md).
 

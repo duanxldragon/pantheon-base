@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "taskId": "2026-12-14-base-graphstage",
+  "title": "Base GraphStage and React Flow foundation",
+  "goal": "Provide a domain-neutral graph stage (viewport, nodes, edges, selection, connect, layered layout, toolbar, legend, inspector slot, read-only, tokens) and prepare it for Foundation consumption.",
+  "status": "in-progress",
+  "priority": "P1",
+  "deliveryTier": "L2",
+  "primaryLayer": "platform",
+  "dependencyLayers": [
+    "platform"
+  ],
+  "runtimeSensitive": false,
+  "activation": "core",
+  "dependencies": [],
+  "taskDoc": "docs/harness/tasks/2026-12-14-base-graphstage.task.md",
+  "qualityProfiles": [
+    "ui-runtime"
+  ],
+  "scope": {
+    "in": [
+      "React Flow 13.1.0 + dagre 3.1.5 as the graph engine and layout adapter",
+      "GraphStage component, graph tokens, node/edge primitives, read-only and inspector slots",
+      "Unit, build, library build and browser visual evidence",
+      "Foundation release notes and consumer impact"
+    ],
+    "out": [
+      "Deploy template business nodes and inspector forms",
+      "Canary/batch, progress, node-level retry/skip backend capabilities",
+      "Ops page migration and Foundation publication itself"
+    ]
+  },
+  "expectedFiles": {
+    "create": [
+      "frontend/src/components/graph/GraphStage.tsx",
+      "frontend/src/components/graph/GraphNode.tsx",
+      "frontend/src/components/graph/layout.ts",
+      "frontend/src/components/graph/types.ts",
+      "frontend/src/components/graph/graph-stage.css",
+      "frontend/tests/unit/components/graph/layout.test.ts",
+      "frontend/tests/unit/components/graph/GraphStage.test.tsx",
+      ".harness/evidence/2026-12-14-base-graphstage/summary.md",
+      ".harness/evidence/2026-12-14-base-graphstage/commands.json",
+      ".harness/evidence/2026-12-14-base-graphstage/review.md",
+      ".harness/evidence/2026-12-14-base-graphstage/browser/"
+    ],
+    "modify": [
+      "frontend/package.json",
+      "frontend/package-lock.json",
+      "frontend/src/components/index.ts",
+      "frontend/src/index.css"
+    ],
+    "doNotTouch": [
+      "pantheon-ops business sources and lock files",
+      "pantheon-base-ui and pantheon-ops-ui prototype worktrees",
+      "published migrations, permission, tenant and audit contracts"
+    ]
+  },
+  "harnessProfile": {
+    "template": "admin-platform",
+    "overlay": "pantheon-base",
+    "ownerLayer": "platform",
+    "coverageDimensions": [
+      "behaviour",
+      "architecture-fitness",
+      "runtime-quality",
+      "maintainability"
+    ]
+  },
+  "acceptanceCriteria": [
+    "A1 Renders nodes/edges/status/toolbar/inspector consistently in light and dark themes.",
+    "A2 Supports node selection, connect, edge delete, zoom/pan/fit and read-only mode.",
+    "A3 dagre layering is stable for branched DAGs; empty and dangling-edge graphs do not crash.",
+    "A4 Keyboard focus is visible; empty/error slots are injectable; no business i18n keys in Base.",
+    "A5 type-check, unit, build and build:lib pass; bundle impact is recorded.",
+    "A6 Ops can consume it after a Foundation release without copying shared source."
+  ],
+  "verificationPlan": {
+    "commands": [
+      "npm run type-check",
+      "npx vitest run tests/unit/components/graph",
+      "npm run build",
+      "npm run build:lib"
+    ],
+    "runtimeEvidence": [
+      "Local Chromium preview at .tmp/graph-stage-preview/index.html (not a product route)"
+    ],
+    "visualEvidence": {
+      "routes": [
+        ".tmp/graph-stage-preview/index.html"
+      ],
+      "viewports": [
+        "1440x900",
+        "390x844"
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "states": [
+        "loading",
+        "empty",
+        "error",
+        "forbidden",
+        "submitting",
+        "success",
+        "ready",
+        "read-only"
+      ],
+      "accessibility": [
+        "keyboard-path",
+        "visible-focus",
+        "non-color-status",
+        "reduced-motion",
+        "screen-reader-name",
+        "zoom-200"
+      ]
+    }
+  },
+  "executionRoles": {
+    "implementerPosture": "implement source, tokens, tests and visual evidence",
+    "reviewerPosture": [
+      "dependency and bundle impact",
+      "Base/Ops boundary",
+      "accessibility and visual quality"
+    ]
+  },
+  "humanGates": [
+    "Maintainer approves the shared dependency and GraphStage visual/interaction.",
+    "Maintainer authorizes the Foundation release and Ops baseline switch."
+  ],
+  "linkage": {
+    "taskManifest": ".harness/tasks/2026-12-14-base-graphstage/manifest.json",
+    "taskDoc": "docs/harness/tasks/2026-12-14-base-graphstage.task.md",
+    "evidenceDir": ".harness/evidence/2026-12-14-base-graphstage/",
+    "reviewFile": ".harness/evidence/2026-12-14-base-graphstage/review.md",
+    "changeRef": "none",
+    "planRefs": [
+      "docs/designs/FRONTEND_COMPONENT_PLAN.md",
+      "docs/designs/FOUNDATION_RELEASE_MODEL.md"
+    ]
+  },
+  "workspaceContext": {
+    "targetRepository": "pantheon-base",
+    "repositoryRole": "foundation-source",
+    "contextSyncExpectation": "required",
+    "releaseRequirement": "foundation-release"
+  }
+}

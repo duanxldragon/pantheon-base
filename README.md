@@ -10,14 +10,15 @@ Pantheon Base 是一个面向企业后台的模块化单体底座，沉淀认证
 
 | 项                     | 值                                                                                                                                            |
 | ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| 当前版本               | 以仓库根 [`VERSION`](./VERSION) 为准（本文件不抄写具体版本号，避免"正文手抄 + 无人复核"造成的漂移）                                           |
-| 发布说明               | [docs/release-notes/README.md](./docs/release-notes/README.md) — 逐版本索引；变更全量记录见 [CHANGELOG.md](./CHANGELOG.md)                    |
+| 当前版本               | 仓库根 [`VERSION`](./VERSION) 当前为 `0.24.1`；最新正式 Foundation 发行为 `pantheon-base-v0.24.1`（2026-12-15）                              |
+| 发布说明               | [docs/release-notes/README.md](./docs/release-notes/README.md) — 逐版本索引（当前版本见 [v0.24.1](./docs/release-notes/RELEASE_NOTES_v0.24.1.md)）；变更全量记录见 [CHANGELOG.md](./CHANGELOG.md) |
+| Release line           | `release/0.24`（兼容性元数据，实际交付以不可变 tag 与官方资产为准）                                                                            |
 | Shell/Harness 基线版本 | 以 [SHELL_VERSION.json](./SHELL_VERSION.json) 为准                                                                                            |
-| 部署文档               | [docs/DEPLOYMENT_GUIDE.md](./docs/DEPLOYMENT_GUIDE.md)（MySQL 8、Redis 7、迁移 + runtime seed、健康检查、遥测、备份恢复与 schema-aware 回滚） |
+| 部署文档               | [docs/DEPLOYMENT_GUIDE.md](./docs/DEPLOYMENT_GUIDE.md)（Go 1.26.11、MySQL 8、Redis 7、迁移 + runtime seed、健康检查、遥测、备份恢复与 schema-aware 回滚） |
 | **任务状态**           | [.harness/STATUS.md](./.harness/STATUS.md) — 当前任务状态总览                                                                                 |
 | **归档记录**           | [.harness/ARCHIVE.md](./.harness/ARCHIVE.md) — 已完成任务归档索引                                                                             |
 
-本仓库是 Foundation 的**唯一源码来源**。`pantheon-ops` 等消费者通过 `foundation-release.lock.json` 锁定正式源码快照，并用 `npm run rebuild:from-base` 重建。当前产品版本、逐版本变更和正式发行分别见 [`VERSION`](./VERSION)、[发布说明索引](./docs/release-notes/README.md)和 [GitHub Releases](https://github.com/duanxldragon/pantheon-base/releases/latest)。
+本仓库是 Foundation 的**唯一源码来源**。`pantheon-ops` 等消费者通过 `foundation-release.lock.json` 锁定正式源码快照，并用 `npm run rebuild:from-base` 重建。当前产品版本、逐版本变更和正式发行分别见 [`VERSION`](./VERSION)、[发布说明索引](./docs/release-notes/README.md)和 [GitHub Releases](https://github.com/duanxldragon/pantheon-base/releases/latest)。最新正式发行 `pantheon-base-v0.24.1` 已由 `pantheon-ops` 消费。
 
 ## 项目与交付入口
 
@@ -39,6 +40,8 @@ Pantheon Base 是一个面向企业后台的模块化单体底座，沉淀认证
 - **组织管理**：部门、岗位、用户组织归属，以及组织架构视图。
 - **配置治理**：系统设置、字典管理、缓存刷新、敏感配置保护。
 - **审计能力**：登录日志、操作日志、关键写操作审计、租户操作审计。
+- **共享壳层与工作区切换**：可折叠侧栏、页签、命令面板、主题/密度/布局偏好与按权限解析的 `ModuleConfig.workspace` 工作区切换。
+- **共享图形底座（GraphStage）**：`frontend/src/components/graph/` 提供领域无关的图舞台，支持视口缩放/平移/适应、节点与边原语、选择、拖拽连线、边删除、dagre 自动分层、工具栏/图例/Inspector 插槽、只读与空/错误态；采用百分比 fit padding 并在布局位置变化时自动 fit。节点状态语义与检查器表单由消费者提供。
 - **动态菜单**：菜单 seed、前端 manifest、组件注册表和构建期契约检查；注册表文件按命名约定发现（前端 `*Registry.ts`、后端 `*registry.go`），支持 consumer overlay 注入。
 - **低代码工作域**：后端物理路径为 `backend/modules/lowcode/generator` 与 `backend/modules/lowcode/dynamicmodule`，前端物理路径为 `frontend/src/modules/lowcode/generator` 与 `frontend/src/modules/lowcode/dynamicmodule`；逻辑工作域统一挂接到 `platform.lowcode`。
 - **运维工具**：健康检查、迁移验证、数据导出脚本，支持CI/CD集成。
@@ -48,9 +51,9 @@ Pantheon Base 是一个面向企业后台的模块化单体底座，沉淀认证
 
 | 层级 | 技术                                                   |
 | ---- | ------------------------------------------------------ |
-| 后端 | Go、Gin、GORM、Casbin、Redis Token、MySQL、Redis       |
-| 前端 | React、TypeScript、Vite、Arco Design、Zustand、i18next |
-| 工程 | Docker Compose、Playwright、GitHub Actions、QA 流程    |
+| 后端 | Go 1.26.11、Gin、GORM、Casbin、Redis Token、MySQL、Redis |
+| 前端 | React 19、TypeScript、Vite、Arco Design、Zustand、i18next、@xyflow/react 13.1.0、@dagrejs/dagre 3.1.5 |
+| 工程 | Docker Compose、Playwright、GitHub Actions、SonarCloud、QA 流程 |
 
 ## 目录结构
 
@@ -64,7 +67,8 @@ backend/
   modules/business/        # business/*：业务域扩展入口，平台主线不内置具体业务
   pkg/                     # 公共契约、数据库、响应、Token 等
 frontend/
-  src/core/                # 应用壳层、路由、主题、菜单装配
+  src/core/                # 应用壳层、路由、主题、菜单与工作区装配
+  src/components/graph/    # 共享 GraphStage 图舞台、节点卡片与 dagre 布局适配器
   src/modules/lowcode/     # 低代码生成器与动态模块 UI
   src/modules/auth/        # 认证与安全中心页面
   src/modules/platform/    # 平台工作台
@@ -87,7 +91,7 @@ schema/generated/          # 跨端治理生成输出
 
 ## 快速启动
 
-工具链基线为 Go 1.26.10；本地、CI 和容器构建均以 `go.mod` 声明的版本为准。
+工具链基线为 Go 1.26.11；本地、CI 和容器构建均以 `go.mod` 声明的版本为准。
 
 ### 1. 启动基础设施
 
@@ -160,9 +164,13 @@ npm run dev
 cd backend
 go test ./...
 
-# 前端构建与菜单契约检查
+# 前端类型检查、lint、单元测试、构建与库构建
 cd frontend
+npm run type-check
+npm run lint
+npm run test:unit
 npm run build
+npm run build:lib
 
 # 系统页 smoke
 npm run test:smoke:system
@@ -190,19 +198,24 @@ npm run release:foundation:publish -- --release-version pantheon-base-v<X.Y.Z> -
 
 合并门禁以仓库内的 workflow 定义为准，**本文件不维护"最后验证日期"或通过状态快照**。这类快照一旦写进 README 就无法随代码复核，历史上一度出现"README 声称 0 个阻塞性失败、实际门禁已漂移"的情况。
 
+`main` 分支的 `solo dev merge rules` ruleset 要求以下状态检查通过：`Quality Gates`、`Security Gates`、`Unit Tests`、`CI Summary`（另有禁止删除/强推与 PR 合并要求）：
+
 - `Quality Gates`：文档治理（`frontmatter-check`、`check-doc-links`、`check-doc-inventory`）、前端契约（`check-structure-contract --strict`、`check-boundaries --baseline`、`check-generated --strict`）、后端测试（`go test ./...`、`go vet ./...`、`go test -race`）、编码规范（`check-encoding --strict`、`check-duplication`）。Smoke 为 report-only，不阻塞合并。
 - `Security Gates`：`gitleaks`（fail-closed）、`zizmor`（high/critical fail-closed）、CodeQL Analysis + Alert Gate、依赖漏洞（report-only，release 时复审）。
+- `Unit Tests` / `CI Summary`：前后端单元测试与聚合 CI 结果。
+- SonarCloud：由 [.github/workflows/sonarcloud.yml](./.github/workflows/sonarcloud.yml) 在 PR 与 `main` 上执行 `SonarCloud Code Analysis`（当前不属于 ruleset 必需检查，但用于代码质量和 Release Gate 证据）。
 
-定义见 [.github/workflows/ci.yml](./.github/workflows/ci.yml)。**当前是否通过，以 `main` 上最近一次 required checks 的 run 为准**（仓库 Actions 页面对应 run），本文不作状态承诺。
+定义见 [.github/workflows/ci.yml](./.github/workflows/ci.yml)。**当前是否通过，以 `main` 上最近一次 required checks 的 run 为准**（仓库 Actions 页面对应 run），本文不作通过状态承诺。
 
 ### Release Gate (Foundation Release 额外要求)
 
 额外要求定义在 [.github/workflows/release-gate.yml](./.github/workflows/release-gate.yml)：
 
-- SonarCloud Code Analysis（非 main 合并必需，release 时必需）
+- SonarCloud：候选 commit 必须有 `main` 分支分析，Quality Gate 为 `OK`，且未解决的 `BUG`/`VULNERABILITY`/`CODE_SMELL` 数量均为 0
 - govulncheck（要求 0 reachable vulnerabilities）
 - npm audit（root + frontend）
 - Full Smoke Suite（platform + system + business）
+- 目标候选上的必需 CI 检查全部通过（open PR 仅以 advisory warning 提示，不阻塞发布）
 
 整改与验收进展见 [当前状态](./.harness/STATUS.md)；已完成任务及历史检查点见 [归档索引](./.harness/ARCHIVE.md)。
 

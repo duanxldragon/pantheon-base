@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "taskId": "2026-12-14-base-shell-workspace-switcher",
+  "repo": "pantheon-base",
+  "evidenceState": "exercised",
+  "runtimeSensitive": true,
+  "agent": {
+    "tool": "codex",
+    "adapter": "windows"
+  },
+  "candidate": {
+    "workingTreeDirty": true,
+    "baseCommit": "e443f385621e0308f852bd9301b60dcb0e3f9471",
+    "foundation": "pantheon-base-v0.23.0"
+  },
+  "commands": [
+    {
+      "command": "node node_modules/typescript/bin/tsc -b",
+      "cwd": "frontend",
+      "status": "passed",
+      "exitCode": 0,
+      "notes": "TypeScript project build passed."
+    },
+    {
+      "command": "node node_modules/vitest/vitest.mjs run",
+      "cwd": "frontend",
+      "status": "passed",
+      "exitCode": 0,
+      "notes": "41 test files and 281 cases passed, including the 10 workspace registry cases."
+    },
+    {
+      "command": "node ./scripts/check-menu-contract.mjs",
+      "cwd": "frontend",
+      "status": "passed",
+      "exitCode": 0,
+      "notes": "19 menus, 23 routes, 102 permissions and 23 component keys are consistent."
+    },
+    {
+      "command": "node ./scripts/check-shell-visual-contract.mjs",
+      "cwd": "frontend",
+      "status": "passed",
+      "exitCode": 0,
+      "notes": "Shell visual contract passed."
+    },
+    {
+      "command": "node node_modules/eslint/bin/eslint.js src/App.tsx src/core/layout/AppLayout.tsx src/core/workspace/registry.ts src/core/router/types.ts tests/unit/core/workspace/registry.test.ts",
+      "cwd": "frontend",
+      "status": "passed",
+      "exitCode": 0,
+      "notes": "No lint finding in the changed files."
+    },
+    {
+      "command": "node node_modules/vite/bin/vite.js build",
+      "cwd": "frontend",
+      "status": "passed",
+      "exitCode": 0,
+      "notes": "Production build passed."
+    },
+    {
+      "command": "node --test ./scripts/run-smoke-suite.test.mjs ./scripts/load-resource-module.test.mjs ./scripts/patch-arco-react19.test.mjs ./scripts/export-generated-module.test.mjs ./scripts/cleanup-generated-modules.test.mjs ./scripts/database-import-qa-setup.test.mjs ./scripts/go-module.test.mjs",
+      "cwd": "frontend",
+      "status": "passed",
+      "exitCode": 0,
+      "notes": "Smoke script suite passed 32/32."
+    },
+    {
+      "command": "node pantheon-harness/scripts/harness/check-intake-card.mjs --card docs/ops-ui-3000-migration/packets/B01.md --profile pantheon",
+      "cwd": "workspace root",
+      "status": "passed",
+      "exitCode": 0,
+      "notes": "Intake card ready with Open questions: none."
+    }
+  ],
+  "knownGaps": [
+    "EXTERNAL_PROVIDER_UNAVAILABLE: Base standalone has no second consumer workspace; the two-workspace Chromium proof runs in pantheon-ops after Foundation consumption (O01), outside this repository."
+  ],
+  "linkage": {
+    "taskManifest": ".harness/tasks/2026-12-14-base-shell-workspace-switcher/manifest.json",
+    "taskPacket": "docs/harness/tasks/2026-12-14-base-shell-workspace-switcher.task.md",
+    "evidence": ".harness/evidence/2026-12-14-base-shell-workspace-switcher/commands.json",
+    "evidenceDir": ".harness/evidence/2026-12-14-base-shell-workspace-switcher/",
+    "summaryFile": ".harness/evidence/2026-12-14-base-shell-workspace-switcher/summary.md",
+    "reviewFile": ".harness/evidence/2026-12-14-base-shell-workspace-switcher/review.md",
+    "changeRef": "none",
+    "planRefs": []
+  },
+  "runtimeGap": "EXTERNAL_PROVIDER_UNAVAILABLE: Base standalone has no second consumer workspace; the two-workspace Chromium proof runs in pantheon-ops after Foundation consumption (O01), outside this repository."
+}

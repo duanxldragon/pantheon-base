@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 1,
+  "taskId": "2026-12-15-base-graphstage-fit-view",
+  "title": "Base GraphStage fitView padding and layout-change auto-fit",
+  "goal": "Fix shared GraphStage fitView padding and refit automatically when layered layout positions change, then publish patch release v0.24.1 for Ops consumption.",
+  "status": "in-progress",
+  "priority": "P1",
+  "deliveryTier": "L2",
+  "primaryLayer": "platform",
+  "dependencyLayers": [
+    "platform"
+  ],
+  "runtimeSensitive": false,
+  "activation": "core",
+  "dependencies": [
+    "2026-12-14-base-graphstage"
+  ],
+  "taskDoc": "docs/harness/tasks/2026-12-15-base-graphstage-fit-view.task.md",
+  "qualityProfiles": [
+    "ui-runtime"
+  ],
+  "baseline": {
+    "mainCommit": "d056c6cf3353481dc9cab7968bb8797359fddd1d",
+    "foundationVersion": "pantheon-base-v0.24.0",
+    "foundationCommit": "d056c6cf3353481dc9cab7968bb8797359fddd1d"
+  },
+  "scope": {
+    "in": [
+      "Use percentage padding '5%' for GraphStage fitView",
+      "Auto-fit when layered node positions change without refitting on data-only updates",
+      "Unit coverage and patch release materials for pantheon-base-v0.24.1"
+    ],
+    "out": [
+      "Ops business source changes (handled in pantheon-ops)",
+      "Public GraphStage API/dependency changes",
+      "Backend, database, permission, menu, i18n or audit contract changes",
+      "Layout persistence, minimap or node sizing enhancements"
+    ]
+  },
+  "expectedFiles": {
+    "create": [
+      "frontend/tests/unit/components/graph/GraphStage.fit.test.tsx",
+      "docs/release-notes/RELEASE_NOTES_v0.24.1.md",
+      "docs/harness/tasks/2026-12-15-base-graphstage-fit-view.task.md",
+      ".harness/tasks/2026-12-15-base-graphstage-fit-view/manifest.json",
+      ".harness/evidence/2026-12-15-base-graphstage-fit-view/summary.md",
+      ".harness/evidence/2026-12-15-base-graphstage-fit-view/commands.json",
+      ".harness/evidence/2026-12-15-base-graphstage-fit-view/review.md",
+      ".harness/evidence/2026-12-15-base-graphstage-fit-view/notes/release-notes.md",
+      ".harness/evidence/2026-12-15-base-graphstage-fit-view/notes/upgrade-notes.md",
+      ".harness/evidence/2026-12-15-base-graphstage-fit-view/notes/consumer-impact.md"
+    ],
+    "modify": [
+      "frontend/src/components/graph/GraphStage.tsx",
+      "VERSION",
+      "CHANGELOG.md",
+      "docs/release-notes/README.md",
+      ".harness/TASK_INDEX.md",
+      "docs/release-notes/README.en.md"
+    ],
+    "doNotTouch": [
+      "pantheon-ops sources and lock files",
+      "published historical releases, tags and assets",
+      "backend business/auth/migration contracts"
+    ]
+  },
+  "harnessProfile": {
+    "template": "admin-platform",
+    "overlay": "pantheon-base",
+    "ownerLayer": "platform",
+    "coverageDimensions": [
+      "behaviour",
+      "architecture-fitness",
+      "maintainability"
+    ]
+  },
+  "acceptanceCriteria": [
+    "A1 fitView uses '5%' padding so nodes and handles are not edge-clipped.",
+    "A2 Position changes trigger refit; data-only changes do not reset the viewport.",
+    "A3 fitView=false disables auto-fit without regressing layout, empty/error, read-only or drag behavior.",
+    "A4 type-check, lint, graph tests, full unit, build and build:lib pass.",
+    "A5 pantheon-base-v0.24.1 is published with four verified assets and Ops can consume it."
+  ],
+  "verificationPlan": {
+    "commands": [
+      "npm run type-check",
+      "npm run lint",
+      "npx vitest run tests/unit/components/graph",
+      "npm run test:unit",
+      "npm run build",
+      "npm run build:lib",
+      "npm run test:foundation-release"
+    ],
+    "runtimeEvidence": [
+      "GraphStage unit tests with mocked React Flow fitView and local Chromium/Playwright integration in Ops"
+    ],
+    "visualEvidence": {
+      "routes": [
+        "pantheon-ops /business/deploy/template"
+      ],
+      "viewports": [
+        "1440x900",
+        "1280x900",
+        "390x844"
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "states": [
+        "loading",
+        "empty",
+        "error",
+        "forbidden",
+        "submitting",
+        "success",
+        "drag-palette",
+        "drag-connect",
+        "edge-delete",
+        "cycle-blocked"
+      ],
+      "accessibility": [
+        "keyboard-path",
+        "visible-focus",
+        "non-color-status",
+        "reduced-motion",
+        "screen-reader-name",
+        "zoom-200"
+      ]
+    }
+  },
+  "executionRoles": {
+    "implementerPosture": "fix shared GraphStage viewport fitting and prepare patch release",
+    "reviewerPosture": [
+      "Base/Ops boundary",
+      "fitView behavior and unit regression",
+      "release notes and consumer impact"
+    ]
+  },
+  "humanGates": [
+    "Maintainer authorizes Foundation patch release v0.24.1 and Ops consumption."
+  ],
+  "linkage": {
+    "taskManifest": ".harness/tasks/2026-12-15-base-graphstage-fit-view/manifest.json",
+    "taskDoc": "docs/harness/tasks/2026-12-15-base-graphstage-fit-view.task.md",
+    "evidenceDir": ".harness/evidence/2026-12-15-base-graphstage-fit-view/",
+    "reviewFile": ".harness/evidence/2026-12-15-base-graphstage-fit-view/review.md",
+    "changeRef": "none",
+    "planRefs": [
+      "docs/designs/FRONTEND_COMPONENT_PLAN.md",
+      "docs/designs/FOUNDATION_RELEASE_MODEL.md"
+    ]
+  },
+  "workspaceContext": {
+    "targetRepository": "pantheon-base",
+    "repositoryRole": "foundation-source",
+    "contextSyncExpectation": "required",
+    "releaseRequirement": "foundation-release"
+  }
+}
