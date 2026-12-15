@@ -1,0 +1,110 @@
+
+> @duanxldragon/pantheon-base-ui@0.11.2 check:contrast
+> node ./scripts/check-contrast.mjs
+
+
+LIGHT [indigo]
+  PASS primary text / panel: 15.78:1 (need 4.5) #1f2329 on #ffffff
+  PASS primary text / app bg: 14.85:1 (need 4.5) #1f2329 on #f7f8fa
+  PASS secondary text / panel: 7.10:1 (need 4.5) #4e5969 on #ffffff
+  PASS brand action / panel: 5.19:1 (need 4.5) #165dff on #ffffff
+  PASS brand action / app bg: 4.89:1 (need 4.5) #165dff on #f7f8fa
+  PASS primary button fg / action bg: 5.19:1 (need 4.5) #ffffff on #165dff
+  PASS tertiary text / panel: 3.24:1 (need 3) #86909c on #ffffff
+  warn status success / panel: 2.78:1 (need 3) #00b42a on #ffffff
+  warn status warning / panel: 2.57:1 (need 3) #ff7d00 on #ffffff
+  PASS status error / panel: 3.71:1 (need 3) #f53f3f on #ffffff
+  PASS status info / panel: 3.19:1 (need 3) #3491fa on #ffffff
+
+LIGHT [emerald]
+  PASS primary text / panel: 15.78:1 (need 4.5) #1f2329 on #ffffff
+  PASS primary text / app bg: 14.99:1 (need 4.5) #1f2329 on #f6faf8
+  PASS secondary text / panel: 7.10:1 (need 4.5) #4e5969 on #ffffff
+  PASS brand action / panel: 5.04:1 (need 4.5) #007f56 on #ffffff
+  PASS brand action / app bg: 4.78:1 (need 4.5) #007f56 on #f6faf8
+  PASS primary button fg / action bg: 5.04:1 (need 4.5) #ffffff on #007f56
+  PASS tertiary text / panel: 3.24:1 (need 3) #86909c on #ffffff
+  warn status success / panel: 2.78:1 (need 3) #00b42a on #ffffff
+  warn status warning / panel: 2.57:1 (need 3) #ff7d00 on #ffffff
+  PASS status error / panel: 3.71:1 (need 3) #f53f3f on #ffffff
+  PASS status info / panel: 3.19:1 (need 3) #3491fa on #ffffff
+
+LIGHT [violet]
+  PASS primary text / panel: 15.78:1 (need 4.5) #1f2329 on #ffffff
+  PASS primary text / app bg: 14.68:1 (need 4.5) #1f2329 on #f7f6fb
+  PASS secondary text / panel: 7.10:1 (need 4.5) #4e5969 on #ffffff
+  PASS brand action / panel: 6.94:1 (need 4.5) #722ed1 on #ffffff
+  PASS brand action / app bg: 6.45:1 (need 4.5) #722ed1 on #f7f6fb
+  PASS primary button fg / action bg: 6.94:1 (need 4.5) #ffffff on #722ed1
+  PASS tertiary text / panel: 3.24:1 (need 3) #86909c on #ffffff
+  warn status success / panel: 2.78:1 (need 3) #00b42a on #ffffff
+  warn status warning / panel: 2.57:1 (need 3) #ff7d00 on #ffffff
+  PASS status error / panel: 3.71:1 (need 3) #f53f3f on #ffffff
+  PASS status info / panel: 3.19:1 (need 3) #3491fa on #ffffff
+
+LIGHT [slate]
+  PASS primary text / panel: 15.78:1 (need 4.5) #1f2329 on #ffffff
+  PASS primary text / app bg: 14.83:1 (need 4.5) #1f2329 on #f6f8fb
+  PASS secondary text / panel: 7.10:1 (need 4.5) #4e5969 on #ffffff
+  PASS brand action / panel: 10.35:1 (need 4.5) #334155 on #ffffff
+  PASS brand action / app bg: 9.73:1 (need 4.5) #334155 on #f6f8fb
+  PASS primary button fg / action bg: 10.35:1 (need 4.5) #ffffff on #334155
+  PASS tertiary text / panel: 3.24:1 (need 3) #86909c on #ffffff
+  warn status success / panel: 2.78:1 (need 3) #00b42a on #ffffff
+  warn status warning / panel: 2.57:1 (need 3) #ff7d00 on #ffffff
+  PASS status error / panel: 3.71:1 (need 3) #f53f3f on #ffffff
+  PASS status info / panel: 3.19:1 (need 3) #3491fa on #ffffff
+
+DARK [indigo]
+  PASS primary text / panel: 13.66:1 (need 4.5) #e5e8ee on #171e28
+  PASS primary text / app bg: 15.05:1 (need 4.5) #e5e8ee on #0f141c
+  PASS secondary text / panel: 7.84:1 (need 4.5) #a9b2c0 on #171e28
+  PASS brand action / panel: 5.12:1 (need 4.5) #5b88ff on #171e28
+  PASS brand action / app bg: 5.64:1 (need 4.5) #5b88ff on #0f141c
+  PASS primary button fg / action bg: 5.82:1 (need 4.5) #0b1018 on #5b88ff
+  PASS tertiary text / panel: 4.03:1 (need 3) #727d8f on #171e28
+  PASS status success / panel: 6.04:1 (need 3) #00b42a on #171e28
+  PASS status warning / panel: 6.53:1 (need 3) #ff7d00 on #171e28
+  PASS status error / panel: 4.52:1 (need 3) #f53f3f on #171e28
+  PASS status info / panel: 5.25:1 (need 3) #3491fa on #171e28
+
+DARK [emerald]
+  PASS primary text / panel: 13.66:1 (need 4.5) #e5e8ee on #171e28
+  PASS primary text / app bg: 15.05:1 (need 4.5) #e5e8ee on #0f141c
+  PASS secondary text / panel: 7.84:1 (need 4.5) #a9b2c0 on #171e28
+  PASS brand action / panel: 7.68:1 (need 4.5) #1fc78f on #171e28
+  PASS brand action / app bg: 8.46:1 (need 4.5) #1fc78f on #0f141c
+  PASS primary button fg / action bg: 8.74:1 (need 4.5) #0b1018 on #1fc78f
+  PASS tertiary text / panel: 4.03:1 (need 3) #727d8f on #171e28
+  PASS status success / panel: 6.04:1 (need 3) #00b42a on #171e28
+  PASS status warning / panel: 6.53:1 (need 3) #ff7d00 on #171e28
+  PASS status error / panel: 4.52:1 (need 3) #f53f3f on #171e28
+  PASS status info / panel: 5.25:1 (need 3) #3491fa on #171e28
+
+DARK [violet]
+  PASS primary text / panel: 13.66:1 (need 4.5) #e5e8ee on #171e28
+  PASS primary text / app bg: 15.05:1 (need 4.5) #e5e8ee on #0f141c
+  PASS secondary text / panel: 7.84:1 (need 4.5) #a9b2c0 on #171e28
+  PASS brand action / panel: 5.23:1 (need 4.5) #a378f4 on #171e28
+  PASS brand action / app bg: 5.76:1 (need 4.5) #a378f4 on #0f141c
+  PASS primary button fg / action bg: 5.95:1 (need 4.5) #0b1018 on #a378f4
+  PASS tertiary text / panel: 4.03:1 (need 3) #727d8f on #171e28
+  PASS status success / panel: 6.04:1 (need 3) #00b42a on #171e28
+  PASS status warning / panel: 6.53:1 (need 3) #ff7d00 on #171e28
+  PASS status error / panel: 4.52:1 (need 3) #f53f3f on #171e28
+  PASS status info / panel: 5.25:1 (need 3) #3491fa on #171e28
+
+DARK [slate]
+  PASS primary text / panel: 13.66:1 (need 4.5) #e5e8ee on #171e28
+  PASS primary text / app bg: 15.05:1 (need 4.5) #e5e8ee on #0f141c
+  PASS secondary text / panel: 7.84:1 (need 4.5) #a9b2c0 on #171e28
+  PASS brand action / panel: 5.59:1 (need 4.5) #8796ae on #171e28
+  PASS brand action / app bg: 6.16:1 (need 4.5) #8796ae on #0f141c
+  PASS primary button fg / action bg: 6.36:1 (need 4.5) #0b1018 on #8796ae
+  PASS tertiary text / panel: 4.03:1 (need 3) #727d8f on #171e28
+  PASS status success / panel: 6.04:1 (need 3) #00b42a on #171e28
+  PASS status warning / panel: 6.53:1 (need 3) #ff7d00 on #171e28
+  PASS status error / panel: 4.52:1 (need 3) #f53f3f on #171e28
+  PASS status info / panel: 5.25:1 (need 3) #3491fa on #171e28
+
+Contrast check passed (AA across 4 themes x light/dark, including primary buttons).

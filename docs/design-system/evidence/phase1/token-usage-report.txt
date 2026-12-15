@@ -1,0 +1,51 @@
+
+> @duanxldragon/pantheon-base-ui@0.11.2 check:design-tokens
+> node ./scripts/check-design-tokens.mjs
+
+Design Token report (P1-07, report mode unless --strict)
+Defined canonical CSS vars: 234
+
+[Token integrity] 0 error(s)
+
+[Undefined CSS var references] 3 unique
+  - --z-popover: 1
+  - --graph-stage-height: 1
+  - --graph-node-width: 1
+
+[Legacy token references outside token source] 131 unique (1567 uses)
+  - --brand-primary: 183
+  - --panel-border: 146
+  - --surface-lift: 100
+  - --text-primary: 98
+  - --text-secondary: 86
+  - --panel-bg-solid: 70
+  - --radius-md: 50
+  - --space-md: 46
+  - --panel-muted: 46
+  - --text-tertiary: 46
+  - --motion-duration-base: 43
+  - --space-sm: 42
+  - --motion-ease-standard: 41
+  - --font-size-body-sm: 39
+  - --space-lg: 36
+
+[Hardcoded colors in CSS] 2 file(s)
+  - src/index.css: 8
+  - src/core/layout/index.css: 3
+
+[Hardcoded colors in modules TS/TSX] 1 file(s)
+  - src/modules/system/i18n/I18nList.tsx: 1
+
+[Non-standard spacing literals] 10
+  - src/components/data-display/ChartBox.css: margin: -1px;
+  - src/components/graph/graph-stage.css: padding: 1px 6px;
+  - src/components/patterns/filters/TimeRangeFilter.css: gap: 5px;
+  - src/core/layout/index.css: margin-bottom: 1px;
+  - src/core/layout/index.css: margin-top: 7px;
+  - src/index.css: margin-bottom: -1px;
+  - src/index.css: margin-bottom: -1px;
+  - src/index.css: padding: 30px 22px;
+  - src/modules/lowcode/generator/pages/ModuleWizard.css: gap: 5px;
+  - src/modules/system/iam/user/UserList.css: gap: 5px;
+
+Design Token report completed (report mode: usage findings are advisory).
