@@ -107,6 +107,48 @@
       "cwd": ".",
       "status": "failed",
       "notes": "pre-existing sourceCommit pin mismatch with sibling pantheon-harness HEAD; receipt/pin not modified"
+    },
+    {
+      "command": "gh pr merge 569 --squash --delete-branch",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "Release-preparation PR #569 merged as main commit 3f78ec03770c509b76cfa354f3ae115dd71e7d98."
+    },
+    {
+      "command": "gh run view 49496826070 --json status,conclusion",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "Release Gate workflow on main commit 3f78ec03 succeeded (Candidate Checks, SonarCloud Gate, Release Gate Summary all success)."
+    },
+    {
+      "command": "git tag -a pantheon-base-v0.24.2 3f78ec03770c509b76cfa354f3ae115dd71e7d98 && git push origin refs/tags/pantheon-base-v0.24.2",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "Annotated tag object e73d86f2222e3cd3a8db72073a57f6e50fba2ba9 resolves to target commit 3f78ec03 on the remote."
+    },
+    {
+      "command": "gh workflow run foundation-release-cut.yml --repo duanxldragon/pantheon-base --ref main -f release_version=pantheon-base-v0.24.2 -f release_line=release/0.24 -f notes_dir=.harness/evidence/2026-12-15-base-v0242-release/notes -f base_commit=3f78ec03770c509b76cfa354f3ae115dd71e7d98 -f dry_run=false",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "Run 49499318049 succeeded and published GitHub Release https://github.com/duanxldragon/pantheon-base/releases/tag/pantheon-base-v0.24.2 with Release Notes/Upgrade Notes/Consumer Impact body sections."
+    },
+    {
+      "command": "gh release view pantheon-base-v0.24.2 --repo duanxldragon/pantheon-base --json assets",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "Four uploaded assets verified: bundle sha256 8c2f402173d317f13a356b3b2eb710b1e52c285fa6dec12ea0d553faece8cfbe, repo.tar sha256 87bf1dffb28c3c1a32b19c023444696ed4f18a9a4d97b0276c2f7e8059d69b82; sidecars present; tag target commit 3f78ec03."
+    },
+    {
+      "command": "SonarCloud API project_status / issues/search / project_analyses",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "Main analysis revision 3f78ec03770c509b76cfa354f3ae115dd71e7d98 (analysis 722ab51c-2ab4-407c-a09b-4615ee0b0164) reports Quality Gate OK and unresolved issues total 0."
+    },
+    {
+      "command": "pantheon-ops consumption PR #270 verification",
+      "cwd": "../pantheon-ops",
+      "status": "passed",
+      "notes": "Ops locked official v0.24.2 bundle/repo checksums, rebuilt 5181 files, passed shared drift 909/899/10, overlay 54 paths, overlay tests 61/61, inheritance contract, frontend type-check/lint/build and unit tests 76 files/532 tests; opsinit WIP preserved. Details: ../pantheon-ops/.harness/evidence/2026-12-15-ops-v0242-foundation-consumption/."
     }
   ],
   "linkage": {
@@ -122,8 +164,8 @@
     ]
   },
   "knownGaps": [
-    "Foundation Release Cut publication and pantheon-ops consumption pending after PR merge and Release Gate Summary.",
-    "Maintainer final acceptance (Human Gate) pending.",
-    "check-method-consumption sourceCommit pin mismatch is a pre-existing independent gap; receipt/pin not modified."
+    "Base v0.24.2 release manifest sharedPaths.frontend omits frontend/src/assets; pantheon-ops synced frontend/src/assets/list-page.css byte-for-byte from the verified official v0.24.2 tree so shared UI polish is complete. Recommend adding frontend/src/assets to shared frontend ownership in a later Base patch.",
+    "check-method-consumption sourceCommit pin mismatch is a pre-existing independent gap; receipt/pin not modified.",
+    "Pre-existing unrelated .harness/evidence/2026-12-14-base-graphstage/review.md lacks Machine Readable JSON block; not modified."
   ]
 }
