@@ -103,7 +103,8 @@
         "/login",
         "/dashboard",
         "/system/user",
-        "/system/menu"
+        "/system/menu",
+        "/system/operation-log"
       ],
       "viewports": [
         "1440x900",

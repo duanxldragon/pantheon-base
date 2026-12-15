@@ -12,7 +12,7 @@ Applied a restrained visual polish pass to the shared `pantheon-base` shell, tab
 - **Table view settings integrated into list action bar**
   - `frontend/src/components/data-display/AppTable.tsx`: table settings control is now an icon-only button with existing Tooltip and `aria-label` (accessible name preserved, no extra text row).
   - `frontend/src/index.css`: compact 32px/28px icon sizing aligned with action bar height.
-  - `frontend/src/assets/list-page.css`: list table cards use relative positioning; when card body directly owns `TableBatchActionBar` or `system-list__work-actions`, the view toolbar is absolutely placed in the top-right action row and action groups reserve space, eliminating the orphan "表格视图" row on user/role/menu pages.
+  - `frontend/src/assets/list-page.css`: list table cards use relative positioning; when card body directly owns `TableBatchActionBar` or `system-list__work-actions`, the view toolbar is absolutely placed in the top-right action row. Space reservation is gated on the presence of `.app-table__view-toolbar` and targets the actual action row/meta (including governance cleanup bars), eliminating the orphan "表格视图" row on user/role/menu/operation-log pages without padding cards that have no gear; mobile `GovernanceCleanupBar` columns reset inherited `flex-basis: 420px` to remove huge blank vertical gaps.
 - **Header search width**
   - `frontend/src/core/layout/index.css`: search trigger expands to 280px (max 300px; 216px basis at ≤1200px), full Chinese placeholder and `Ctrl K` fit without ellipsis at 1440.
 - **Mobile density**
@@ -27,11 +27,12 @@ Applied a restrained visual polish pass to the shared `pantheon-base` shell, tab
 - `npm run type-check`: passed
 - `npm run lint`: passed
 - `npm run build`: passed (all frontend prebuild contracts + Vite production build)
+- `npm run build:lib`: passed (library + d.ts)
 - `VITEST_MAX_WORKERS=4 npm run test:unit`: 44 files / 294 tests passed
 - `npm run check:ui-contract`: 0 findings (294 files)
 - `npm run check:shell-visual-contract`: passed
 - `npm run check:contrast`: AA passed across 4 themes × light/dark
-- Chromium Playwright rendered evidence: 1440×900 light/dark + 390×844 light; login/dashboard/users/menus/roles/setting/permission; user list loading/empty/error/forbidden; table view settings popover desktop/mobile; horizontal overflow false; consoleErrors=[]; search placeholder `clientWidth == scrollWidth == 141` (no truncation); mobile settings menu contained in viewport (`x=43, y=176, 320×668`).
+- Chromium Playwright rendered evidence: 1440×900 light/dark + 390×844 light; login/dashboard/users/menus/roles/setting/permission/operation-log/login-log/modules; user list loading/empty/error/forbidden; table view settings popover desktop/mobile; OperationLog/LoginLog mobile governance bars compact with no overlap; horizontal overflow false; consoleErrors=[]; search placeholder `clientWidth == scrollWidth == 141` (no truncation); mobile settings menu contained in viewport (`x=43, y=176, 320×668`).
 - Screenshots archived under `.harness/evidence/2026-12-15-base-ui-polish/screenshots/`.
 
 ## Residual Risks / Gaps

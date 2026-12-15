@@ -100,7 +100,7 @@ platform
 
 - 视觉审查发现：当前 v0.21 compact shell 将侧栏改为纯 `--panel-bg-solid`，同时 `--shell-sider-*` 深色 token 遗留未使用，造成浅色界面层次偏平；历史 2026-12-03 截图存在淡品牌 tint 侧栏。此次使用 6% brand mix 恢复温和品牌锚点，不改变菜单可读性。
 - 列表卡片 `> .arco-card-body` 已为 grid；设置卡片 `position: relative`，仅对首子级为 `TableBatchActionBar` 或 `system-list__work-actions` 的卡片将 `.app-table__view-toolbar` 绝对定位到右上操作行，并为操作区预留按钮宽度，避免覆盖操作按钮。
-- 移动端将 `ListHeaderActions` 的单个 Arco Space 包装内容改为 flex 行，使三个次要操作均分一行，主操作独立一行。
+- 移动端将 `ListHeaderActions` 的单个 Arco Space 包装内容改为 flex 行，使三个次要操作均分一行，主操作独立一行；修复 `GovernanceCleanupBar`（操作日志/登录日志）在移动端列布局下继承 `flex-basis: 420px` 造成的大段空白，使其操作行紧凑、无遮挡。
 - 工作台 KPI 从 `xs={24}` 改为 `xs={12}`；待关注事项 `security-events` / `org-tasks` 零值 tone 调整为 `neutral`，图标背景随 tone 使用语义 token。
 
 ## Verification Plan
