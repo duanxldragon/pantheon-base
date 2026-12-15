@@ -6,6 +6,10 @@ Pantheon Base 方法追踪记录。方法论本体位于 `pantheon-harness`。
 
 ---
 
+## [pantheon-base-v0.24.1] — 2026-12-15
+
+- Fix shared GraphStage fitView padding (padding: '5%') and automatically refit when layered node positions change, preventing edge-clipped nodes/handles and keeping the viewport in sync after connect/delete; no API, dependency or contract changes.
+
 ## [pantheon-base-v0.24.0] — 2026-12-14
 
 - Add the shared `GraphStage` graph foundation: viewport, zoom/pan/fit, HTML nodes and SVG edges, selection, drag-to-connect, edge delete, layered dagre layout, toolbar, legend, inspector slot, read-only mode, empty/error slots and keyboard focus. Base owns the canvas primitives; consumers own node data, edge semantics and inspector forms.
