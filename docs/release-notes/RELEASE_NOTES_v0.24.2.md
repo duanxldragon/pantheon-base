@@ -1,0 +1,9 @@
+# Pantheon Base v0.24.2
+
+- Resolve all seven open SonarCloud `main` issues without suppressions: semantic `<article>` node cards and `role="toolbar"` zoom controls in shared frontend, explicit GraphStage render branching, linear workspace trailing-slash normalization, and role member-count test helper split.
+- Tighten Release Gate to require SonarCloud Quality Gate `OK` with zero unresolved `BUG`, `VULNERABILITY` and `CODE_SMELL` issues; add `SONAR_HOST_URL` fallback, Dependabot SonarCloud secrets configuration, `colorMode` environment branch coverage and workspace registry normalization tests; include the follow-up test-only S5906 `toHaveLength` fix (#564).
+- Refresh frontend/root dependency groups (axios, i18next, vite, eslint, jsdom, Playwright, Prettier, lint-staged) and GitHub Actions SHAs, and synchronize README/STATUS/quality strategy documentation.
+- Polish shared UI (`#567`, `#568`): brand-tinted light/dark sidebar (6%) and login brand pane (4%), inline list-table view settings in the action bar gated on toolbar presence, wider list search, mobile 2×2 dashboard KPI and single-row list secondary actions, and calmer neutral/semantic dashboard attention colors; rendered evidence is recorded under `.harness/evidence/2026-12-15-base-ui-polish/`.
+- No API, export, database migration, permission, menu, audit or i18n contract changes; shared UI visual/styles changed as listed above and require consumer visual verification after rebuild.
+
+Upgrade through the verified Foundation assets. See the [release notes](../../.harness/evidence/2026-12-15-base-v0242-release/notes/release-notes.md), [upgrade notes](../../.harness/evidence/2026-12-15-base-v0242-release/notes/upgrade-notes.md) and [consumer impact](../../.harness/evidence/2026-12-15-base-v0242-release/notes/consumer-impact.md).

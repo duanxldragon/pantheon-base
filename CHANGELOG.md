@@ -6,6 +6,14 @@ Pantheon Base 方法追踪记录。方法论本体位于 `pantheon-harness`。
 
 ---
 
+## [pantheon-base-v0.24.2] — 2026-12-15
+
+- Resolve all seven open SonarCloud `main` issues without suppressions: semantic `<article>` node cards and `role="toolbar"` zoom controls in shared frontend, explicit GraphStage render branching, linear workspace trailing-slash normalization, and role member-count test helper split.
+- Tighten Release Gate to require SonarCloud Quality Gate `OK` with zero unresolved `BUG`, `VULNERABILITY` and `CODE_SMELL` issues; add `SONAR_HOST_URL` fallback and Dependabot SonarCloud secrets configuration; add colorMode environment branch coverage and workspace registry normalization tests; include the follow-up test-only S5906 `toHaveLength` fix (#564).
+- Refresh frontend/root dependency groups (axios, i18next, vite, eslint, jsdom, Playwright, Prettier, lint-staged) and GitHub Actions SHAs; update README/STATUS/quality strategy docs to the current state.
+- Polish shared UI (`#567`, `#568`): brand-tinted light/dark sidebar (6%) and login brand pane (4%), inline list-table view settings in the action bar gated on toolbar presence, wider list search, mobile 2×2 dashboard KPI and single-row list secondary actions, and calmer neutral/semantic dashboard attention colors; rendered evidence recorded under `.harness/evidence/2026-12-15-base-ui-polish/`.
+- No API, export, database migration, permission, menu, audit or i18n contract changes; shared UI visual/styles changed as listed above and require consumer visual verification after rebuild.
+
 ## [pantheon-base-v0.24.1] — 2026-12-15
 
 - Fix shared GraphStage fitView padding (padding: '5%') and automatically refit when layered node positions change, preventing edge-clipped nodes/handles and keeping the viewport in sync after connect/delete; no API, dependency or contract changes.

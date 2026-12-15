@@ -1,0 +1,6 @@
+Upgrade notes for pantheon-base-v0.24.2:
+
+- Replace v0.24.1 with the immutable `pantheon-base-v0.24.2` Foundation assets and rebuild the consumer overlay. No database migration, API, permission, menu, audit or i18n change is required.
+- Shared frontend dependency versions in `frontend/package.json` are refreshed; because the locked `sharedPaths.frontend` includes that manifest, refresh the consumer frontend lockfile/install after rebuilding as a required step.
+- Shared frontend changes update ARIA semantics and element roles (`<article aria-label>`, `role="toolbar"`, accessible name on `Radio.Group`) and include UI polish (#567, #568): brand-tinted sidebar/login pane, inline list-table view settings, wider list search, mobile dashboard/list density and calmer dashboard attention colors. GraphStage public props/types keep the same contract; consumer tests or accessibility snapshots asserting element tags/roles may need updates.
+- Re-run the consumer's `check:shared-drift`, `check:business-overlay`, `test:business-overlay`, frontend type-check/lint/unit/build, relevant smoke and a rendered spot-check of shell/list/dashboard pages after rebuilding and refreshing the frontend lockfile. If consumer pages add shared shell/list layouts affected by the polish, capture updated rendered evidence there.

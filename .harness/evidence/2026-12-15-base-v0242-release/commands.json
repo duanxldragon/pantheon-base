@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "taskId": "2026-12-15-base-v0242-release",
+  "repo": "pantheon-base",
+  "evidenceState": "exercised",
+  "runtimeSensitive": false,
+  "agent": {
+    "tool": "other",
+    "adapter": "windows"
+  },
+  "candidate": {
+    "workingTreeDirty": true,
+    "baseCommit": "f19c6e92d20c72ac103826314e07f422f3432f68",
+    "foundation": "pantheon-base-v0.24.1",
+    "includedPrs": [
+      "#556",
+      "#557",
+      "#558",
+      "#563",
+      "#564",
+      "#567",
+      "#568"
+    ],
+    "uiPolishEvidence": ".harness/evidence/2026-12-15-base-ui-polish/"
+  },
+  "commands": [
+    {
+      "command": "npm run test:foundation-release",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "126 pass / 3 skipped (Windows leaf-symlink capability) / 0 fail"
+    },
+    {
+      "command": "npm run check:docs-frontmatter",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "507 docs checked, frontmatter check passed"
+    },
+    {
+      "command": "npm run check:harness-inventory",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "Docs inventory check 0 finding(s)"
+    },
+    {
+      "command": "npm run check:harness-docs",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "Docs link check 0 finding(s)"
+    },
+    {
+      "command": "npm run check:task-packet",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "Task packet check passes for 2026-12-15-base-v0242-release"
+    },
+    {
+      "command": "npm run check:harness-encoding",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "0 finding(s) across 3754 scanned files"
+    },
+    {
+      "command": "npm run test:release-gate-workflow",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "8 tests passed"
+    },
+    {
+      "command": "node --input-type=module -e \"validateReleaseBodySections(...)\"",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "release notes / upgrade notes / consumer impact non-empty and non-placeholder"
+    },
+    {
+      "command": "git diff --check",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "no whitespace errors"
+    },
+    {
+      "command": "node ../pantheon-harness/scripts/harness/render-task-index.mjs --root . --write",
+      "cwd": ".",
+      "status": "passed",
+      "notes": ".harness/TASK_INDEX.md regenerated with release task and summary link"
+    },
+    {
+      "command": "node scripts/harness/check-evidence.mjs --root . .harness/evidence/2026-12-15-base-v0242-release/commands.json",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "evidence schema 0 error(s), 0 warning(s)"
+    },
+    {
+      "command": "node scripts/harness/check-review.mjs --root . --strict .harness/evidence/2026-12-15-base-v0242-release/review.md",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "strict review check 0 error(s)"
+    },
+    {
+      "command": "npm run check:harness-review",
+      "cwd": ".",
+      "status": "failed",
+      "notes": "pre-existing unrelated failure: .harness/evidence/2026-12-14-base-graphstage/review.md missing Machine Readable JSON block; no change made outside scope"
+    },
+    {
+      "command": "node ../pantheon-harness/scripts/harness/check-method-consumption.mjs --root . --source ../pantheon-harness",
+      "cwd": ".",
+      "status": "failed",
+      "notes": "pre-existing sourceCommit pin mismatch with sibling pantheon-harness HEAD; receipt/pin not modified"
+    }
+  ],
+  "linkage": {
+    "taskManifest": ".harness/tasks/2026-12-15-base-v0242-release/manifest.json",
+    "taskDoc": "docs/harness/tasks/2026-12-15-base-v0242-release.task.md",
+    "evidenceDir": ".harness/evidence/2026-12-15-base-v0242-release/",
+    "summaryFile": ".harness/evidence/2026-12-15-base-v0242-release/summary.md",
+    "reviewFile": ".harness/evidence/2026-12-15-base-v0242-release/review.md",
+    "changeRef": "none",
+    "planRefs": [
+      "docs/designs/FOUNDATION_RELEASE_MODEL.md",
+      "docs/VERSION_MANAGEMENT_GUIDE.md"
+    ]
+  },
+  "knownGaps": [
+    "Foundation Release Cut publication and pantheon-ops consumption pending after PR merge and Release Gate Summary.",
+    "Maintainer final acceptance (Human Gate) pending.",
+    "check-method-consumption sourceCommit pin mismatch is a pre-existing independent gap; receipt/pin not modified."
+  ]
+}
