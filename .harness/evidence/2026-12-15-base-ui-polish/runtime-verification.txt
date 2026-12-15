@@ -1,0 +1,11 @@
+Chromium Playwright rendered verification (local Base preview http://127.0.0.1:5173):
+viewports=1440x900,390x844 themes=light,dark
+routes=/login,/dashboard,/system/user,/system/menu,/system/role,/system/setting,/system/permission
+scrollWidth==innerWidth on all checked pages (1440==1440, 390==390)
+consoleErrors=[]
+searchPlaceholder clientWidth=141 scrollWidth=141 textFullyVisible=true
+tableSettingsPopover desktop visible=true mobile visible=true box=x43 y176 w320 h668 (within 390x844 viewport)
+usersStates: loading=spinner, empty=PageEmpty, error=PageRequestError(retry), forbidden=PageRequestError(retry)
+dashboardKpiMobile=2x2 grid; usersMobile utilityActions=single row (3 equal buttons), primary add=full-width row
+themes: data-color-mode light -> rgb(247,248,250); dark -> rgb(15,20,28), body[arco-theme]=light/dark aligned
+screenshots: .harness/evidence/2026-12-15-base-ui-polish/screenshots/

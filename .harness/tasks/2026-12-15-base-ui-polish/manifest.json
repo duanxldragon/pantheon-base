@@ -1,0 +1,163 @@
+{
+  "schemaVersion": 1,
+  "taskId": "2026-12-15-base-ui-polish",
+  "title": "Base shell surface hierarchy, inline table settings, search width and mobile density polish",
+  "goal": "Apply a restrained visual quality pass to the shared Pantheon Base shell and list pages: restore light-theme sidebar/login brand tint, integrate table view settings into the action bar, fix clipped header search placeholder, improve mobile dashboard KPI and list action density, and calm dashboard attention semantics without changing contracts or behavior.",
+  "status": "in-progress",
+  "priority": "P1",
+  "deliveryTier": "L2",
+  "primaryLayer": "platform",
+  "dependencyLayers": [
+    "platform"
+  ],
+  "runtimeSensitive": true,
+  "activation": "core",
+  "dependencies": [],
+  "taskDoc": "docs/harness/tasks/2026-12-15-base-ui-polish.task.md",
+  "qualityProfiles": [
+    "ui-runtime"
+  ],
+  "baseline": {
+    "mainCommit": "19b30a8f31c284de1e107bd2972367b194c82cd8",
+    "foundationVersion": "pantheon-base-v0.24.1",
+    "foundationCommit": "6c73800a36b45eae245bb7ed85d2cc8eed0b2aef"
+  },
+  "scope": {
+    "in": [
+      "Restore subtle brand tint and boundary hierarchy on sidebar and login brand pane using existing tokens",
+      "Make AppTable table-view settings a compact icon control inline with list action bar",
+      "Widen shell search trigger so placeholder and shortcut are fully visible at desktop widths",
+      "Use 2x2 mobile dashboard KPI grid and single-row mobile secondary list actions",
+      "Use neutral surfaces for zero-value dashboard attention cards and tone-aligned icon colors"
+    ],
+    "out": [
+      "Backend, database, permission, menu, route, audit or i18n contract changes",
+      "pantheon-ops repository or uncommitted opsinit work",
+      "v0.24.2 release version/release-note/release-gate changes"
+    ]
+  },
+  "expectedFiles": {
+    "create": [
+      ".harness/tasks/2026-12-15-base-ui-polish/manifest.json",
+      "docs/harness/tasks/2026-12-15-base-ui-polish.task.md",
+      ".harness/evidence/2026-12-15-base-ui-polish/summary.md",
+      ".harness/evidence/2026-12-15-base-ui-polish/commands.json",
+      ".harness/evidence/2026-12-15-base-ui-polish/review.md",
+      ".harness/evidence/2026-12-15-base-ui-polish/runtime-verification.txt",
+      ".harness/evidence/2026-12-15-base-ui-polish/screenshots/"
+    ],
+    "modify": [
+      "frontend/src/core/layout/index.css",
+      "frontend/src/modules/auth/login/components/Login.css",
+      "frontend/src/components/data-display/AppTable.tsx",
+      "frontend/src/index.css",
+      "frontend/src/assets/list-page.css",
+      "frontend/src/modules/platform/Dashboard.tsx",
+      "frontend/src/modules/platform/Dashboard.css",
+      ".harness/TASK_INDEX.md"
+    ],
+    "doNotTouch": [
+      "backend sources, migrations and contracts",
+      "pantheon-ops repository",
+      "v0.24.2 release materials and version files"
+    ]
+  },
+  "harnessProfile": {
+    "template": "admin-platform",
+    "overlay": "pantheon-base",
+    "ownerLayer": "platform",
+    "coverageDimensions": [
+      "behaviour",
+      "architecture-fitness",
+      "runtime-quality",
+      "maintainability"
+    ]
+  },
+  "acceptanceCriteria": [
+    "A1 Light/dark sidebar and login brand pane show subtle brand tint and surface hierarchy while retaining WCAG AA contrast.",
+    "A2 AppTable list pages no longer render a standalone table-view toolbar row; compact icon button is accessible and non-overlapping.",
+    "A3 Header search placeholder is fully visible at 1440; 390 dashboard KPI uses 2x2 grid and mobile secondary list actions stay on one row.",
+    "A4 Dashboard attention cards use neutral surfaces for zero values with tone-aligned icons while preserving success semantics.",
+    "A5 type-check, lint, build, 294 unit tests, UI contracts and rendered screenshot evidence pass with no credential leakage."
+  ],
+  "verificationPlan": {
+    "commands": [
+      "npm run type-check",
+      "npm run lint",
+      "npm run build",
+      "VITEST_MAX_WORKERS=4 npm run test:unit",
+      "npm run check:ui-contract",
+      "npm run check:shell-visual-contract",
+      "npm run check:contrast",
+      "npm run check:ui-quality-gate",
+      "npm run check:task-packet",
+      "npm run check:harness-evidence",
+      "npm run check:harness-review",
+      "npm run check:harness-visual"
+    ],
+    "runtimeEvidence": [
+      "Chromium Playwright at 1440x900 and 390x844 across light/dark: login, dashboard, users, menus, roles, setting, permission; user list loading/empty/error/forbidden and table settings popover; no horizontal overflow, consoleErrors=[]"
+    ],
+    "visualEvidence": {
+      "routes": [
+        "/login",
+        "/dashboard",
+        "/system/user",
+        "/system/menu"
+      ],
+      "viewports": [
+        "1440x900",
+        "390x844"
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "states": [
+        "loading",
+        "empty",
+        "error",
+        "forbidden",
+        "success",
+        "settings-menu"
+      ],
+      "accessibility": [
+        "keyboard-path",
+        "visible-focus",
+        "screen-reader-name",
+        "zoom-200",
+        "reduced-motion",
+        "non-color-status"
+      ]
+    }
+  },
+  "executionRoles": {
+    "implementerPosture": "apply restrained visual polish to shared Base shell/list/dashboard without contract changes",
+    "reviewerPosture": [
+      "visual hierarchy, contrast and responsive density",
+      "AppTable toolbar integration and accessibility",
+      "Base/Ops boundary and no behavioral drift"
+    ]
+  },
+  "humanGates": [
+    "Maintainer approved UI polish plan for implementation."
+  ],
+  "linkage": {
+    "taskManifest": ".harness/tasks/2026-12-15-base-ui-polish/manifest.json",
+    "taskDoc": "docs/harness/tasks/2026-12-15-base-ui-polish.task.md",
+    "evidenceDir": ".harness/evidence/2026-12-15-base-ui-polish/",
+    "summaryFile": ".harness/evidence/2026-12-15-base-ui-polish/summary.md",
+    "reviewFile": ".harness/evidence/2026-12-15-base-ui-polish/review.md",
+    "changeRef": "none",
+    "planRefs": [
+      "DESIGN.md",
+      "docs/designs/OPERATIONAL_WORKBENCH_COMPONENTS_DESIGN.md"
+    ]
+  },
+  "workspaceContext": {
+    "targetRepository": "pantheon-base",
+    "repositoryRole": "foundation-source",
+    "contextSyncExpectation": "not-required",
+    "releaseRequirement": "none"
+  }
+}

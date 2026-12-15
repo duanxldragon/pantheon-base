@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "taskId": "2026-12-15-base-ui-polish",
+  "repo": "pantheon-base",
+  "evidenceState": "exercised",
+  "runtimeSensitive": true,
+  "runtimeLogs": [
+    ".harness/evidence/2026-12-15-base-ui-polish/runtime-verification.txt"
+  ],
+  "agent": {
+    "tool": "other",
+    "adapter": "windows"
+  },
+  "candidate": {
+    "workingTreeDirty": true,
+    "baseCommit": "19b30a8f31c284de1e107bd2972367b194c82cd8",
+    "foundation": "pantheon-base-v0.24.1"
+  },
+  "commands": [
+    {
+      "command": "npm run type-check",
+      "cwd": "frontend",
+      "status": "passed",
+      "notes": "tsc -b passed"
+    },
+    {
+      "command": "npm run lint",
+      "cwd": "frontend",
+      "status": "passed",
+      "notes": "eslint passed"
+    },
+    {
+      "command": "npm run build",
+      "cwd": "frontend",
+      "status": "passed",
+      "notes": "prebuild contracts + Vite production build passed"
+    },
+    {
+      "command": "VITEST_MAX_WORKERS=4 npm run test:unit",
+      "cwd": "frontend",
+      "status": "passed",
+      "notes": "44 test files / 294 tests passed"
+    },
+    {
+      "command": "npm run check:ui-contract",
+      "cwd": "frontend",
+      "status": "passed",
+      "notes": "0 finding(s) across 294 files"
+    },
+    {
+      "command": "npm run check:shell-visual-contract",
+      "cwd": "frontend",
+      "status": "passed",
+      "notes": "Shell visual contract passed"
+    },
+    {
+      "command": "npm run check:contrast",
+      "cwd": "frontend",
+      "status": "passed",
+      "notes": "WCAG AA passed across 4 themes x light/dark"
+    },
+    {
+      "command": "node .tmp/ui-review.mjs / interaction-check.mjs / dark-ui.mjs / state-capture.mjs",
+      "cwd": "frontend",
+      "status": "passed",
+      "notes": "Chromium 1440x900/390x844 light+dark; no horizontal overflow; consoleErrors=[]; table settings popover desktop/mobile; user list loading/empty/error/forbidden captured"
+    }
+  ],
+  "browserEvidence": [
+    {
+      "viewport": "1440x900",
+      "theme": "light",
+      "url": "/login",
+      "checkedStates": ["success"],
+      "screenshot": ".harness/evidence/2026-12-15-base-ui-polish/screenshots/login-light-1440.png",
+      "consoleErrors": []
+    },
+    {
+      "viewport": "1440x900",
+      "theme": "dark",
+      "url": "/login",
+      "checkedStates": ["success"],
+      "screenshot": ".harness/evidence/2026-12-15-base-ui-polish/screenshots/login-dark-1440.png",
+      "consoleErrors": []
+    },
+    {
+      "viewport": "390x844",
+      "theme": "light",
+      "url": "/login",
+      "checkedStates": ["success"],
+      "screenshot": ".harness/evidence/2026-12-15-base-ui-polish/screenshots/login-light-390.png",
+      "consoleErrors": []
+    },
+    {
+      "viewport": "1440x900",
+      "theme": "light",
+      "url": "/dashboard",
+      "checkedStates": ["success", "empty"],
+      "screenshot": ".harness/evidence/2026-12-15-base-ui-polish/screenshots/dashboard-light-1440.png",
+      "consoleErrors": []
+    },
+    {
+      "viewport": "1440x900",
+      "theme": "dark",
+      "url": "/dashboard",
+      "checkedStates": ["success", "empty"],
+      "screenshot": ".harness/evidence/2026-12-15-base-ui-polish/screenshots/dashboard-dark-1440.png",
+      "consoleErrors": []
+    },
+    {
+      "viewport": "390x844",
+      "theme": "light",
+      "url": "/dashboard",
+      "checkedStates": ["success", "empty"],
+      "screenshot": ".harness/evidence/2026-12-15-base-ui-polish/screenshots/dashboard-light-390.png",
+      "consoleErrors": []
+    },
+    {
+      "viewport": "1440x900",
+      "theme": "light",
+      "url": "/system/user",
+      "checkedStates": ["success", "loading", "empty", "error", "forbidden", "settings-menu"],
+      "screenshot": ".harness/evidence/2026-12-15-base-ui-polish/screenshots/users-light-1440.png",
+      "screenshots": [
+        ".harness/evidence/2026-12-15-base-ui-polish/screenshots/users-light-1440.png",
+        ".harness/evidence/2026-12-15-base-ui-polish/screenshots/users-table-settings-1440.png",
+        ".harness/evidence/2026-12-15-base-ui-polish/screenshots/users-loading-1440.png",
+        ".harness/evidence/2026-12-15-base-ui-polish/screenshots/users-empty-1440.png",
+        ".harness/evidence/2026-12-15-base-ui-polish/screenshots/users-error-1440.png",
+        ".harness/evidence/2026-12-15-base-ui-polish/screenshots/users-forbidden-1440.png"
+      ],
+      "consoleErrors": []
+    },
+    {
+      "viewport": "1440x900",
+      "theme": "dark",
+      "url": "/system/user",
+      "checkedStates": ["success"],
+      "screenshot": ".harness/evidence/2026-12-15-base-ui-polish/screenshots/users-dark-1440.png",
+      "consoleErrors": []
+    },
+    {
+      "viewport": "390x844",
+      "theme": "light",
+      "url": "/system/user",
+      "checkedStates": ["success", "settings-menu"],
+      "screenshot": ".harness/evidence/2026-12-15-base-ui-polish/screenshots/users-light-390.png",
+      "screenshots": [
+        ".harness/evidence/2026-12-15-base-ui-polish/screenshots/users-light-390.png",
+        ".harness/evidence/2026-12-15-base-ui-polish/screenshots/users-table-settings-390.png"
+      ],
+      "consoleErrors": []
+    },
+    {
+      "viewport": "1440x900",
+      "theme": "light",
+      "url": "/system/menu",
+      "checkedStates": ["success"],
+      "screenshot": ".harness/evidence/2026-12-15-base-ui-polish/screenshots/menus-light-1440.png",
+      "consoleErrors": []
+    },
+    {
+      "viewport": "390x844",
+      "theme": "light",
+      "url": "/system/menu",
+      "checkedStates": ["success"],
+      "screenshot": ".harness/evidence/2026-12-15-base-ui-polish/screenshots/menus-light-390.png",
+      "consoleErrors": []
+    },
+    {
+      "viewport": "1440x900",
+      "theme": "light",
+      "url": "/system/role",
+      "checkedStates": ["success"],
+      "screenshot": ".harness/evidence/2026-12-15-base-ui-polish/screenshots/roles-light-1440.png",
+      "consoleErrors": []
+    },
+    {
+      "viewport": "1440x900",
+      "theme": "light",
+      "url": "/system/setting",
+      "checkedStates": ["success"],
+      "screenshot": ".harness/evidence/2026-12-15-base-ui-polish/screenshots/setting-light-1440.png",
+      "consoleErrors": []
+    },
+    {
+      "viewport": "1440x900",
+      "theme": "light",
+      "url": "/system/permission",
+      "checkedStates": ["success"],
+      "screenshot": ".harness/evidence/2026-12-15-base-ui-polish/screenshots/permission-light-1440.png",
+      "consoleErrors": []
+    }
+  ],
+  "linkage": {
+    "taskManifest": ".harness/tasks/2026-12-15-base-ui-polish/manifest.json",
+    "taskDoc": "docs/harness/tasks/2026-12-15-base-ui-polish.task.md",
+    "evidenceDir": ".harness/evidence/2026-12-15-base-ui-polish/",
+    "summaryFile": ".harness/evidence/2026-12-15-base-ui-polish/summary.md",
+    "reviewFile": ".harness/evidence/2026-12-15-base-ui-polish/review.md",
+    "changeRef": "none",
+    "planRefs": [
+      "DESIGN.md",
+      "docs/designs/OPERATIONAL_WORKBENCH_COMPONENTS_DESIGN.md"
+    ]
+  },
+  "knownGaps": [
+    "Hosted CI Playwright/visual baseline suites will validate the merged PR.",
+    "Loading/error/forbidden states were captured on the user list; other pages rely on shared components and existing smoke suites."
+  ]
+}
