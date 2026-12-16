@@ -1,5 +1,10 @@
 import { Modal } from '@arco-design/web-react';
-import { appModalSizeWidthMap, mergeDialogClassName, type AppModalSize } from './AppModal.shared';
+import {
+  appModalSizeWidthMap,
+  mergeDialogClassName,
+  resolveNumericDialogWidth,
+  type AppModalSize,
+} from './AppModal.shared';
 
 type AppModalStaticConfig = Parameters<typeof Modal.confirm>[0] & {
   size?: AppModalSize;
@@ -14,8 +19,7 @@ function isMobileViewport(): boolean {
 function resolveDialogWidth(width: number | string | undefined, fallback: number): string | number {
   if (isMobileViewport()) return '100vw';
   const value = width ?? fallback;
-  const numeric =
-    typeof value === 'number' ? value : /^\d+(\.\d+)?$/.test(String(value)) ? Number(value) : null;
+  const numeric = resolveNumericDialogWidth(value);
   return numeric !== null ? `min(calc(100vw - 32px), ${numeric}px)` : value;
 }
 

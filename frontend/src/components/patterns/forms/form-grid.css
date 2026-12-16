@@ -79,6 +79,7 @@
 }
 
 .ds-change-summary__empty {
+  display: block;
   color: var(--ds-text-secondary);
   font-size: var(--p-font-size-small);
   line-height: var(--p-line-height-small);

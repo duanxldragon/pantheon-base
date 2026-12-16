@@ -18,6 +18,66 @@ export interface AppButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElem
   fullWidth?: boolean;
 }
 
+function buildAppButtonClassName(
+  variant: AppButtonVariant,
+  size: AppButtonSize,
+  loading: boolean,
+  iconOnly: boolean,
+  fullWidth: boolean,
+  className?: string,
+): string {
+  const classes = ['app-button', `app-button--${variant}`, `app-button--${size}`];
+  if (loading) classes.push('app-button--loading');
+  if (iconOnly) classes.push('app-button--icon-only');
+  if (fullWidth) classes.push('app-button--full-width');
+  if (className) classes.push(className);
+  return classes.join(' ');
+}
+
+function buildAriaDescribedBy(
+  ariaDescribedBy: string | undefined,
+  hasReason: boolean,
+  reasonId: string,
+): string | undefined {
+  if (!ariaDescribedBy) return hasReason ? reasonId : undefined;
+  return hasReason ? `${ariaDescribedBy} ${reasonId}` : ariaDescribedBy;
+}
+
+function resolveAppButtonTitle(
+  hasReason: boolean,
+  disabledReason: ReactNode,
+  fallbackTitle: string | undefined,
+): string | undefined {
+  if (hasReason && typeof disabledReason === 'string') return disabledReason;
+  return fallbackTitle;
+}
+
+function renderAppButtonContent(
+  loading: boolean,
+  icon: ReactNode,
+  iconOnly: boolean,
+  children: ReactNode,
+  trailingIcon: ReactNode,
+) {
+  return (
+    <>
+      {loading ? <span className="app-button__spinner" aria-hidden="true" /> : null}
+      {!loading && icon ? (
+        <span className="app-button__icon" aria-hidden="true">
+          {icon}
+        </span>
+      ) : null}
+      {!iconOnly && children ? <span className="app-button__label">{children}</span> : null}
+      {iconOnly && !icon ? <span className="app-button__label">{children}</span> : null}
+      {trailingIcon ? (
+        <span className="app-button__icon" aria-hidden="true">
+          {trailingIcon}
+        </span>
+      ) : null}
+    </>
+  );
+}
+
 /**
  * Unified interactive button (P3-03): variants Primary/Secondary/Outline/Text/
  * Danger, sizes sm/md/lg, tokenized height/radius/gap/focus ring, loading and
@@ -46,19 +106,8 @@ const AppButton: React.FC<AppButtonProps> = ({
   }
   const isDisabled = disabled || loading;
   const hasReason = Boolean(disabledReason) && isDisabled;
-  const describedBy =
-    [ariaDescribedBy, hasReason ? reasonId : null].filter(Boolean).join(' ') || undefined;
-  const classes = [
-    'app-button',
-    `app-button--${variant}`,
-    `app-button--${size}`,
-    loading ? 'app-button--loading' : '',
-    iconOnly ? 'app-button--icon-only' : '',
-    fullWidth ? 'app-button--full-width' : '',
-    className,
-  ]
-    .filter(Boolean)
-    .join(' ');
+  const describedBy = buildAriaDescribedBy(ariaDescribedBy, hasReason, reasonId);
+  const classes = buildAppButtonClassName(variant, size, loading, iconOnly, fullWidth, className);
 
   const button = (
     <button
@@ -68,22 +117,10 @@ const AppButton: React.FC<AppButtonProps> = ({
       aria-busy={loading || undefined}
       aria-label={ariaLabel}
       aria-describedby={describedBy}
-      title={hasReason && typeof disabledReason === 'string' ? disabledReason : rest.title}
+      title={resolveAppButtonTitle(hasReason, disabledReason, rest.title)}
       {...rest}
     >
-      {loading ? <span className="app-button__spinner" aria-hidden="true" /> : null}
-      {!loading && icon ? (
-        <span className="app-button__icon" aria-hidden="true">
-          {icon}
-        </span>
-      ) : null}
-      {!iconOnly && children ? <span className="app-button__label">{children}</span> : null}
-      {iconOnly && !icon ? <span className="app-button__label">{children}</span> : null}
-      {trailingIcon ? (
-        <span className="app-button__icon" aria-hidden="true">
-          {trailingIcon}
-        </span>
-      ) : null}
+      {renderAppButtonContent(loading, icon, iconOnly, children, trailingIcon)}
     </button>
   );
 

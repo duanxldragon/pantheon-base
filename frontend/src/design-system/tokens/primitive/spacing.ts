@@ -1,8 +1,8 @@
 /**
  * Primitive spacing scale (4px base grid, with a 0 token).
  * Special fine-tuned legacy values are intentionally NOT part of this base
- * scale; they live in legacyFineTunedSpacing as deprecated component-only
- * compatibility sizes until their consumers migrate (P1-05).
+ * scale; they live in legacyFineTunedSpacing as component-only compatibility
+ * sizes until their consumers migrate (P1-05).
  */
 export const primitiveSpacing = {
   '0': '0px',
@@ -18,8 +18,8 @@ export const primitiveSpacing = {
 } as const;
 
 /**
- * @deprecated Component-only fine tuning kept for visual parity while legacy
- * CSS is migrated. Do not add new base steps here.
+ * Component-only fine tuning kept for visual parity while legacy CSS is
+ * migrated. Do not add new base steps here.
  */
 export const legacyFineTunedSpacing = {
   '2xs': '2px',

@@ -89,10 +89,6 @@ for (const [key, value] of Object.entries(primitiveTokens.motion.ease)) {
 for (const [key, value] of Object.entries(primitiveTokens.zIndex)) {
   primitiveLines.push([`--p-z-${kebab(key)}`, value]);
 }
-blocks.push(
-  `/* Primitive tokens: raw palette / scales. Never use directly in business code. */\n:root {\n${declarations(primitiveLines)}\n}`,
-);
-
 // ---- Semantic layer --------------------------------------------------------
 function semanticDeclarations(semantic) {
   return flatten(semantic).map(([key, value]) => [`--ds-${key}`, value]);
@@ -148,8 +144,8 @@ for (const [category, value] of Object.entries(componentTokens)) {
     componentEntries.push([`--ds-${kebab(category)}-${kebab(key)}`, tokenValue]);
   }
 }
-blocks.push(
-  `/* Component tokens: shell, table, form, dialog/drawer, graph, log. */\n:root {\n${declarations(componentEntries)}\n}`,
+blocks.unshift(
+  `/* Primitive and component tokens: raw scales, shell, table, form, dialog/drawer, graph, log. */\n:root {\n${declarations([...primitiveLines, ...componentEntries])}\n}`,
 );
 
 const compactEntries = [];

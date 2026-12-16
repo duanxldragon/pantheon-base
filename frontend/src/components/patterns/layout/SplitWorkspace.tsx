@@ -1,12 +1,4 @@
-import React, {
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-  type KeyboardEvent as ReactKeyboardEvent,
-  type PointerEvent as ReactPointerEvent,
-  type ReactNode,
-} from 'react';
+import React, { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import './layout.css';
 
 export type SplitWorkspaceSide = 'start' | 'end';
@@ -65,7 +57,7 @@ function paneLimits(side: SplitWorkspaceSide, pane?: SplitWorkspacePane) {
 }
 
 function readStoredLayout(storageKey?: string): Partial<SplitWorkspaceLayoutState> | null {
-  if (!storageKey || typeof globalThis.localStorage === 'undefined') return null;
+  if (!storageKey || globalThis.localStorage === undefined) return null;
   try {
     const raw = globalThis.localStorage.getItem(storageKey);
     if (!raw) return null;
@@ -75,6 +67,67 @@ function readStoredLayout(storageKey?: string): Partial<SplitWorkspaceLayoutStat
     return null;
   }
 }
+
+interface WorkspaceSplitterProps {
+  side: SplitWorkspaceSide;
+  width: number;
+  minWidth: number;
+  maxWidth: number;
+  labels: SplitWorkspaceLabels;
+  onPointerResize: (side: SplitWorkspaceSide, event: globalThis.PointerEvent) => void;
+  onKeyResize: (side: SplitWorkspaceSide, event: globalThis.KeyboardEvent) => void;
+}
+
+const WorkspaceSplitter: React.FC<WorkspaceSplitterProps> = ({
+  side,
+  width,
+  minWidth,
+  maxWidth,
+  labels,
+  onPointerResize,
+  onKeyResize,
+}) => {
+  const handleRef = useRef<HTMLHRElement | null>(null);
+  const pointerResizeRef = useRef(onPointerResize);
+  const keyResizeRef = useRef(onKeyResize);
+
+  useEffect(() => {
+    pointerResizeRef.current = onPointerResize;
+    keyResizeRef.current = onKeyResize;
+  }, [onPointerResize, onKeyResize]);
+
+  useEffect(() => {
+    const element = handleRef.current;
+    if (!element) return undefined;
+    // A focusable ARIA separator is an interactive resizer; apply tabIndex
+    // after mount so the native <hr> remains keyboard accessible.
+    element.tabIndex = 0;
+    const handlePointerDown = (event: globalThis.PointerEvent) => {
+      pointerResizeRef.current(side, event);
+    };
+    const handleKeyDown = (event: globalThis.KeyboardEvent) => {
+      keyResizeRef.current(side, event);
+    };
+    element.addEventListener('pointerdown', handlePointerDown);
+    element.addEventListener('keydown', handleKeyDown);
+    return () => {
+      element.removeEventListener('pointerdown', handlePointerDown);
+      element.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [side]);
+
+  return (
+    <hr
+      ref={handleRef}
+      className="ds-split-workspace__splitter"
+      aria-orientation="vertical"
+      aria-label={labels.resize}
+      aria-valuemin={minWidth}
+      aria-valuemax={maxWidth}
+      aria-valuenow={Math.round(width)}
+    />
+  );
+};
 
 /**
  * SplitWorkspace (P2-06): two/three-pane configuration/editor/preview layout
@@ -117,7 +170,7 @@ const SplitWorkspace: React.FC<SplitWorkspaceProps> = ({
   });
 
   useEffect(() => {
-    if (!storageKey || typeof globalThis.localStorage === 'undefined') return;
+    if (!storageKey || globalThis.localStorage === undefined) return;
     try {
       globalThis.localStorage.setItem(storageKey, JSON.stringify({ widths, collapsed }));
     } catch {
@@ -153,10 +206,11 @@ const SplitWorkspace: React.FC<SplitWorkspaceProps> = ({
     [start, end],
   );
 
-  const beginResize = (side: SplitWorkspaceSide, event: ReactPointerEvent<HTMLDivElement>) => {
+  const beginResize = (side: SplitWorkspaceSide, event: globalThis.PointerEvent) => {
     event.preventDefault();
     resizeCleanupRef.current?.();
-    const target = event.currentTarget;
+    const target = event.currentTarget as HTMLHRElement | null;
+    if (!target) return;
     const pointerId = event.pointerId;
     try {
       target.setPointerCapture?.(pointerId);
@@ -188,10 +242,7 @@ const SplitWorkspace: React.FC<SplitWorkspaceProps> = ({
     resizeCleanupRef.current = cleanup;
   };
 
-  const handleSeparatorKeyDown = (
-    side: SplitWorkspaceSide,
-    event: ReactKeyboardEvent<HTMLDivElement>,
-  ) => {
+  const handleSeparatorKeyDown = (side: SplitWorkspaceSide, event: globalThis.KeyboardEvent) => {
     if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
     event.preventDefault();
     const step = event.shiftKey ? 32 : 16;
@@ -210,6 +261,7 @@ const SplitWorkspace: React.FC<SplitWorkspaceProps> = ({
     const width = widths[side];
     const collapsible = pane.collapsible !== false;
     const paneLabel = typeof pane.title === 'string' ? pane.title : pane.key;
+    const limits = paneLimits(side, pane);
 
     if (isCollapsed) {
       return (
@@ -254,17 +306,14 @@ const SplitWorkspace: React.FC<SplitWorkspaceProps> = ({
           ) : null}
           <div className="ds-split-workspace__pane-body">{pane.content}</div>
         </aside>
-        <div
-          className="ds-split-workspace__splitter"
-          role="separator"
-          aria-orientation="vertical"
-          aria-label={labels.resize}
-          aria-valuemin={paneLimits(side, pane).minWidth}
-          aria-valuemax={paneLimits(side, pane).maxWidth}
-          aria-valuenow={Math.round(width)}
-          tabIndex={0}
-          onPointerDown={(event) => beginResize(side, event)}
-          onKeyDown={(event) => handleSeparatorKeyDown(side, event)}
+        <WorkspaceSplitter
+          side={side}
+          width={width}
+          minWidth={limits.minWidth}
+          maxWidth={limits.maxWidth}
+          labels={labels}
+          onPointerResize={beginResize}
+          onKeyResize={handleSeparatorKeyDown}
         />
       </>
     );

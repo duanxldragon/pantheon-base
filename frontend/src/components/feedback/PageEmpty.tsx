@@ -15,12 +15,12 @@ export interface PageEmptyProps {
 
 const PageEmpty: React.FC<PageEmptyProps> = ({ description, reason, action }) => {
   const { t } = useTranslation();
-  const defaultDescription =
-    reason === 'permission'
-      ? t('common.forbidden')
-      : reason === 'initial'
-        ? t('common.noData')
-        : t('common.noDataDesc');
+  let defaultDescription = t('common.noDataDesc');
+  if (reason === 'permission') {
+    defaultDescription = t('common.forbidden');
+  } else if (reason === 'initial') {
+    defaultDescription = t('common.noData');
+  }
 
   return (
     <div className="page-empty" data-empty-reason={reason ?? 'default'}>

@@ -102,10 +102,10 @@ describe('Phase 4 form primitives (P4-05 / P4-06)', () => {
       />,
     );
     expect(screen.getByRole('heading', { level: 2, name: 'Review' })).toBeTruthy();
-    expect(container.querySelector('.ds-change-summary__empty')?.textContent).toBe('No data');
-    expect(container.querySelector('.ds-change-summary__empty')?.getAttribute('role')).toBe(
-      'status',
-    );
+    const emptySummary = container.querySelector('.ds-change-summary__empty');
+    expect(emptySummary?.textContent).toBe('No data');
+    expect(emptySummary?.tagName).toBe('OUTPUT');
+    expect(screen.getByRole('status').textContent).toBe('No data');
     expect(container.querySelector('.ds-change-summary')?.getAttribute('aria-label')).toBe(
       'Change review',
     );

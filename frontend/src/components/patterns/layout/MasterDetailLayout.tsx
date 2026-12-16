@@ -43,6 +43,73 @@ export interface MasterDetailLayoutProps {
   detailAriaLabel?: string;
 }
 
+interface MasterBodyOptions {
+  renderedMaster: ReactNode;
+  loadingMaster: boolean;
+  errorMaster?: ReactNode;
+  onRetryMaster?: () => void;
+  masterHasItems: boolean;
+  emptyMaster?: ReactNode;
+}
+
+interface DetailBodyOptions {
+  hasSelection: boolean;
+  emptyDetail?: ReactNode;
+  emptyFallback: ReactNode;
+  loadingDetail: boolean;
+  errorDetail?: ReactNode;
+  onRetryDetail?: () => void;
+  detail: ReactNode;
+}
+
+function resolveMasterWidthStyle(masterWidth?: number | string): React.CSSProperties | undefined {
+  if (masterWidth === undefined) return undefined;
+  const width = typeof masterWidth === 'number' ? `${masterWidth}px` : masterWidth;
+  return { '--ds-master-detail-master-width': width } as React.CSSProperties;
+}
+
+function buildMasterDetailClassName(hasSelection: boolean, className?: string): string {
+  const classes = ['ds-master-detail'];
+  if (hasSelection) classes.push('ds-master-detail--has-selection');
+  if (className) classes.push(className);
+  return classes.join(' ');
+}
+
+function resolveMasterBody({
+  renderedMaster,
+  loadingMaster,
+  errorMaster,
+  onRetryMaster,
+  masterHasItems,
+  emptyMaster,
+}: MasterBodyOptions): ReactNode {
+  if (loadingMaster) return <PageLoading />;
+  if (errorMaster) {
+    const description = typeof errorMaster === 'boolean' ? undefined : errorMaster;
+    return <PageError description={description} onRetry={onRetryMaster} />;
+  }
+  if (!masterHasItems && emptyMaster) return emptyMaster;
+  return renderedMaster;
+}
+
+function resolveDetailBody({
+  hasSelection,
+  emptyDetail,
+  emptyFallback,
+  loadingDetail,
+  errorDetail,
+  onRetryDetail,
+  detail,
+}: DetailBodyOptions): ReactNode {
+  if (!hasSelection) return emptyDetail ?? emptyFallback;
+  if (loadingDetail) return <PageLoading />;
+  if (errorDetail) {
+    const description = typeof errorDetail === 'boolean' ? undefined : errorDetail;
+    return <PageError description={description} onRetry={onRetryDetail} />;
+  }
+  return detail;
+}
+
 /**
  * MasterDetailLayout (P2-05): reusable left navigation/tree + right detail.
  * Keeps the current selection, exposes empty/loading/error states, and swaps
@@ -94,56 +161,27 @@ const MasterDetailLayout: React.FC<MasterDetailLayoutProps> = ({
 
   const renderedMaster =
     typeof master === 'function' ? master({ selectedKey: activeKey, select }) : master;
-
-  let masterBody: ReactNode = renderedMaster;
-  if (loadingMaster) {
-    masterBody = <PageLoading />;
-  } else if (errorMaster) {
-    masterBody = (
-      <PageError
-        description={typeof errorMaster === 'boolean' ? undefined : errorMaster}
-        onRetry={onRetryMaster}
-      />
-    );
-  } else if (!masterHasItems && emptyMaster) {
-    masterBody = emptyMaster;
-  }
-
-  const detailStyle =
-    masterWidth !== undefined
-      ? ({
-          '--ds-master-detail-master-width':
-            typeof masterWidth === 'number' ? `${masterWidth}px` : masterWidth,
-        } as React.CSSProperties)
-      : undefined;
-
-  let detailBody: ReactNode;
-  if (!hasSelection) {
-    detailBody = emptyDetail ?? <PageEmpty description={t('common.noData')} />;
-  } else if (loadingDetail) {
-    detailBody = <PageLoading />;
-  } else if (errorDetail) {
-    detailBody = (
-      <PageError
-        description={typeof errorDetail === 'boolean' ? undefined : errorDetail}
-        onRetry={onRetryDetail}
-      />
-    );
-  } else {
-    detailBody = detail;
-  }
+  const masterBody = resolveMasterBody({
+    renderedMaster,
+    loadingMaster,
+    errorMaster,
+    onRetryMaster,
+    masterHasItems,
+    emptyMaster,
+  });
+  const detailStyle = resolveMasterWidthStyle(masterWidth);
+  const detailBody = resolveDetailBody({
+    hasSelection,
+    emptyDetail,
+    emptyFallback: <PageEmpty description={t('common.noData')} />,
+    loadingDetail,
+    errorDetail,
+    onRetryDetail,
+    detail,
+  });
 
   return (
-    <div
-      className={[
-        'ds-master-detail',
-        hasSelection ? 'ds-master-detail--has-selection' : '',
-        className,
-      ]
-        .filter(Boolean)
-        .join(' ')}
-      style={detailStyle}
-    >
+    <div className={buildMasterDetailClassName(hasSelection, className)} style={detailStyle}>
       <section className="ds-master-detail__master" aria-label={masterAriaLabel}>
         {masterTitle ? (
           <div className="ds-master-detail__master-head">

@@ -5,7 +5,7 @@
  * Regenerate: npm run tokens:generate (from frontend/)
  */
 
-/* Primitive tokens: raw palette / scales. Never use directly in business code. */
+/* Primitive and component tokens: raw scales, shell, table, form, dialog/drawer, graph, log. */
 :root {
   --p-color-white: #ffffff;
   --p-color-black: #000000;
@@ -148,6 +148,61 @@
   --p-z-overlay: 1200;
   --p-z-modal: 1300;
   --p-z-notification: 1400;
+  --ds-shell-sidebar-width: 224px;
+  --ds-shell-sidebar-collapsed-width: 64px;
+  --ds-shell-header-height: 52px;
+  --ds-shell-brand-height: 52px;
+  --ds-shell-page-gap: 16px;
+  --ds-shell-page-header-gap: 12px;
+  --ds-shell-panel-body-padding: 18px;
+  --ds-shell-panel-head-min-height: 56px;
+  --ds-shell-page-split-gap: 16px;
+  --ds-shell-page-main-gap: 16px;
+  --ds-shell-page-side-gap: 12px;
+  --ds-shell-list-actions-gap: 8px 12px;
+  --ds-shell-action-bar-gap: 8px 12px;
+  --ds-shell-action-bar-min-height: 32px;
+  --ds-shell-governance-select-width: 200px;
+  --ds-table-row-height: 40px;
+  --ds-table-header-height: 44px;
+  --ds-table-cell-padding-y: 10px;
+  --ds-table-cell-padding-x: 14px;
+  --ds-table-header-gap: 8px 12px;
+  --ds-table-action-min-height: 32px;
+  --ds-table-card-padding: 12px 14px 6px;
+  --ds-table-pagination-padding: 12px 14px 2px;
+  --ds-form-control-height: 32px;
+  --ds-form-filter-control-height: 34px;
+  --ds-form-control-radius: var(--p-radius-md);
+  --ds-form-action-radius: var(--p-radius-sm);
+  --ds-form-filter-body-padding: 14px 16px 6px;
+  --ds-form-filter-form-item-margin-bottom: 12px;
+  --ds-form-filter-label-padding-bottom: 4px;
+  --ds-form-label-line-height: 22px;
+  --ds-form-item-gap: 16px;
+  --ds-dialog-width-sm: 560px;
+  --ds-dialog-width-md: 640px;
+  --ds-dialog-width-lg: 760px;
+  --ds-dialog-width-xl: 920px;
+  --ds-dialog-width-detail: 880px;
+  --ds-drawer-width-sm: 560px;
+  --ds-drawer-width-md: 720px;
+  --ds-drawer-width-lg: 860px;
+  --ds-drawer-width-xl: 1000px;
+  --ds-drawer-width-detail: 960px;
+  --ds-graph-node-width: 240px;
+  --ds-graph-node-height: 96px;
+  --ds-graph-stage-height: 34rem;
+  --ds-graph-stage-min-height: 24rem;
+  --ds-graph-node-radius: var(--p-radius-lg);
+  --ds-graph-toolbar-height: 36px;
+  --ds-log-row-height: 28px;
+  --ds-log-row-padding-y: 4px;
+  --ds-log-row-padding-x: 8px;
+  --ds-log-max-height: 420px;
+  --ds-log-font-size: var(--p-font-size-code);
+  --ds-log-line-height: 20px;
+  --ds-log-toolbar-height: 36px;
 }
 
 /* Semantic tokens: Light mode (default indigo brand). */
@@ -306,65 +361,6 @@
   --ds-action-primary-active: #74839b;
   --ds-action-primary-soft: rgba(135, 150, 174, 0.24);
   --ds-action-primary-muted: rgba(135, 150, 174, 0.16);
-}
-
-/* Component tokens: shell, table, form, dialog/drawer, graph, log. */
-:root {
-  --ds-shell-sidebar-width: 224px;
-  --ds-shell-sidebar-collapsed-width: 64px;
-  --ds-shell-header-height: 52px;
-  --ds-shell-brand-height: 52px;
-  --ds-shell-page-gap: 16px;
-  --ds-shell-page-header-gap: 12px;
-  --ds-shell-panel-body-padding: 18px;
-  --ds-shell-panel-head-min-height: 56px;
-  --ds-shell-page-split-gap: 16px;
-  --ds-shell-page-main-gap: 16px;
-  --ds-shell-page-side-gap: 12px;
-  --ds-shell-list-actions-gap: 8px 12px;
-  --ds-shell-action-bar-gap: 8px 12px;
-  --ds-shell-action-bar-min-height: 32px;
-  --ds-shell-governance-select-width: 200px;
-  --ds-table-row-height: 40px;
-  --ds-table-header-height: 44px;
-  --ds-table-cell-padding-y: 10px;
-  --ds-table-cell-padding-x: 14px;
-  --ds-table-header-gap: 8px 12px;
-  --ds-table-action-min-height: 32px;
-  --ds-table-card-padding: 12px 14px 6px;
-  --ds-table-pagination-padding: 12px 14px 2px;
-  --ds-form-control-height: 32px;
-  --ds-form-filter-control-height: 34px;
-  --ds-form-control-radius: var(--p-radius-md);
-  --ds-form-action-radius: var(--p-radius-sm);
-  --ds-form-filter-body-padding: 14px 16px 6px;
-  --ds-form-filter-form-item-margin-bottom: 12px;
-  --ds-form-filter-label-padding-bottom: 4px;
-  --ds-form-label-line-height: 22px;
-  --ds-form-item-gap: 16px;
-  --ds-dialog-width-sm: 560px;
-  --ds-dialog-width-md: 640px;
-  --ds-dialog-width-lg: 760px;
-  --ds-dialog-width-xl: 920px;
-  --ds-dialog-width-detail: 880px;
-  --ds-drawer-width-sm: 560px;
-  --ds-drawer-width-md: 720px;
-  --ds-drawer-width-lg: 860px;
-  --ds-drawer-width-xl: 1000px;
-  --ds-drawer-width-detail: 960px;
-  --ds-graph-node-width: 240px;
-  --ds-graph-node-height: 96px;
-  --ds-graph-stage-height: 34rem;
-  --ds-graph-stage-min-height: 24rem;
-  --ds-graph-node-radius: var(--p-radius-lg);
-  --ds-graph-toolbar-height: 36px;
-  --ds-log-row-height: 28px;
-  --ds-log-row-padding-y: 4px;
-  --ds-log-row-padding-x: 8px;
-  --ds-log-max-height: 420px;
-  --ds-log-font-size: var(--p-font-size-code);
-  --ds-log-line-height: 20px;
-  --ds-log-toolbar-height: 36px;
 }
 
 /* Density: compact overrides for component tokens. */

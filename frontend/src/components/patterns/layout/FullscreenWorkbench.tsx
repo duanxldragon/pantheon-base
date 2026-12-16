@@ -25,7 +25,7 @@ export interface FullscreenWorkbenchProps {
 type CloseReason = 'button' | 'escape' | 'popstate';
 
 function readStoredFullscreen(storageKey?: string): boolean | null {
-  if (!storageKey || typeof globalThis.localStorage === 'undefined') return null;
+  if (!storageKey || globalThis.localStorage === undefined) return null;
   try {
     const raw = globalThis.localStorage.getItem(`${storageKey}:fullscreen`);
     if (raw === 'true') return true;
@@ -62,7 +62,7 @@ const FullscreenWorkbench: React.FC<FullscreenWorkbenchProps> = ({
   className,
 }) => {
   const titleId = useId();
-  const dialogRef = useRef<HTMLDivElement | null>(null);
+  const dialogRef = useRef<HTMLDialogElement | null>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
   const previousOverflowRef = useRef<string>('');
   const previousRootInertRef = useRef(false);
@@ -137,7 +137,7 @@ const FullscreenWorkbench: React.FC<FullscreenWorkbenchProps> = ({
   }, [open]);
 
   useEffect(() => {
-    if (!storageKey || typeof globalThis.localStorage === 'undefined') return;
+    if (!storageKey || globalThis.localStorage === undefined) return;
     try {
       globalThis.localStorage.setItem(`${storageKey}:fullscreen`, String(fullscreen));
     } catch {
@@ -151,7 +151,7 @@ const FullscreenWorkbench: React.FC<FullscreenWorkbenchProps> = ({
       document.activeElement instanceof HTMLElement ? document.activeElement : null;
     previousOverflowRef.current = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-    document.body.setAttribute('data-pantheon-workbench-open', 'true');
+    document.body.dataset.pantheonWorkbenchOpen = 'true';
 
     const rootElement = document.getElementById('root');
     previousRootInertRef.current = rootElement?.hasAttribute('inert') ?? false;
@@ -161,7 +161,10 @@ const FullscreenWorkbench: React.FC<FullscreenWorkbenchProps> = ({
     if (typeof globalThis.history?.pushState === 'function') {
       try {
         const previous = globalThis.history.state as Record<string, unknown> | null;
-        globalThis.history.pushState({ ...(previous ?? {}), __pantheonWorkbench: true }, '');
+        const nextState = previous
+          ? { ...previous, __pantheonWorkbench: true }
+          : { __pantheonWorkbench: true };
+        globalThis.history.pushState(nextState, '');
         historyPushedRef.current = true;
       } catch {
         historyPushedRef.current = false;
@@ -200,7 +203,7 @@ const FullscreenWorkbench: React.FC<FullscreenWorkbenchProps> = ({
       globalThis.removeEventListener('keydown', handleKeyDown);
       globalThis.removeEventListener('popstate', handlePopState);
       document.body.style.overflow = previousOverflowRef.current;
-      document.body.removeAttribute('data-pantheon-workbench-open');
+      delete document.body.dataset.pantheonWorkbenchOpen;
       if (rootElement) {
         rootElement.removeAttribute('aria-hidden');
         if (!previousRootInertRef.current) rootElement.removeAttribute('inert');
@@ -234,7 +237,7 @@ const FullscreenWorkbench: React.FC<FullscreenWorkbenchProps> = ({
     }
   };
 
-  const handleDialogKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+  const handleDialogKeyDown = useCallback((event: globalThis.KeyboardEvent) => {
     if (event.key !== 'Tab') return;
     const dialog = dialogRef.current;
     if (!dialog) return;
@@ -246,13 +249,13 @@ const FullscreenWorkbench: React.FC<FullscreenWorkbenchProps> = ({
       (element) =>
         !element.hasAttribute('hidden') && element.getAttribute('aria-hidden') !== 'true',
     );
-    if (focusable.length === 0) {
+    const first = focusable.at(0);
+    const last = focusable.at(-1);
+    if (!first || !last) {
       event.preventDefault();
       dialog.focus();
       return;
     }
-    const first = focusable[0];
-    const last = focusable[focusable.length - 1];
     if (event.shiftKey && (document.activeElement === first || document.activeElement === dialog)) {
       event.preventDefault();
       last.focus();
@@ -260,13 +263,22 @@ const FullscreenWorkbench: React.FC<FullscreenWorkbenchProps> = ({
       event.preventDefault();
       first.focus();
     }
-  };
+  }, []);
+
+  useEffect(() => {
+    if (!open) return undefined;
+    const dialog = dialogRef.current;
+    if (!dialog) return undefined;
+    dialog.addEventListener('keydown', handleDialogKeyDown);
+    return () => dialog.removeEventListener('keydown', handleDialogKeyDown);
+  }, [open, handleDialogKeyDown]);
 
   if (!open || typeof document === 'undefined') return null;
 
   return createPortal(
-    <div
+    <dialog
       ref={dialogRef}
+      open
       className={[
         'ds-fullscreen-workbench',
         fullscreen ? 'ds-fullscreen-workbench--fullscreen' : '',
@@ -274,11 +286,9 @@ const FullscreenWorkbench: React.FC<FullscreenWorkbenchProps> = ({
       ]
         .filter(Boolean)
         .join(' ')}
-      role="dialog"
       aria-modal="true"
       aria-labelledby={titleId}
       tabIndex={-1}
-      onKeyDown={handleDialogKeyDown}
     >
       <header className="ds-fullscreen-workbench__header">
         <div className="ds-fullscreen-workbench__heading">
@@ -307,7 +317,7 @@ const FullscreenWorkbench: React.FC<FullscreenWorkbenchProps> = ({
       </header>
       <div className="ds-fullscreen-workbench__body">{children}</div>
       {footer ? <footer className="ds-fullscreen-workbench__footer">{footer}</footer> : null}
-    </div>,
+    </dialog>,
     document.body,
   );
 };
