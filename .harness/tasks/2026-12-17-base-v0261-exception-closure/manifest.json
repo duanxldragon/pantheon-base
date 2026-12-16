@@ -7,10 +7,7 @@
   "priority": "P1",
   "deliveryTier": "L2",
   "primaryLayer": "platform",
-  "dependencyLayers": [
-    "platform",
-    "business/*"
-  ],
+  "dependencyLayers": ["platform", "business/*"],
   "runtimeSensitive": false,
   "activation": "core",
   "dependencies": [
@@ -18,10 +15,7 @@
     "2026-12-17-ops-ui-regression"
   ],
   "taskDoc": "docs/harness/tasks/2026-12-17-base-v0261-exception-closure.task.md",
-  "qualityProfiles": [
-    "ci-workflow",
-    "ui-runtime"
-  ],
+  "qualityProfiles": ["ci-workflow", "ui-runtime"],
   "baseline": {
     "mainCommit": "77991124d723fa30ddaf4f8d4c7b4abf43425a80",
     "publishedFoundationVersion": "pantheon-base-v0.26.0",
@@ -79,11 +73,7 @@
     "template": "admin-platform",
     "overlay": "pantheon-base",
     "ownerLayer": "platform",
-    "coverageDimensions": [
-      "behaviour",
-      "maintainability",
-      "method-health"
-    ]
+    "coverageDimensions": ["behaviour", "maintainability", "method-health"]
   },
   "acceptanceCriteria": [
     "A1 All 15 contrast pairs × 4 brand themes × Light/Dark (120 checks) pass as hard blocking with zero advisories; token unit test and frontend build/prebuild gates pass.",
@@ -101,7 +91,28 @@
     ],
     "runtimeEvidence": [
       "Contrast output 120 PASS / 0 advisory; theme-baseline 4/4 pass with refreshed snapshots; GitHub Release Gate Summary success; four checksum-valid assets; SonarCloud main QG OK / unresolved 0."
-    ]
+    ],
+    "visualEvidence": {
+      "routes": ["/login", "/dashboard"],
+      "viewports": ["1440x900", "390x844"],
+      "themes": ["light", "dark"],
+      "states": [
+        "loading",
+        "empty",
+        "error",
+        "forbidden",
+        "partial-failure",
+        "stale"
+      ],
+      "accessibility": [
+        "keyboard-path",
+        "non-color-status",
+        "reduced-motion",
+        "screen-reader-name",
+        "visible-focus",
+        "zoom-200"
+      ]
+    }
   },
   "executionRoles": {
     "implementerPosture": "close contrast + visual-baseline exceptions in Base shared theme/tests, prepare and publish patch release v0.26.1 without runtime contract changes",
