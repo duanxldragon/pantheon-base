@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "taskId": "2026-12-16-base-v0250-release",
+  "title": "Publish pantheon-base-v0.25.0 Design System 1.0 Foundation release and consume in pantheon-ops",
+  "goal": "Publish the merged Design System 1.0 Phase 0-5 foundations and quality-gate fixes as the immutable pantheon-base-v0.25.0 Foundation release with four checksum-valid assets, Release Gate and SonarCloud zero evidence, and consume the official release in pantheon-ops while preserving uncommitted opsinit work.",
+  "status": "in-progress",
+  "priority": "P1",
+  "deliveryTier": "L2",
+  "primaryLayer": "platform",
+  "dependencyLayers": [
+    "platform",
+    "business/*"
+  ],
+  "runtimeSensitive": false,
+  "activation": "core",
+  "dependencies": [
+    "2026-12-15-base-v0242-release"
+  ],
+  "taskDoc": "docs/harness/tasks/2026-12-16-base-v0250-release.task.md",
+  "qualityProfiles": [
+    "ci-workflow"
+  ],
+  "baseline": {
+    "mainCommit": "835dfeb467e759cd936b6a2e4981567c4c4f60dd",
+    "foundationVersion": "pantheon-base-v0.24.2",
+    "foundationCommit": "3f78ec03770c509b76cfa354f3ae115dd71e7d98",
+    "includedPrs": [
+      "#571",
+      "#572"
+    ],
+    "designSystemDocs": "docs/design-system/"
+  },
+  "scope": {
+    "in": [
+      "Prepare v0.25.0 version, changelog, release notes index and release notes/upgrade/consumer-impact notes for Design System 1.0 Phases 0-5 plus SonarCloud/Full Smoke gate fixes and release shared-path completion",
+      "Synchronize README, docs index and STATUS to v0.25.0 pre-publication state",
+      "Create immutable tag pantheon-base-v0.25.0 and publish four verified Foundation assets after Release Gate Summary success",
+      "Verify SonarCloud main Quality Gate OK and zero unresolved issues",
+      "Consume official v0.25.0 assets in pantheon-ops with shared-drift/overlay/inheritance/frontend verification while preserving opsinit work"
+    ],
+    "out": [
+      "Base product source, test, dependency lock or workflow changes beyond release metadata/evidence",
+      "Ops business logic changes or committing opsinit work",
+      "Editing historical tags, release notes or released assets",
+      "Figma/Pencil Phase 6 work (explicitly deferred)"
+    ]
+  },
+  "expectedFiles": {
+    "create": [
+      "docs/release-notes/RELEASE_NOTES_v0.25.0.md",
+      ".harness/evidence/2026-12-16-base-v0250-release/notes/release-notes.md",
+      ".harness/evidence/2026-12-16-base-v0250-release/notes/upgrade-notes.md",
+      ".harness/evidence/2026-12-16-base-v0250-release/notes/consumer-impact.md",
+      ".harness/tasks/2026-12-16-base-v0250-release/manifest.json",
+      "docs/harness/tasks/2026-12-16-base-v0250-release.task.md",
+      ".harness/evidence/2026-12-16-base-v0250-release/summary.md",
+      ".harness/evidence/2026-12-16-base-v0250-release/commands.json",
+      ".harness/evidence/2026-12-16-base-v0250-release/review.md"
+    ],
+    "modify": [
+      "VERSION",
+      "CHANGELOG.md",
+      "docs/release-notes/README.md",
+      "docs/release-notes/README.en.md",
+      "README.md",
+      "README.en.md",
+      "docs/README.md",
+      "docs/README.en.md",
+      ".harness/STATUS.md",
+      ".harness/TASK_INDEX.md"
+    ],
+    "doNotTouch": [
+      "Base product source, tests, dependency locks and workflows",
+      "pantheon-ops business source and uncommitted opsinit work",
+      "Historical release tags, assets and release notes"
+    ]
+  },
+  "harnessProfile": {
+    "template": "admin-platform",
+    "overlay": "pantheon-base",
+    "ownerLayer": "platform",
+    "coverageDimensions": [
+      "behaviour",
+      "architecture-fitness",
+      "maintainability"
+    ]
+  },
+  "acceptanceCriteria": [
+    "A1 Release materials match VERSION 0.25.0, CHANGELOG, bilingual release notes index and README/STATUS, and describe Design System 1.0 Phase 0-5 plus gate fixes.",
+    "A2 Release Gate Summary succeeds on target commit; SonarCloud main Quality Gate OK with zero unresolved issues.",
+    "A3 pantheon-base-v0.25.0 publishes four checksum-valid assets and tag points to target commit.",
+    "A4 pantheon-ops consumes official v0.25.0 assets, updates lock/VERSION/inheritance anchors, rebuilds and passes shared-drift/overlay/frontend checks without including opsinit work.",
+    "A5 No credential/password/token leakage; task evidence and independent review complete."
+  ],
+  "verificationPlan": {
+    "commands": [
+      "npm run check:docs-frontmatter",
+      "npm run check:harness-inventory",
+      "npm run check:task-packet",
+      "npm run check:harness-evidence",
+      "npm run check:harness-review",
+      "npm run test:foundation-release",
+      "gh pr checks <release-pr>",
+      "gh run watch <release-gate-run>",
+      "gh workflow run foundation-release-cut.yml",
+      "gh release view pantheon-base-v0.25.0",
+      "npm run fetch:base-release -- --release pantheon-base-v0.25.0",
+      "npm run rebuild:from-base -- --target .tmp/clean-base-overlay",
+      "npm run check:shared-drift",
+      "npm run check:business-overlay",
+      "npm run test:business-overlay",
+      "npm run check:inheritance-contract",
+      "Ops rendered shell/list/dashboard spot-check after v0.25.0 rebuild"
+    ],
+    "runtimeEvidence": [
+      "GitHub Release Gate Summary success, four release assets with SHA-256 verification, SonarCloud main API zero issues and Quality Gate OK"
+    ]
+  },
+  "executionRoles": {
+    "implementerPosture": "prepare and publish v0.25.0, verify Sonar zero/assets, consume official assets in Ops",
+    "reviewerPosture": [
+      "release materials consistency and SemVer policy",
+      "release gate/Sonar zero and asset/tag binding",
+      "Ops consumption boundary and opsinit preservation"
+    ]
+  },
+  "humanGates": [
+    "Maintainer instruction 2026-12-16: clear SonarCloud/CI failures, merge all changes cleanly to main with gates green, then publish Design System 1.0 Foundation release and consume in Ops."
+  ],
+  "linkage": {
+    "taskManifest": ".harness/tasks/2026-12-16-base-v0250-release/manifest.json",
+    "taskDoc": "docs/harness/tasks/2026-12-16-base-v0250-release.task.md",
+    "evidenceDir": ".harness/evidence/2026-12-16-base-v0250-release/",
+    "summaryFile": ".harness/evidence/2026-12-16-base-v0250-release/summary.md",
+    "reviewFile": ".harness/evidence/2026-12-16-base-v0250-release/review.md",
+    "changeRef": "none",
+    "planRefs": [
+      "docs/designs/FOUNDATION_RELEASE_MODEL.md",
+      "docs/VERSION_MANAGEMENT_GUIDE.md"
+    ]
+  },
+  "workspaceContext": {
+    "targetRepository": "pantheon-base",
+    "repositoryRole": "foundation-source",
+    "contextSyncExpectation": "required",
+    "releaseRequirement": "foundation-release"
+  }
+}
