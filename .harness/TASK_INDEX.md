@@ -2,7 +2,7 @@
 
 由 `.harness/tasks/*/manifest.json` 生成；仅展示当前任务树。状态以 manifest 为准，completed 不代表产品或生产验收。
 
-planned: 0 · in-progress: 9 · completed: 19 · abandoned: 0（当前树共 28 项；不统计月度归档）
+planned: 0 · in-progress: 8 · completed: 20 · abandoned: 0（当前树共 28 项；不统计月度归档）
 
 | 当前任务 | 状态 | 优先级 | 最新证据 |
 | --- | --- | --- | --- |
@@ -14,6 +14,5 @@ planned: 0 · in-progress: 9 · completed: 19 · abandoned: 0（当前树共 28 
 | [Base GraphStage fitView padding and layout-change auto-fit](./tasks/2026-12-15-base-graphstage-fit-view/manifest.json) | in-progress | P1 | [summary](./evidence/2026-12-15-base-graphstage-fit-view/summary.md) |
 | [Base SonarCloud zero issues, PR gate alignment, Dependabot PRs and README truth sync](./tasks/2026-12-15-base-sonar-zero-dependabot-docs/manifest.json) | in-progress | P1 | [summary](./evidence/2026-12-15-base-sonar-zero-dependabot-docs/summary.md) |
 | [Base shell surface hierarchy, inline table settings, search width and mobile density polish](./tasks/2026-12-15-base-ui-polish/manifest.json) | in-progress | P1 | [summary](./evidence/2026-12-15-base-ui-polish/summary.md) |
-| [Close Base v0.26.0 governance exceptions and publish pantheon-base-v0.26.1](./tasks/2026-12-17-base-v0261-exception-closure/manifest.json) | in-progress | P1 | [summary](./evidence/2026-12-17-base-v0261-exception-closure/summary.md) |
 
 按目标任务读取 manifest、task packet 和最新 summary；历史入口为 [ARCHIVE](./ARCHIVE.md)。

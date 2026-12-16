@@ -55,3 +55,7 @@ task: 2026-12-16-base-frontend-directory-governance
 - Base：PR #576 合并为 `0845e088...`；PR checks 全绿；Release Gate `49838823273` 与 Full Smoke `49838823339` 成功；SonarCloud main QG `OK` / unresolved `0`。
 - Ops：`check:frontend-architecture` 905 files / 451 TS/TSX 通过；`check:design-tokens` strict 通过；`type-check`/`lint`/`build` 通过；`test:unit` 78 文件 / 538 测试通过；`shared-drift`、overlay 54 路径、overlay 测试 61/61、inheritance 0 findings、backend CGO `go test -race ./...` 通过。
 - 业务行为、API、权限、菜单、i18n、数据库与审计未改动。
+
+## 6. v0.26.1 例外关闭补注（2026-12-17）
+
+本报告保留 v0.26.0 历史验收时点；`pantheon-base-v0.26.1` 已关闭当时保留的两项例外并完成 Ops 消费：Base PR #578 合并为 `bb295111d4b20337fbd1b4d4376b6f95978bb8a8`，Release Gate `49910510980` / Full Smoke `49910511223` / Foundation Release Cut `49914846738` 成功，GitHub Release 发布 4 个校验资产（bundle SHA-256 `8d9184e297269bdd08ab19659f73b52f0477132ec150a353dc4eb2f7046a219a`，`repo.tar` SHA-256 `57445ed1f6f2f1ef459179a508b437ffcb011a71e42f741ccf58820d4b6538cb`），SonarCloud main 分析 `09e4f690-2971-446d-9d99-29735208a9dc` QG OK / unresolved 0；36 条 status 色对比度 advisory 已通过可访问语义色映射与 120 项 hard-blocking `check:contrast` 关闭（0 advisory），4 张 stale `theme-baseline` 登录快照已按当前登录 UI 刷新并 4/4 通过。Ops 任务 `2026-12-17-ops-v0261-exception-closure-and-consume`（PR #280 合并为 `f9d7bc0eea9b1f1273e774bd598cf6893fd2fe68`） 通过官方 `fetch:base-release` 锁定并消费 v0.26.1（`VERSION=0.26.1`），并补齐 5 语言 `common.copy`、清理本地 DB 过期菜单行后使 `test:smoke:business:k8s` 20/20 通过；Ops 前端 tokens/contrast/strict/architecture/ui-contract/type-check/lint/build/538 单测及 MinGW CGO `go test -race ./...` 均通过。

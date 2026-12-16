@@ -87,3 +87,7 @@ task: 2026-12-17-ops-ui-regression
 ## 6. 结论
 
 治理后真实/结构等价数据 UI 回归通过：17 个 Base/Ops 核心页面 × 8 状态 × Light/Dark × 4 视口共 255 张截图完整、0 overflow、0 page error、0 console error，ArgoCD 拓扑流程图、Prometheus Range 趋势图与 Loki 日志查询均以结构化数据验证；结合交互 smoke 与前后对照，没有发现目录收敛、Token 迁移或共享契约门禁引入的视觉/交互回归。本地缺少数据源页面的稳定 route mock 已在 manifest 与报告中显式标注，不构成隐藏 gap。
+
+## 7. v0.26.1 例外关闭补注（2026-12-17）
+
+本报告保留 v0.26.0 历史验收时点；其中保留了两项例外已在 `pantheon-base-v0.26.1` 关闭：4 张 `theme-baseline` 登录快照（indigo/emerald/violet/slate）按当前登录 UI 重新生成并通过 Playwright verify 4/4，`check:contrast` 120 项 hard PASS / 0 advisory；Ops 任务 `2026-12-17-ops-v0261-exception-closure-and-consume`（PR #280 合并为 `f9d7bc0eea9b1f1273e774bd598cf6893fd2fe68`） 消费 v0.26.1 后，补齐 5 语言业务 `common.copy` 并仅清理本地 DB 中未合并分支 `codex/o06-k8s-workload` 遗留的过期 `system_menu` 行（id 349，`/business/k8s/pod`）及 1 条角色菜单关联（当前 main 无该路由/seed，未引入死路由或伪翻译），`test:smoke:business:k8s` 由 7 passed / 13 failed 变为 **20/20 PASS**。其余 smoke 套件结论保持不变，视觉回归证据与 manifest 保持原始 255 张截图完整。

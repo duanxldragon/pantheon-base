@@ -3,7 +3,7 @@
   "taskId": "2026-12-17-base-v0261-exception-closure",
   "title": "Close Base v0.26.0 governance exceptions and publish pantheon-base-v0.26.1",
   "goal": "Resolve the status-color contrast advisories (accessible semantic colors + hard-blocking contrast gate) and stale theme-baseline snapshots from v0.26.0 governance, then publish pantheon-base-v0.26.1 as an immutable Foundation patch release with four checksum-valid assets, Release Gate success and SonarCloud main OK.",
-  "status": "in-progress",
+  "status": "completed",
   "priority": "P1",
   "deliveryTier": "L2",
   "primaryLayer": "platform",

@@ -59,3 +59,7 @@ task: 2026-12-16-base-frontend-directory-governance
 - Ops `check:ui-tokens`：0 errors / 6 advisory warnings。
 - `check:contrast` hard AA 通过；36 条历史 status 色对比度 advisory 保留为明确例外，独立任务截止 **2027-03-31**（非本次迁移引入，未使用豁免脚本或禁用规则绕过）。
 - 业务阻断：`check:business-ui-contract`（Ops）0 blocking findings across 149 files。
+
+## 6. v0.26.1 例外关闭补注（2026-12-17）
+
+本报告保留 v0.26.0 历史验收时点；`pantheon-base-v0.26.1`（commit `bb295111d4b20337fbd1b4d4376b6f95978bb8a8`）已将 v0.26.0 保留的 36 条历史 status 色对比度 advisory 全部关闭：Light 状态前景色映射到 `green-700` `#007a1d` / `orange-700` `#a85200` / `red-700` `#cf1414` / `info-700` `#0566d6`，Dark 映射到 `green-400` `#12be3b` / `orange-500` `#ff7d00` / `red-400` `#ff6b6b` / `info-400` `#5aa6ff`，soft 背景保持原 hue；`check-contrast.mjs` 移除 advisory 分支，15 对 × 4 主题 × Light/Dark 共 120 项全部 hard blocking，实测 120 PASS / 0 advisory（Light panel 5.42–5.58:1 / soft 4.76–4.87:1，Dark panel 6.04–6.75:1 / soft 4.77–4.96:1）。Ops 任务 `2026-12-17-ops-v0261-exception-closure-and-consume`（PR #280 合并为 `f9d7bc0eea9b1f1273e774bd598cf6893fd2fe68`） 消费 v0.26.1 后 `check:contrast` 同样 120 项 hard PASS / 0 advisory，`tokens:check`、strict `check:design-tokens`、`check:frontend-architecture`（905 files / 451 TS/TSX）、`check:ui-contract`（0 findings / 535 files）与 538 项前端单测全部通过。

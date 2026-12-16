@@ -37,3 +37,7 @@ task: 2026-12-16-base-frontend-directory-governance
 ## 5. 结论
 
 主题运行时契约、Token 数值、Light/Dark 与品牌主题语义以及共享组件行为均保持兼容；本次目录收敛与门禁演进未引入主题行为回归。继承的 `theme-baseline` 历史快照差异（2026-09-24 基线 vs 2026-10-26 登录文案）与 36 条对比度 advisory 已显式登记，未静默覆盖或屏蔽。
+
+## 6. v0.26.1 例外关闭补注（2026-12-17）
+
+本报告保留 v0.26.0 历史验收时点；上述两项显式例外已由 `pantheon-base-v0.26.1`（commit `bb295111d4b20337fbd1b4d4376b6f95978bb8a8`）关闭：状态语义色映射到可访问 Light/Dark primitive 且 `check:contrast` 升级为 120 项 hard-blocking（0 advisory，Light panel 5.42–5.58:1 / soft 4.76–4.87:1，Dark panel 6.04–6.75:1 / soft 4.77–4.96:1）；4 张 `theme-baseline` 登录快照按当前登录 UI 刷新，Playwright update 4/4 与 verify without update 4/4 通过。Ops 任务 `2026-12-17-ops-v0261-exception-closure-and-consume`（PR #280 合并为 `f9d7bc0eea9b1f1273e774bd598cf6893fd2fe68`） 消费 v0.26.1 后 Ops `check:contrast` 120 项 hard PASS / 0 advisory，4 主题 × Light/Dark 兼容性与门禁结果保持一致。

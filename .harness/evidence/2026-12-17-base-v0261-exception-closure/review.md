@@ -30,6 +30,18 @@ Independent read-only review by a dedicated reviewer subagent (`ses_d7f56fd11ffe
 
 **Approved with documented P2 follow-up.** Code/gate/snapshot/release prep are sound; P2 documentation/materialization issues are resolved. Publication closure (Base PR merge, Release Gate Summary success, annotated tag `pantheon-base-v0.26.1`, Foundation Release Cut four checksum-valid assets, SonarCloud main QG OK / unresolved 0) and post-publication report/README/STATUS closure must be executed and recorded before final task closure; this review does not claim publication complete.
 
+## Post-Publication Closure Addendum
+
+Publication executed and verified after the pre-publication approval:
+
+- Governance fix PR #578 merged to `main` as `bb295111d4b20337fbd1b4d4376b6f95978bb8a8`; required checks green (initial Docker Hub `429 Too Many Requests` on Backend/Unit jobs were rerun to success).
+- `Release Gate` run `49910510980` and Full Smoke Suite run `49910511223` succeeded on the exact merged commit.
+- Annotated tag `pantheon-base-v0.26.1` points to the release commit (tag object `cb225c293ec768419810f5799e33a26489107feb`).
+- Foundation Release Cut run `49914846738` published four checksum-valid assets on GitHub Release `pantheon-base-v0.26.1`: bundle SHA-256 `8d9184e297269bdd08ab19659f73b52f0477132ec150a353dc4eb2f7046a219a`, `repo.tar` SHA-256 `57445ed1f6f2f1ef459179a508b437ffcb011a71e42f741ccf58820d4b6538cb`, each with matching sidecar.
+- SonarCloud main analysis `09e4f690-2971-446d-9d99-29735208a9dc` at revision `bb295111...` reports Quality Gate `OK` / unresolved `0`.
+- Downstream Ops consumption: task `2026-12-17-ops-v0261-exception-closure-and-consume` (PR #280 merged as `f9d7bc0eea9b1f1273e774bd598cf6893fd2fe68`) locked official v0.26.1 (`VERSION=0.26.1`, base commit `bb295111...`), added five-locale `common.copy` in tracked `v12locales/*.json` sources and regenerated fallbacks, removed stale local DB `system_menu` row id `349` (`/business/k8s/pod`) leftover from unmerged branch `codex/o06-k8s-workload`, and passed K8s smoke 20/20 plus all Ops frontend/backend/shared/overlay/inheritance gates (contrast 120 hard PASS / 0 advisory).
+- Closure evidence (`summary.md`, `commands.json`, release task manifest status and final reports under `docs/reports/frontend-directory-governance/`, README/STATUS/TASK_INDEX) is updated from pending to executed; both retained v0.26.0 exceptions (36 contrast advisories and stale `theme-baseline` snapshots) are closed with no advisory left.
+
 ## Machine Readable
 
 ```json
@@ -59,8 +71,8 @@ Independent read-only review by a dedicated reviewer subagent (`ses_d7f56fd11ffe
     },
     {
       "severity": "Nit",
-      "status": "open",
-      "summary": "Historical v0.26.0 reports/inventory docs keep historical advisory statements; post-publication closure PR adds resolution addenda, README/STATUS and task closure"
+      "status": "resolved",
+      "summary": "Added v0.26.1 closure addenda to all six final reports, README/docs/STATUS/TASK_INDEX and evidence; historical v0.26.0 statements preserved as historical records with resolution facts appended"
     }
   ],
   "verified": {

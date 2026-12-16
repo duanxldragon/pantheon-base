@@ -13,14 +13,22 @@
     "baseVersion": "pantheon-base-v0.26.0",
     "baseCommit": "77991124d723fa30ddaf4f8d4c7b4abf43425a80",
     "branch": "fix/base-v0261-governance-exception-closure",
-    "targetVersion": "pantheon-base-v0.26.1"
+    "targetVersion": "pantheon-base-v0.26.1",
+    "releaseCommit": "bb295111d4b20337fbd1b4d4376b6f95978bb8a8",
+    "tagObject": "cb225c293ec768419810f5799e33a26489107feb",
+    "releaseGateRun": "49910510980",
+    "fullSmokeRun": "49910511223",
+    "releaseCutRun": "49914846738",
+    "sonarCloudAnalysis": "09e4f690-2971-446d-9d99-29735208a9dc",
+    "bundleSha256": "8d9184e297269bdd08ab19659f73b52f0477132ec150a353dc4eb2f7046a219a",
+    "repoTarSha256": "57445ed1f6f2f1ef459179a508b437ffcb011a71e42f741ccf58820d4b6538cb"
   },
   "commands": [
     {
       "command": "cd frontend && npm run tokens:generate && npm run tokens:check && npm run check:contrast && npm run check:design-tokens && npm run check:frontend-architecture",
       "cwd": ".",
       "status": "passed",
-      "notes": "tokens CSS in sync; check:contrast 15 pairs × 4 themes × Light/Dark all hard PASS with 0 advisory (Light panel 5.42-5.58:1, soft 4.76-4.87:1; Dark panel 6.04-6.75:1, soft 4.77-4.96:1); strict design-token ratchet PASS; architecture gate PASS 673 files/306 TS/TSX."
+      "notes": "tokens CSS in sync; check:contrast 15 pairs x 4 themes x Light/Dark all hard PASS with 0 advisory (Light panel 5.42-5.58:1, soft 4.76-4.87:1; Dark panel 6.04-6.75:1, soft 4.77-4.96:1); strict design-token ratchet PASS; architecture gate PASS 673 files/306 TS/TSX."
     },
     {
       "command": "cd frontend && npx vitest run tests/unit/core/theme/tokens.test.ts && npm run type-check && npm run lint && npm run build",
@@ -32,7 +40,7 @@
       "command": "cd frontend && npx playwright test -c playwright.visual.config.ts tests/visual/theme-baseline.spec.ts --update-snapshots --reporter=line && npx playwright test -c playwright.visual.config.ts tests/visual/theme-baseline.spec.ts --reporter=line",
       "cwd": ".",
       "status": "passed",
-      "notes": "Updated 4 login-theme snapshots (indigo/emerald/violet/slate) to current login UI (4 passed, 31.4s); verification without update passed 4/4 (11.0s)."
+      "notes": "Updated 4 login-theme snapshots (indigo/emerald/violet/slate) to current login UI (4 passed); verification without update passed 4/4."
     },
     {
       "command": "npm run check:docs-frontmatter && npm run check:harness-docs && npm run check:harness-inventory && npm run check:harness-encoding && npm run test:foundation-release",
@@ -41,16 +49,34 @@
       "notes": "Docs frontmatter PASS; doc links/inventory 0 findings; encoding 0 findings across 3909 files; foundation-release tests 126 pass/3 skipped/0 fail."
     },
     {
+      "command": "node ../pantheon-harness/scripts/harness/check-method-consumption.mjs --root . --source ../pantheon-harness --allow-descendant",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "Method consumption verified: 1.5.0, 7 policies, entrypoints AGENTS.md/AGENTS.en.md/CLAUDE.md; pinned sourceCommit ancestor accepted and receipt not modified."
+    },
+    {
+      "command": "Governance fix PR #578 -> Release Gate -> annotated tag -> Foundation Release Cut for pantheon-base-v0.26.1",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "PR #578 merged to main as bb295111d4b20337fbd1b4d4376b6f95978bb8a8 (required checks green after transient Docker Hub 429 rerun). Release Gate run 49910510980 success including Release Gate Summary; Full Smoke run 49910511223 success; annotated tag pantheon-base-v0.26.1 tag object cb225c293ec768419810f5799e33a26489107feb -> bb295111...; Foundation Release Cut run 49914846738 success; four checksum-valid assets (bundle SHA-256 8d9184e2..., repo.tar SHA-256 57445ed1..., sidecars match)."
+    },
+    {
+      "command": "SonarCloud main analysis check for bb295111d4b20337fbd1b4d4376b6f95978bb8a8",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "Analysis 09e4f690-2971-446d-9d99-29735208a9dc, revision bb295111d4b20337fbd1b4d4376b6f95978bb8a8, Quality Gate OK, unresolved issues 0; all 5 new-code/security/reliability/maintainability/duplication conditions OK."
+    },
+    {
+      "command": "Ops consumption of official pantheon-base-v0.26.1 (task 2026-12-17-ops-v0261-exception-closure-and-consume, PR #280 merged as f9d7bc0eea9b1f1273e774bd598cf6893fd2fe68)",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "Ops PR #280 merged as f9d7bc0eea9b1f1273e774bd598cf6893fd2fe68 (required checks green; non-required Automate Solo PR missing RELEASE_GATE_TOKEN). Official fetch:base-release locked v0.26.1; Ops VERSION=0.26.1, clean rebuild 5608 owned / 62 generated, 10 allowed-drift overlay files preserved; contrast 120 hard PASS / 0 advisory; tokens:check, strict design-tokens, architecture 905/451, ui-contract 0/535, type-check/lint/build, 538 unit tests PASS; five-locale common.copy added in tracked v12locales sources and regenerated fallbacks; stale local DB system_menu id 349 (/business/k8s/pod) + 1 role link removed (no route/seed change); K8s smoke 20/20 PASS; shared drift live+clean 959/949/10/459/36, overlay 54 & tests 61/61, inheritance 0, shared-design-contract 764/190 & 4/4, structure 7245/0, encoding 5733/0, docs frontmatter 602, MinGW CGO Go race PASS. Ops evidence under pantheon-ops/.harness/evidence/2026-12-17-ops-v0261-exception-closure-and-consume/."
+    },
+    {
       "command": "npm run check:structure && npm run check:task-packet && node scripts/harness/check-evidence.mjs --root . .harness/evidence/2026-12-17-base-v0261-exception-closure/commands.json && node scripts/harness/check-review.mjs --root . --strict .harness/evidence/2026-12-17-base-v0261-exception-closure/review.md",
       "cwd": ".",
       "status": "passed",
-      "notes": "Recorded after materializing review and staging final tree in PR closure."
-    },
-    {
-      "command": "Governance fix PR CI + Release Gate Summary + annotated tag + Foundation Release Cut for pantheon-base-v0.26.1",
-      "cwd": ".",
-      "status": "not-run",
-      "notes": "Pending PR merge, Release Gate on merge commit, tag creation and Foundation Release Cut dispatch; closure will record exact runs/commit/tag/asset hashes/SonarCloud revision and Ops consumption."
+      "notes": "Executed for final closure tree after review addendum and final report addenda."
     }
   ],
   "knownGaps": [],
