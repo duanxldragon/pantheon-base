@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "taskId": "2026-12-16-base-v0260-release",
+  "title": "Publish pantheon-base-v0.26.0 frontend directory convergence and Design System governance release",
+  "goal": "Publish the merged frontend directory convergence and Design System governance changes as immutable pantheon-base-v0.26.0 Foundation release with Release Gate Summary success, SonarCloud main zero issues, four checksum-valid assets and truthful release metadata; track downstream Ops consumption and governance PRs separately.",
+  "status": "in-progress",
+  "priority": "P1",
+  "deliveryTier": "L2",
+  "primaryLayer": "platform",
+  "dependencyLayers": [
+    "platform",
+    "business/*"
+  ],
+  "runtimeSensitive": false,
+  "activation": "core",
+  "dependencies": [
+    "2026-12-16-base-frontend-directory-governance"
+  ],
+  "taskDoc": "docs/harness/tasks/2026-12-16-base-v0260-release.task.md",
+  "qualityProfiles": [
+    "ci-workflow"
+  ],
+  "baseline": {
+    "mainCommit": "cc1b1540",
+    "publishedFoundationVersion": "pantheon-base-v0.25.0",
+    "publishedFoundationCommit": "58caed654bd2c04b24809152a88f8cb75c333b96"
+  },
+  "scope": {
+    "in": [
+      "Prepare VERSION 0.26.0, CHANGELOG, release notes index and RELEASE_NOTES_v0.26.0 with pre-publication README/docs wording",
+      "Provide Foundation Release Cut notes for release-notes/upgrade-notes/consumer-impact",
+      "After governance PR merge and Release Gate Summary success on the release commit, create annotated tag pantheon-base-v0.26.0 and publish four checksum-valid assets through foundation-release-cut workflow",
+      "Verify SonarCloud main Quality Gate OK / unresolved issues 0 and record immutable asset/tag evidence"
+    ],
+    "out": [
+      "Editing already-published release tags/assets or rewriting historical release notes",
+      "Ops directory migration or shared-design-contract gates (tracked in Ops tasks after v0.26.0 publication)",
+      "Backend, API, permission, menu, audit, i18n or business logic changes"
+    ]
+  },
+  "expectedFiles": {
+    "create": [
+      "docs/release-notes/RELEASE_NOTES_v0.26.0.md",
+      ".harness/evidence/2026-12-16-base-v0260-release/notes/release-notes.md",
+      ".harness/evidence/2026-12-16-base-v0260-release/notes/upgrade-notes.md",
+      ".harness/evidence/2026-12-16-base-v0260-release/notes/consumer-impact.md",
+      ".harness/tasks/2026-12-16-base-v0260-release/manifest.json",
+      "docs/harness/tasks/2026-12-16-base-v0260-release.task.md",
+      ".harness/evidence/2026-12-16-base-v0260-release/summary.md",
+      ".harness/evidence/2026-12-16-base-v0260-release/commands.json",
+      ".harness/evidence/2026-12-16-base-v0260-release/review.md"
+    ],
+    "modify": [
+      "VERSION",
+      "CHANGELOG.md",
+      "docs/release-notes/README.md",
+      "docs/release-notes/README.en.md",
+      "README.md",
+      "README.en.md",
+      "docs/README.md",
+      "docs/README.en.md",
+      ".harness/STATUS.md",
+      ".harness/TASK_INDEX.md"
+    ],
+    "doNotTouch": [
+      "Historical release tags/assets and frozen old release notes",
+      "Backend/runtime behavior outside release metadata",
+      "Ops repository business source"
+    ]
+  },
+  "harnessProfile": {
+    "template": "admin-platform",
+    "overlay": "pantheon-base",
+    "ownerLayer": "platform",
+    "coverageDimensions": [
+      "behaviour",
+      "maintainability",
+      "method-health"
+    ]
+  },
+  "acceptanceCriteria": [
+    "A1 VERSION=0.26.0, CHANGELOG, bilingual release-note index, RELEASE_NOTES_v0.26.0, README/docs index and cut notes are consistent and truthful pre-publication.",
+    "A2 Governance PR merges to main and Release Gate Summary succeeds on the exact release commit; SonarCloud main Quality Gate OK with zero unresolved issues.",
+    "A3 Annotated tag pantheon-base-v0.26.0 resolves to the release commit and Foundation Release Cut publishes GitHub Release with four checksum-valid assets and non-placeholder notes.",
+    "A4 Evidence command log, summary and independent review are complete; stale visual baseline and contrast exceptions are explicitly documented, not masked.",
+    "A5 No credential/password/token leakage in commit/release notes/evidence and no unrelated scope changes."
+  ],
+  "verificationPlan": {
+    "commands": [
+      "npm run check:docs-frontmatter",
+      "npm run check:harness-inventory",
+      "npm run check:harness-docs",
+      "npm run check:harness-encoding",
+      "npm run check:task-packet",
+      "npm run check:harness-evidence",
+      "npm run check:task-packet -- <release task>",
+      "node scripts/harness/check-evidence.mjs --root . .harness/evidence/2026-12-16-base-v0260-release/commands.json",
+      "node scripts/harness/check-review.mjs --root . --strict .harness/evidence/2026-12-16-base-v0260-release/review.md",
+      "npm run test:foundation-release",
+      "node --input-type=module -e \"validateReleaseBodySections(...)\"",
+      "git diff --check",
+      "gh pr checks <governance-pr>",
+      "gh run watch <release-gate-run>",
+      "gh workflow run foundation-release-cut.yml ...",
+      "gh release view pantheon-base-v0.26.0 --json assets,targetCommitish,body"
+    ],
+    "runtimeEvidence": [
+      "GitHub Release Gate Summary success, four release assets with SHA-256 verification, SonarCloud main revision/analysis zero unresolved issues and Quality Gate OK"
+    ]
+  },
+  "executionRoles": {
+    "implementerPosture": "prepare consistent release materials, merge governance PR with green gates, tag and publish v0.26.0 through official Foundation Release Cut workflow",
+    "reviewerPosture": [
+      "verify release materials and SemVer/version-line consistency",
+      "verify gate evidence, tag and asset checksums bind to exact release commit",
+      "verify no credentials or unverified claims"
+    ]
+  },
+  "humanGates": [
+    "Maintainer instruction: plan and execute the Pantheon frontend directory convergence and Design System governance task book Base -> Ops through release and final UI acceptance."
+  ],
+  "linkage": {
+    "taskManifest": ".harness/tasks/2026-12-16-base-v0260-release/manifest.json",
+    "taskDoc": "docs/harness/tasks/2026-12-16-base-v0260-release.task.md",
+    "evidenceDir": ".harness/evidence/2026-12-16-base-v0260-release/",
+    "summaryFile": ".harness/evidence/2026-12-16-base-v0260-release/summary.md",
+    "reviewFile": ".harness/evidence/2026-12-16-base-v0260-release/review.md",
+    "changeRef": "none",
+    "planRefs": [
+      "docs/designs/FOUNDATION_RELEASE_MODEL.md",
+      "docs/VERSION_MANAGEMENT_GUIDE.md"
+    ]
+  },
+  "workspaceContext": {
+    "targetRepository": "pantheon-base",
+    "repositoryRole": "foundation-source",
+    "contextSyncExpectation": "required",
+    "releaseRequirement": "foundation-release"
+  }
+}

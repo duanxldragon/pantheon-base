@@ -14,9 +14,9 @@ phase: Phase 1 (P1-01 ~ P1-08)
 
 ## 1. 权威源与架构
 
-- **唯一权威源（工程侧）**：`frontend/src/design-system/tokens/**/*.ts`（TypeScript，三层结构）。
-- **生成产物**：`frontend/src/design-system/tokens/tokens.generated.css`（`npm run tokens:generate`；`npm run tokens:check` 校验同步）。禁止手改生成文件。
-- **引入方式**：`frontend/src/index.css` 顶部 `@import './design-system/tokens/tokens.generated.css'` 与 `@import './design-system/utilities.css'`。
+- **唯一权威源（工程侧）**：`frontend/src/core/theme/tokens/**/*.ts`（TypeScript，三层结构）。
+- **生成产物**：`frontend/src/core/theme/tokens/tokens.generated.css`（`npm run tokens:generate`；`npm run tokens:check` 校验同步）。禁止手改生成文件。
+- **引入方式**：`frontend/src/index.css` 顶部 `@import './core/theme/tokens/tokens.generated.css'` 与 `@import './core/theme/utilities.css'`。
 - **三层结构**：
   1. **Primitive**：原始色阶/间距/圆角/字体/阴影/动效/Z-index，命名前缀 `--p-*`，**业务页面禁止直接使用**。
   2. **Semantic**：语义颜色/阴影，命名前缀 `--ds-*`，Light/Dark 完整映射；品牌主题只覆盖 brand 所属语义（`action.*`、`surface.canvas`、`sidebar.*`），**不覆盖 status**。
@@ -26,7 +26,7 @@ phase: Phase 1 (P1-01 ~ P1-08)
 目录：
 
 ```text
-frontend/src/design-system/
+frontend/src/core/theme/
 ├── index.ts
 ├── utilities.css
 └── tokens/

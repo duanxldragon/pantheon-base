@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "taskId": "2026-12-16-base-v0260-release",
+  "repo": "pantheon-base",
+  "evidenceState": "exercised",
+  "runtimeSensitive": false,
+  "agent": {
+    "tool": "other",
+    "adapter": "windows"
+  },
+  "candidate": {
+    "workingTreeDirty": true,
+    "baseVersion": "pantheon-base-v0.25.0",
+    "baseCommit": "cc1b1540",
+    "branch": "feat/frontend-directory-governance",
+    "targetVersion": "pantheon-base-v0.26.0"
+  },
+  "commands": [
+    {
+      "command": "npm run check:docs-frontmatter",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "Frontmatter check passed (561 docs checked)."
+    },
+    {
+      "command": "npm run check:structure",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "Structure contract check (strict): 0 findings across 5221 tracked files."
+    },
+    {
+      "command": "npm run check:harness-encoding && npm run check:harness-inventory && npm run check:harness-docs",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "Encoding 0 findings across 3895 files; docs inventory and docs links 0 findings."
+    },
+    {
+      "command": "npm run check:task-packet",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "Release task packet passes schema checks; review link warning pending review.md materialization."
+    },
+    {
+      "command": "npm run test:foundation-release",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "126 pass / 3 skipped / 0 fail."
+    },
+    {
+      "command": "git diff --check",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "No whitespace errors after VERSION/notes/control-character fixes."
+    },
+    {
+      "command": "Governance PR CI + Release Gate Summary + tag + Foundation Release Cut for pantheon-base-v0.26.0",
+      "cwd": ".",
+      "status": "not-run",
+      "notes": "Pending PR creation/merge, Release Gate on final main commit, annotated tag creation and Foundation Release Cut dispatch; summary and this evidence will be updated with exact run IDs, commit, asset SHA-256 and SonarCloud revision after execution."
+    }
+  ],
+  "knownGaps": [],
+  "linkage": {
+    "taskManifest": ".harness/tasks/2026-12-16-base-v0260-release/manifest.json",
+    "taskDoc": "docs/harness/tasks/2026-12-16-base-v0260-release.task.md",
+    "evidenceDir": ".harness/evidence/2026-12-16-base-v0260-release/",
+    "summaryFile": ".harness/evidence/2026-12-16-base-v0260-release/summary.md",
+    "reviewFile": ".harness/evidence/2026-12-16-base-v0260-release/review.md",
+    "changeRef": "none",
+    "planRefs": [
+      "docs/designs/FOUNDATION_RELEASE_MODEL.md",
+      "docs/VERSION_MANAGEMENT_GUIDE.md"
+    ]
+  }
+}

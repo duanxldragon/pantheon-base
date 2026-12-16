@@ -26,3 +26,5 @@ Additional defaults:
 - when the same failure pattern repeats, ratchet it from closeout note to repo rule and then to checker, smoke path, or failure-registry entry
 
 Use the Chinese source document for the full repository rules, task-order constraints, and architectural red lines.
+
+Frontend architecture and Design System governance: follow `docs/architecture/frontend-architecture.md`, `frontend-directory-structure.md`, `design-token-governance.md`, `theme-governance.md`, `shared-component-governance.md`, `page-pattern-governance.md`, `ui-accessibility.md` and `ui-regression-testing.md`. Tokens live only in `frontend/src/core/theme/tokens/`; do not recreate `src/design-system`, add a second token/theme source, hardcode design colors, or bypass the canonical token entry. UI changes require rendered verification across Light/Dark, responsive viewports and applicable loading/empty/normal/error/forbidden/partial-failure/long-text states.

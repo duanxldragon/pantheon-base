@@ -59,9 +59,9 @@ test('cut-foundation-release creates both release metadata and dist bundle outpu
     fs.writeFileSync(path.join(root, 'frontend', 'src', 'vite-env.d.ts'), '/// <reference types="vite/client" />\n', 'utf8');
     fs.mkdirSync(path.join(root, 'frontend', 'src', 'assets'), { recursive: true });
     fs.writeFileSync(path.join(root, 'frontend', 'src', 'assets', 'list-page.css'), '.list {}\n', 'utf8');
-    fs.mkdirSync(path.join(root, 'frontend', 'src', 'design-system', 'tokens'), { recursive: true });
+    fs.mkdirSync(path.join(root, 'frontend', 'src', 'core', 'theme', 'tokens'), { recursive: true });
     fs.writeFileSync(
-      path.join(root, 'frontend', 'src', 'design-system', 'tokens', 'tokens.generated.css'),
+      path.join(root, 'frontend', 'src', 'core', 'theme', 'tokens', 'tokens.generated.css'),
       ':root { --p-space-4: 16px; }\n',
       'utf8',
     );
@@ -83,6 +83,12 @@ test('cut-foundation-release creates both release metadata and dist bundle outpu
     fs.mkdirSync(path.join(root, 'frontend', 'src', 'modules', 'system'), { recursive: true });
     fs.writeFileSync(path.join(root, 'frontend', 'src', 'modules', 'system', 'index.ts'), 'export const system = 1;\n', 'utf8');
     fs.writeFileSync(path.join(root, 'frontend', 'src', 'index.css'), 'body { margin: 0; }\n', 'utf8');
+    fs.mkdirSync(path.join(root, 'frontend', 'config'), { recursive: true });
+    fs.writeFileSync(
+      path.join(root, 'frontend', 'config', 'design-token-baseline.json'),
+      '{}\n',
+      'utf8',
+    );
     fs.mkdirSync(path.join(root, 'frontend', 'scripts', 'lib'), { recursive: true });
     fs.writeFileSync(
       path.join(root, 'frontend', 'scripts', 'export-generated-module.mjs'),
@@ -111,6 +117,7 @@ test('cut-foundation-release creates both release metadata and dist bundle outpu
       'frontend/scripts/cleanup-smoke-fixtures.mjs',
       'frontend/scripts/check-contrast.mjs',
       'frontend/scripts/check-design-tokens.mjs',
+      'frontend/scripts/check-frontend-architecture.mjs',
       'frontend/scripts/check-menu-contract.mjs',
       'frontend/scripts/check-smoke-web-base.mjs',
       'frontend/scripts/database-import-qa-setup.mjs',

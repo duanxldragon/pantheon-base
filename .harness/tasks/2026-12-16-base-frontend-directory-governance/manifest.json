@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "taskId": "2026-12-16-base-frontend-directory-governance",
+  "title": "Frontend directory convergence and Design System governance (Base PR-0/1/2)",
+  "goal": "Execute the Base side of the Pantheon frontend directory convergence task: audit and mapping (PR-0), migrate design tokens/utilities to core/theme and remove src/design-system (PR-1), add strict token/architecture governance gates and AI rules (PR-2), then prepare v0.26.0 release.",
+  "status": "in-progress",
+  "priority": "P1",
+  "deliveryTier": "L2",
+  "primaryLayer": "platform",
+  "dependencyLayers": [
+    "platform"
+  ],
+  "runtimeSensitive": false,
+  "activation": "core",
+  "dependencies": [
+    "2026-12-16-base-design-system-phase8"
+  ],
+  "taskDoc": "docs/harness/tasks/2026-12-16-base-frontend-directory-governance.task.md",
+  "baseline": {
+    "mainCommit": "cc1b1540",
+    "version": "0.25.0"
+  },
+  "scope": {
+    "in": [
+      "PR-0 read-only inventory and migration mapping under docs/architecture/frontend-directory-governance",
+      "PR-1 move design-system tokens/utilities/index into core/theme and update source/scripts/tests/foundation-release/structure references",
+      "PR-2 strict design-token ratchet gate, frontend architecture gate, governance docs and AI rules"
+    ],
+    "out": [
+      "Rewriting theme provider/runtime, layout system, shared components or business pages",
+      "Changing token values or visual design intentionally",
+      "Ops directory migration before Base release"
+    ]
+  },
+  "expectedFiles": {
+    "create": [
+      "docs/architecture/frontend-directory-governance/current-structure.md",
+      "docs/architecture/frontend-directory-governance/dependency-analysis.md",
+      "docs/architecture/frontend-directory-governance/token-inventory.md",
+      "docs/architecture/frontend-directory-governance/theme-loading.md",
+      "docs/architecture/frontend-directory-governance/migration-mapping.md",
+      "docs/architecture/frontend-directory-governance/risk-assessment.md",
+      "docs/architecture/frontend-directory-governance/acceptance-baseline.md",
+      "docs/architecture/frontend-directory-governance/token-legacy-inventory.md",
+      "docs/architecture/frontend-architecture.md",
+      "docs/architecture/frontend-directory-structure.md",
+      "docs/architecture/design-token-governance.md",
+      "docs/architecture/theme-governance.md",
+      "docs/architecture/shared-component-governance.md",
+      "docs/architecture/page-pattern-governance.md",
+      "docs/architecture/ui-accessibility.md",
+      "docs/architecture/ui-regression-testing.md",
+      "frontend/scripts/check-frontend-architecture.mjs",
+      "frontend/config/design-token-baseline.json",
+      ".harness/tasks/2026-12-16-base-frontend-directory-governance/manifest.json",
+      "docs/harness/tasks/2026-12-16-base-frontend-directory-governance.task.md",
+      ".harness/evidence/2026-12-16-base-frontend-directory-governance/summary.md",
+      ".harness/evidence/2026-12-16-base-frontend-directory-governance/commands.json",
+      ".harness/evidence/2026-12-16-base-frontend-directory-governance/review.md",
+      ".harness/evidence/2026-12-16-base-frontend-directory-governance/visual/**"
+    ],
+    "modify": [
+      "frontend/src/core/theme/**",
+      "frontend/src/index.css",
+      "frontend/scripts/*.mjs",
+      "frontend/tests/unit/core/theme/tokens.test.ts",
+      "frontend/package.json",
+      "scripts/foundation-release/*.mjs",
+      "scripts/harness/check-structure-contract.mjs",
+      "tests/scripts/foundation-release/*.test.mjs",
+      "AGENTS.md",
+      "CLAUDE.md",
+      "docs/design-system/TOKEN_DICTIONARY.md",
+      "docs/design-system/PHASE1_COMPLETION_REPORT.md",
+      "docs/design-system/evidence/phase1/legacy-token-migration-report.md"
+    ],
+    "doNotTouch": [
+      "frontend/src/components/** except graph-stage.css canonical token review",
+      "frontend/src/modules/**",
+      "backend/**"
+    ]
+  },
+  "harnessProfile": {
+    "template": "admin-platform",
+    "overlay": "pantheon-base",
+    "ownerLayer": "platform",
+    "coverageDimensions": [
+      "behaviour",
+      "maintainability",
+      "method-health"
+    ]
+  },
+  "acceptanceCriteria": [
+    "A1 PR-0 audit docs complete: current structure, dependency analysis, token inventory, theme loading, migration mapping, risk assessment, baseline, legacy token inventory.",
+    "A2 frontend/src/design-system removed; tokens/utilities under core/theme; all source/scripts/tests/foundation release paths updated; new shared gate script + baseline owned by Foundation manifest.",
+    "A3 tokens:check, strict design-token ratchet, check:contrast, check:ui-contract, check:frontend-architecture, structure, frontend type-check/lint/build, token unit test and foundation-release tests pass; negative probes confirm new violations fail.",
+    "A4 Governance docs + AGENTS/CLAUDE rules added; legacy token inventory + schema v2 baseline recorded with expiry 2027-03-31; contrast exception documented; fresh rendered visual evidence captured (32 + 16 screenshots).",
+    "A5 Independent read-only review approved and task/evidence/status bookkeeping complete before v0.26.0 release."
+  ],
+  "verificationPlan": {
+    "commands": [
+      "cd frontend && npm run tokens:check && npm run check:design-tokens && npm run check:frontend-architecture && npm run check:contrast && npm run check:ui-contract && npm run check:shell-visual-contract && npm run type-check && npm run lint && npm run build && npx vitest run tests/unit/core/theme/tokens.test.ts",
+      "npm run test:foundation-release && npm run check:structure && npm run check:docs-frontmatter && npm run check:ui-tokens && npm run check:harness-encoding && npm run check:harness-inventory && npm run check:harness-docs && npm run check:checker-wiring",
+      "cd frontend && npx playwright test -c playwright.visual.config.ts tests/visual/operational-dashboard.spec.ts tests/visual/operational-editor.spec.ts --reporter=line",
+      "cd frontend && npx playwright test -c playwright.visual.config.ts (temporary capture spec for login 4 themes x Light/Dark + design-system layout fixtures responsive)",
+      "npm run check:task-packet && node scripts/harness/check-evidence.mjs --root . .harness/evidence/2026-12-16-base-frontend-directory-governance/commands.json && node scripts/harness/check-review.mjs --root . --strict .harness/evidence/2026-12-16-base-frontend-directory-governance/review.md"
+    ],
+    "runtimeEvidence": [
+      "32 fresh Playwright screenshots + manifest.json (4 themes x Light/Dark login, layouts/modal/drawer/workbench responsive Light/Dark, all overflowX=0, 0 page/console errors) and 16 operational fixture screenshots; generated token CSS semantically identical to v0.25.0.",
+      "Stale pre-existing theme-baseline snapshots (2026-09-24 vs 2026-10-26 UI copy) documented instead of updated; OS/backendless capture uses Vite fixtures only."
+    ]
+  },
+  "executionRoles": {
+    "implementerPosture": "Directory convergence and governance gate implementation without rewriting UI/theme runtime or business behavior.",
+    "reviewerPosture": [
+      "verify no token values or rendered contracts changed",
+      "verify no old design-system path references remain in active source/scripts",
+      "verify strict ratchet blocks new violations and baseline expires"
+    ]
+  },
+  "humanGates": [
+    "Maintainer instruction: plan and complete the next tasks from Pantheon frontend directory convergence and Design System governance task book."
+  ],
+  "linkage": {
+    "taskManifest": ".harness/tasks/2026-12-16-base-frontend-directory-governance/manifest.json",
+    "taskDoc": "docs/harness/tasks/2026-12-16-base-frontend-directory-governance.task.md",
+    "evidenceDir": ".harness/evidence/2026-12-16-base-frontend-directory-governance/",
+    "summaryFile": ".harness/evidence/2026-12-16-base-frontend-directory-governance/summary.md",
+    "reviewFile": ".harness/evidence/2026-12-16-base-frontend-directory-governance/review.md",
+    "changeRef": "none",
+    "planRefs": [
+      "docs/contracts/PLATFORM_CONTRACT.md",
+      "docs/architecture/frontend-directory-governance/migration-mapping.md"
+    ]
+  },
+  "workspaceContext": {
+    "targetRepository": "pantheon-base",
+    "repositoryRole": "foundation-source",
+    "contextSyncExpectation": "required",
+    "releaseRequirement": "foundation-release"
+  }
+}

@@ -26,31 +26,31 @@ P1-01 Token 命名和结构；P1-02 Primitive Token；P1-03 Semantic Token；P1-
 
 ### 新增 — Token 源与生成器
 
-- `frontend/src/design-system/tokens/primitive/color.ts`
-- `frontend/src/design-system/tokens/primitive/spacing.ts`
-- `frontend/src/design-system/tokens/primitive/radius.ts`
-- `frontend/src/design-system/tokens/primitive/typography.ts`
-- `frontend/src/design-system/tokens/primitive/elevation.ts`
-- `frontend/src/design-system/tokens/primitive/motion.ts`
-- `frontend/src/design-system/tokens/semantic/light.ts`
-- `frontend/src/design-system/tokens/semantic/dark.ts`
-- `frontend/src/design-system/tokens/semantic/brands.ts`
-- `frontend/src/design-system/tokens/component/shell.ts`
-- `frontend/src/design-system/tokens/component/table.ts`
-- `frontend/src/design-system/tokens/component/form.ts`
-- `frontend/src/design-system/tokens/component/dialog.ts`
-- `frontend/src/design-system/tokens/component/graph.ts`
-- `frontend/src/design-system/tokens/component/log.ts`
-- `frontend/src/design-system/tokens/index.ts`
-- `frontend/src/design-system/tokens/tokens.generated.css`（生成产物，不手改）
-- `frontend/src/design-system/index.ts`
-- `frontend/src/design-system/utilities.css`
+- `frontend/src/core/theme/tokens/primitive/color.ts`
+- `frontend/src/core/theme/tokens/primitive/spacing.ts`
+- `frontend/src/core/theme/tokens/primitive/radius.ts`
+- `frontend/src/core/theme/tokens/primitive/typography.ts`
+- `frontend/src/core/theme/tokens/primitive/elevation.ts`
+- `frontend/src/core/theme/tokens/primitive/motion.ts`
+- `frontend/src/core/theme/tokens/semantic/light.ts`
+- `frontend/src/core/theme/tokens/semantic/dark.ts`
+- `frontend/src/core/theme/tokens/semantic/brands.ts`
+- `frontend/src/core/theme/tokens/component/shell.ts`
+- `frontend/src/core/theme/tokens/component/table.ts`
+- `frontend/src/core/theme/tokens/component/form.ts`
+- `frontend/src/core/theme/tokens/component/dialog.ts`
+- `frontend/src/core/theme/tokens/component/graph.ts`
+- `frontend/src/core/theme/tokens/component/log.ts`
+- `frontend/src/core/theme/tokens/index.ts`
+- `frontend/src/core/theme/tokens/tokens.generated.css`（生成产物，不手改）
+- `frontend/src/core/theme/index.ts`
+- `frontend/src/core/theme/utilities.css`
 
 ### 新增 — 脚本、测试、文档与证据
 
 - `frontend/scripts/generate-design-tokens.mjs`（`--check` 同步校验）
 - `frontend/scripts/check-design-tokens.mjs`（P1-07 报告模式；`--strict` 升级门禁）
-- `frontend/tests/unit/design-system/tokens.test.ts`
+- `frontend/tests/unit/core/theme/tokens.test.ts`
 - `frontend/src/components/data-display/IdentifierText.tsx`
 - `frontend/tests/unit/components/data-display/IdentifierText.test.tsx`
 - `docs/design-system/TOKEN_DICTIONARY.md`

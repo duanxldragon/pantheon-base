@@ -21,3 +21,8 @@ This repository has a project-local CodeGraph MCP config in `.mcp.json`.
 Consume [capability-adaptive delivery](../pantheon-harness/patterns/capability-adaptive-delivery.md) under `AGENTS.md`. Claude Code may plan, implement, verify, and repair authorized work in the primary session. Roles do not require a Codex subprocess. Planning-only/review-only assignments remain read-only; high-risk work retains independent review or an explicit review gap and acceptance gate. Preserve the current model, reasoning effort, provider, settings, and sandbox. Historical model-tier tables are not a command to override this session's selection.
 
 Delegate only self-contained, authorized branches or independent review, with ownership, budget, stop condition, and evidence. Before work and at closeout run `node ../pantheon-harness/scripts/harness/check-method-consumption.mjs --root . --source ../pantheon-harness`; never refresh the receipt automatically.
+
+
+## Frontend architecture and Design System governance
+
+Follow `docs/architecture/frontend-architecture.md`, `design-token-governance.md`, `theme-governance.md`, `shared-component-governance.md`, `page-pattern-governance.md`, `ui-accessibility.md` and `ui-regression-testing.md`. Tokens live only in `frontend/src/core/theme/tokens/`; do not recreate `src/design-system`, bypass the canonical token entry, or hardcode design colors.
