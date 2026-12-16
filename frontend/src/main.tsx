@@ -10,6 +10,7 @@ import { initializePantheonTheme } from './core/theme/theme';
 import { initializePantheonColorMode } from './core/theme/colorMode';
 import { initializePublicSettings } from './core/setting/publicSettings';
 import OperationalWorkbenchVisualFixture from './components/operational/OperationalWorkbenchVisualFixture';
+import DesignSystemLayoutsVisualFixture from './components/patterns/layout/DesignSystemLayoutsVisualFixture';
 
 initializePantheonColorMode();
 
@@ -22,6 +23,9 @@ try {
   const content =
     import.meta.env.DEV && globalThis.location.pathname === '/__visual/operational-workbench' ? (
       <OperationalWorkbenchVisualFixture />
+    ) : import.meta.env.DEV &&
+      globalThis.location.pathname === '/__visual/design-system-layouts' ? (
+      <DesignSystemLayoutsVisualFixture />
     ) : (
       <App />
     );

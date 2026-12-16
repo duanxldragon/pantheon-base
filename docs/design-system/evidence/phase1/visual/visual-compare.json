@@ -1,0 +1,66 @@
+[
+  {
+    "file": "login-emerald-dark.png",
+    "beforeBytes": 55222,
+    "afterBytes": 55222,
+    "beforeSha256": "4cc1fa88cda8112b45702425c5de46cb08efa9109941ec126ebc4d68ebc0908a",
+    "afterSha256": "4cc1fa88cda8112b45702425c5de46cb08efa9109941ec126ebc4d68ebc0908a",
+    "sameHash": true
+  },
+  {
+    "file": "login-emerald-light.png",
+    "beforeBytes": 53496,
+    "afterBytes": 53496,
+    "beforeSha256": "2b287528321b484868cc42a521fe4bbb80b5e3e62d9acb6a7ce1d3eb54fae89a",
+    "afterSha256": "2b287528321b484868cc42a521fe4bbb80b5e3e62d9acb6a7ce1d3eb54fae89a",
+    "sameHash": true
+  },
+  {
+    "file": "login-indigo-dark.png",
+    "beforeBytes": 55195,
+    "afterBytes": 55195,
+    "beforeSha256": "d9be14858b6642a8b751c20cfd1ad1663b040ef89c7875189a1f4da17bb661ec",
+    "afterSha256": "d9be14858b6642a8b751c20cfd1ad1663b040ef89c7875189a1f4da17bb661ec",
+    "sameHash": true
+  },
+  {
+    "file": "login-indigo-light.png",
+    "beforeBytes": 52778,
+    "afterBytes": 52778,
+    "beforeSha256": "d5812a84a33c96b5ea6339bc6d47623fb9f460b7948259edeead127b5f9b573f",
+    "afterSha256": "d5812a84a33c96b5ea6339bc6d47623fb9f460b7948259edeead127b5f9b573f",
+    "sameHash": true
+  },
+  {
+    "file": "login-slate-dark.png",
+    "beforeBytes": 55361,
+    "afterBytes": 55361,
+    "beforeSha256": "e16a6c2d706cedbcdb61a6affee70cf02a504f336d3af89f3aac3a690260c2ad",
+    "afterSha256": "e16a6c2d706cedbcdb61a6affee70cf02a504f336d3af89f3aac3a690260c2ad",
+    "sameHash": true
+  },
+  {
+    "file": "login-slate-light.png",
+    "beforeBytes": 53620,
+    "afterBytes": 53620,
+    "beforeSha256": "997663e0ca0a8dbe815cda735e0cba15db4192efb28ef539fc447b25d8df7a09",
+    "afterSha256": "997663e0ca0a8dbe815cda735e0cba15db4192efb28ef539fc447b25d8df7a09",
+    "sameHash": true
+  },
+  {
+    "file": "login-violet-dark.png",
+    "beforeBytes": 55143,
+    "afterBytes": 55143,
+    "beforeSha256": "ac4264ed6c3f4ea2cf4a9c519e9d0fc7a7c66f8ac40bd9acb1e08e43a5c47fbd",
+    "afterSha256": "ac4264ed6c3f4ea2cf4a9c519e9d0fc7a7c66f8ac40bd9acb1e08e43a5c47fbd",
+    "sameHash": true
+  },
+  {
+    "file": "login-violet-light.png",
+    "beforeBytes": 53342,
+    "afterBytes": 53342,
+    "beforeSha256": "d054722f541238ed7a448a94480e73d281019e9be3b2e90ab1c19f8eaabb9f30",
+    "afterSha256": "d054722f541238ed7a448a94480e73d281019e9be3b2e90ab1c19f8eaabb9f30",
+    "sameHash": true
+  }
+]

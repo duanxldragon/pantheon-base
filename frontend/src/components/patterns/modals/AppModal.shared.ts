@@ -3,7 +3,16 @@ import type React from 'react';
 
 export type AppModalSize = 'sm' | 'md' | 'lg' | 'xl' | 'detail';
 
-export interface AppModalProps extends ModalProps {
+export interface AppModalCloseConfirmProps {
+  /** Ask before closing (unsaved changes guard, P3-06). */
+  closeConfirm?: boolean;
+  closeConfirmTitle?: React.ReactNode;
+  closeConfirmContent?: React.ReactNode;
+  closeConfirmOkText?: React.ReactNode;
+  closeConfirmCancelText?: React.ReactNode;
+}
+
+export interface AppModalProps extends ModalProps, AppModalCloseConfirmProps {
   children?: React.ReactNode;
   size?: AppModalSize;
 }
