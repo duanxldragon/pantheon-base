@@ -49,6 +49,17 @@ describe('design tokens (P1-01 ~ P1-04)', () => {
     }
   });
 
+  it('maps status semantics to WCAG-accessible primitives', () => {
+    expect(semanticLight.status.success).toBe('var(--p-color-green-700)');
+    expect(semanticLight.status.warning).toBe('var(--p-color-orange-700)');
+    expect(semanticLight.status.error).toBe('var(--p-color-red-700)');
+    expect(semanticLight.status.info).toBe('var(--p-color-info-700)');
+    expect(semanticDark.status.success).toBe('var(--p-color-green-400)');
+    expect(semanticDark.status.warning).toBe('var(--p-color-orange-500)');
+    expect(semanticDark.status.error).toBe('var(--p-color-red-400)');
+    expect(semanticDark.status.info).toBe('var(--p-color-info-400)');
+  });
+
   it('uses the unified spacing and radius scales', () => {
     expect(primitiveSpacing).toEqual({
       '0': '0px',

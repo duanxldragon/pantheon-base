@@ -1,0 +1,4 @@
+- Consume official `pantheon-base-v0.26.1` Foundation assets with `npm run fetch:base-release -- --release pantheon-base-v0.26.1` and rebuild via `npm run rebuild:from-base`.
+- Update consumer `frontend/scripts/check-contrast.mjs` and token assets from the official snapshot; the contrast gate now hard-blocks all 15 pairs × 4 brands × Light/Dark and reports no advisory warnings. Do not add consumer contrast exemptions or downgrade thresholds.
+- Status semantic token values change to accessible primitives for Light/Dark; verify rendered status badges/labels and theme snapshots in Light/Dark and confirm existing status text labels remain visible.
+- No backend, API, permission, menu, audit, i18n or theme-runtime behavioral changes are included; existing consumer business i18n fixes can land independently.

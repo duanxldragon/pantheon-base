@@ -1,0 +1,5 @@
+- Shared frontend token sources (`frontend/src/core/theme/tokens/primitive/color.ts`, `semantic/light.ts`, `semantic/dark.ts`), generated CSS and `frontend/scripts/check-contrast.mjs` change; consumers must lock and rebuild v0.26.1 through `fetch:base-release` + `rebuild:from-base`.
+- Consumer `prebuild` now runs a stricter hard-blocking contrast gate: any regression in status/foreground/background contrast fails the frontend build. Consumers must not introduce parallel tokens or local contrast advisories; report accessibility gaps to Base.
+- Status semantic foreground values change (Light green-700/orange-700/red-700/info-700; Dark green-400/orange-500/red-400/info-400); status soft background tokens remain unchanged. Visual verification should confirm status colors remain semantically readable in both modes.
+- `theme-baseline` login snapshots are refreshed for the current login UI and pass 4/4; consumers using their own visual baselines should refresh only after reviewing intentional changes.
+- No backend, API, database, permission, menu, audit, i18n or theme-runtime changes.

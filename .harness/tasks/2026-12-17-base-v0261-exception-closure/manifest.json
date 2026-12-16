@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "taskId": "2026-12-17-base-v0261-exception-closure",
+  "title": "Close Base v0.26.0 governance exceptions and publish pantheon-base-v0.26.1",
+  "goal": "Resolve the status-color contrast advisories (accessible semantic colors + hard-blocking contrast gate) and stale theme-baseline snapshots from v0.26.0 governance, then publish pantheon-base-v0.26.1 as an immutable Foundation patch release with four checksum-valid assets, Release Gate success and SonarCloud main OK.",
+  "status": "in-progress",
+  "priority": "P1",
+  "deliveryTier": "L2",
+  "primaryLayer": "platform",
+  "dependencyLayers": [
+    "platform",
+    "business/*"
+  ],
+  "runtimeSensitive": false,
+  "activation": "core",
+  "dependencies": [
+    "2026-12-16-base-v0260-release",
+    "2026-12-17-ops-ui-regression"
+  ],
+  "taskDoc": "docs/harness/tasks/2026-12-17-base-v0261-exception-closure.task.md",
+  "qualityProfiles": [
+    "ci-workflow",
+    "ui-runtime"
+  ],
+  "baseline": {
+    "mainCommit": "77991124d723fa30ddaf4f8d4c7b4abf43425a80",
+    "publishedFoundationVersion": "pantheon-base-v0.26.0",
+    "publishedFoundationCommit": "0845e088589d51a555055302480b9f8f1e220be8"
+  },
+  "scope": {
+    "in": [
+      "Map Light/Dark status semantic foreground tokens to WCAG AA accessible primitives across 4 brand themes with alpha-composited soft backgrounds and update generated tokens CSS",
+      "Make all 15 contrast pairs × 4 brand themes × Light/Dark hard blocking in check-contrast (remove advisory exception) and update token unit coverage/docs",
+      "Refresh the four Playwright theme-baseline login snapshots for current login UI and verify the baseline suite 4/4",
+      "Prepare and publish pantheon-base-v0.26.1: VERSION/CHANGELOG/RELEASE_NOTES v0.26.1/release-note indexes/cut notes, Release Gate, annotated tag, Foundation Release Cut four checksum-valid assets and SonarCloud main proof",
+      "Record closure evidence and update final reports/README/STATUS after publication"
+    ],
+    "out": [
+      "Backend, API, permission, menu, audit, i18n or theme-runtime behavior changes",
+      "Consumer Ops business locale fixes (tracked in Ops follow-up task)",
+      "Editing already-published v0.26.0 tags/assets or rewriting frozen historical release notes"
+    ]
+  },
+  "expectedFiles": {
+    "create": [
+      "docs/release-notes/RELEASE_NOTES_v0.26.1.md",
+      ".harness/tasks/2026-12-17-base-v0261-exception-closure/manifest.json",
+      "docs/harness/tasks/2026-12-17-base-v0261-exception-closure.task.md",
+      ".harness/evidence/2026-12-17-base-v0261-exception-closure/{summary.md,commands.json,review.md}",
+      ".harness/evidence/2026-12-17-base-v0261-exception-closure/notes/{release-notes,upgrade-notes,consumer-impact}.md"
+    ],
+    "modify": [
+      "frontend/src/core/theme/tokens/primitive/color.ts",
+      "frontend/src/core/theme/tokens/semantic/light.ts",
+      "frontend/src/core/theme/tokens/semantic/dark.ts",
+      "frontend/src/core/theme/tokens/tokens.generated.css",
+      "frontend/scripts/check-contrast.mjs",
+      "frontend/tests/unit/core/theme/tokens.test.ts",
+      "frontend/tests/visual/theme-baseline.spec.ts-snapshots/login-theme-*-win32.png",
+      "docs/architecture/ui-accessibility.md",
+      "VERSION",
+      "CHANGELOG.md",
+      "docs/release-notes/README.md",
+      "docs/release-notes/README.en.md",
+      "README.md",
+      "README.en.md",
+      "docs/README.md",
+      "docs/README.en.md",
+      ".harness/STATUS.md",
+      ".harness/TASK_INDEX.md"
+    ],
+    "doNotTouch": [
+      "Published pantheon-base-v0.26.0 tag/assets and frozen historical release notes",
+      "Backend/runtime behavior outside token/contrast/snapshot fixes",
+      "pantheon-ops business locale fixes except later Ops consumption task"
+    ]
+  },
+  "harnessProfile": {
+    "template": "admin-platform",
+    "overlay": "pantheon-base",
+    "ownerLayer": "platform",
+    "coverageDimensions": [
+      "behaviour",
+      "maintainability",
+      "method-health"
+    ]
+  },
+  "acceptanceCriteria": [
+    "A1 All 15 contrast pairs × 4 brand themes × Light/Dark (120 checks) pass as hard blocking with zero advisories; token unit test and frontend build/prebuild gates pass.",
+    "A2 theme-baseline login snapshots updated and Playwright comparison passes 4/4 on current UI.",
+    "A3 Release materials for v0.26.1 consistent (VERSION=0.26.1, CHANGELOG, RELEASE_NOTES_v0.26.1, indexes, cut notes); README/docs pre-publication wording truthful until publication then closure updated.",
+    "A4 Base PR required checks green; Release Gate Summary success on exact main commit; annotated tag pantheon-base-v0.26.1; Foundation Release Cut publishes four checksum-valid assets and non-placeholder notes.",
+    "A5 SonarCloud main Quality Gate OK / unresolved 0 on release revision; evidence summary/commands/independent review complete; no secrets or unrelated scope changes."
+  ],
+  "verificationPlan": {
+    "commands": [
+      "cd frontend && npm run tokens:generate && npm run tokens:check && npm run check:contrast && npm run check:design-tokens && npm run check:frontend-architecture && npm run type-check && npm run lint && npm run build && npx vitest run tests/unit/core/theme/tokens.test.ts",
+      "cd frontend && npx playwright test -c playwright.visual.config.ts tests/visual/theme-baseline.spec.ts --update-snapshots --reporter=line && npx playwright test -c playwright.visual.config.ts tests/visual/theme-baseline.spec.ts --reporter=line",
+      "npm run check:docs-frontmatter && npm run check:harness-docs && npm run check:harness-inventory && npm run check:harness-encoding && npm run check:structure && npm run check:evidence && npm run check:task-packet && npm run test:foundation-release",
+      "gh pr checks <governance-fix-pr> && gh run view <release-gate-run> && tag/foundation-release-cut workflow && gh release view pantheon-base-v0.26.1 --json assets,targetCommitish,body"
+    ],
+    "runtimeEvidence": [
+      "Contrast output 120 PASS / 0 advisory; theme-baseline 4/4 pass with refreshed snapshots; GitHub Release Gate Summary success; four checksum-valid assets; SonarCloud main QG OK / unresolved 0."
+    ]
+  },
+  "executionRoles": {
+    "implementerPosture": "close contrast + visual-baseline exceptions in Base shared theme/tests, prepare and publish patch release v0.26.1 without runtime contract changes",
+    "reviewerPosture": [
+      "verify accessible status mapping and contrast gate truly hard-blocks without advisory bypass",
+      "verify refreshed theme-baseline snapshots match current login UI and pass",
+      "verify release metadata/SemVer/tag/assets/SonarCloud bind exactly to merged commit and no secrets"
+    ]
+  },
+  "humanGates": [
+    "Maintainer instruction: handle the explicitly retained pre-existing exceptions from the frontend directory convergence and Design System governance acceptance."
+  ],
+  "linkage": {
+    "taskManifest": ".harness/tasks/2026-12-17-base-v0261-exception-closure/manifest.json",
+    "taskDoc": "docs/harness/tasks/2026-12-17-base-v0261-exception-closure.task.md",
+    "evidenceDir": ".harness/evidence/2026-12-17-base-v0261-exception-closure/",
+    "summaryFile": ".harness/evidence/2026-12-17-base-v0261-exception-closure/summary.md",
+    "reviewFile": ".harness/evidence/2026-12-17-base-v0261-exception-closure/review.md",
+    "changeRef": "none",
+    "planRefs": [
+      "docs/architecture/ui-accessibility.md",
+      "docs/designs/FOUNDATION_RELEASE_MODEL.md"
+    ]
+  },
+  "workspaceContext": {
+    "targetRepository": "pantheon-base",
+    "repositoryRole": "foundation-source",
+    "contextSyncExpectation": "required",
+    "releaseRequirement": "foundation-release"
+  }
+}

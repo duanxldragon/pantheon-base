@@ -6,6 +6,12 @@ Pantheon Base 方法追踪记录。方法论本体位于 `pantheon-harness`。
 
 ---
 
+## [pantheon-base-v0.26.1] — 2026-12-17
+
+- Close the v0.26.0 governance contrast and visual-baseline exceptions: map Light/Dark status semantic foregrounds to accessible primitives (Light green-700/orange-700/red-700/info-700; Dark green-400/orange-500/red-400/info-400) so all 15 contrast pairs × 4 brands × Light/Dark pass WCAG AA with alpha-composited soft backgrounds, and make every contrast pair hard blocking in `check:contrast` (the 36 former advisory warnings are eliminated).
+- Refresh the four `theme-baseline` login snapshots to the current login UI and verify the Playwright comparison passes 4/4; update `docs/architecture/ui-accessibility.md` to record the hard 15-pair × 8-theme gate with no advisory exception.
+- Update frontend token unit coverage for the WCAG-accessible status primitive mapping; no backend, API, permission, menu, audit, i18n or theme-runtime behavior changes.
+
 ## [pantheon-base-v0.26.0] — 2026-12-16
 
 - Converge frontend Design System directories: move design tokens, generated CSS, utilities and token barrel from `frontend/src/design-system` to `frontend/src/core/theme`, remove the legacy directory, and update imports/scripts/tests/foundation release manifest/structure contract without changing token values or theme runtime behavior.

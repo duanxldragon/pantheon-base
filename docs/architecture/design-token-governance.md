@@ -5,7 +5,7 @@ layer: platform
 status: Active
 linked_contracts:
   - docs/contracts/PLATFORM_CONTRACT.md
-updated_at: 2026-12-16
+updated_at: 2026-12-17
 ---
 
 # Design Token 治理规范
@@ -36,17 +36,17 @@ updated_at: 2026-12-16
 
 `check:design-tokens` 默认由 `frontend/package.json` 的 `check:design-tokens` 以 `--strict` 运行，并接入 `prebuild`：
 
-| 检查 | 行为 |
-|---|---|
-| Token Definition | requiredSemanticPaths 在 Light/Dark 缺失立即失败 |
-| Theme Coverage | Light/Dark 语义 key 集合不一致立即失败 |
-| Semantic Mapping | 语义/组件 Token 内部 `var()` 引用必须存在；品牌主题禁止覆盖 `status` |
-| Duplicate Token | 生成 CSS 同一 selector block 重复声明立即失败 |
+| 检查                                                                     | 行为                                                                                                                                                                                                                                                                                                                                                       |
+| ------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Token Definition                                                         | requiredSemanticPaths 在 Light/Dark 缺失立即失败                                                                                                                                                                                                                                                                                                           |
+| Theme Coverage                                                           | Light/Dark 语义 key 集合不一致立即失败                                                                                                                                                                                                                                                                                                                     |
+| Semantic Mapping                                                         | 语义/组件 Token 内部 `var()` 引用必须存在；品牌主题禁止覆盖 `status`                                                                                                                                                                                                                                                                                       |
+| Duplicate Token                                                          | 生成 CSS 同一 selector block 重复声明立即失败                                                                                                                                                                                                                                                                                                              |
 | Token Reference / Deprecated Token / Hardcoded Design Color / 非标准间距 | 历史存量以 `frontend/config/design-token-baseline.json` 固化（截止日期 2027-03-31，按 UTC 当日结束；刷新须 `--write-baseline --expires-at YYYY-MM-DD` 并经评审）；任何新增或超基线立即失败。Hardcoded Design Color 覆盖 CSS/业务模块 TS/TSX 中的 `#hex` 与数字 `rgb()/rgba()/hsl()/hsla()` 字面量；CSS 命名颜色不在此脚本解析，需在评审/其他 UI 契约中拦截 |
-| 输出契约 | strict 与 integrity 失败均输出 `file:line [violation-type] content — Fix: recommendation`（integrity 找不到具体行时指向对应源文件第 1 行）；baseline 过期直接失败；`nonStandardSpacing` 按声明内容出现次数 ratchet，重复声明不能绕过 |
-| Contrast Check | `check:contrast` 覆盖 4 品牌 × Light/Dark 的 15 组组合（含半透明 soft 背景按 panel 合成后的实际文字/背景对比度） |
+| 输出契约                                                                 | strict 与 integrity 失败均输出 `file:line [violation-type] content — Fix: recommendation`（integrity 找不到具体行时指向对应源文件第 1 行）；baseline 过期直接失败；`nonStandardSpacing` 按声明内容出现次数 ratchet，重复声明不能绕过                                                                                                                       |
+| Contrast Check                                                           | `check:contrast` 覆盖 4 品牌 × Light/Dark 的 15 组组合（含半透明 soft 背景按 panel 合成后的实际文字/背景对比度），每组均为 hard blocking，失败即阻断 build/CI                                                                                                                                                                                              |
 
-- 立即失败（hard）组合：primary text/panel、primary text/app bg、secondary text/panel、brand action/panel、brand action/app bg、primary button fg/action bg 均达到 WCAG AA 4.5:1。
-- Advisory 例外（显式记录）：Light 主题 status success/warning 在 panel 上为 2.78:1 / 2.57:1（目标 3:1），status 文字在 soft 背景上 Light 为 2.29–3.16:1、Dark 部分为 3.68–4.44:1（目标 4.5:1）；这是迁移前已存在的配色对比度遗留，本次目录迁移不调整配色，记录在 `docs/architecture/ui-accessibility.md` 与 `token-legacy-inventory.md`，由独立可访问性任务在 2027-03-31 前完成语义色可访问性映射。
+- 全部 15 组组合为 hard 阻断：primary text/panel、primary text/app bg、secondary text/panel、brand action/panel、brand action/app bg、primary button fg/action bg、tertiary text/panel 与 status success/warning/error/info 的 panel（≥3:1）及 soft 背景文字（≥4.5:1）均须达到 WCAG AA，不存在 advisory 例外或豁免清单。
+- v0.26.1 已通过可访问语义色映射关闭 v0.26.0 继承的 36 条 status 色 advisory：Light 使用 `green-700` / `orange-700` / `red-700` / `info-700`，Dark 使用 `green-400` / `orange-500` / `red-400` / `info-400`；实测 Light panel 5.42–5.58:1、soft 4.76–4.87:1，Dark panel 6.04–6.75:1、soft 4.77–4.96:1。详见 `docs/architecture/ui-accessibility.md`。
 - 业务模块不得声明全局 `--ds-*` 语义 Token；`check:frontend-architecture` 同步阻断。
 - 历史 Token 基线清单：`docs/architecture/frontend-directory-governance/token-legacy-inventory.md`；每批清理减少后运行 `cd frontend && node ./scripts/check-design-tokens.mjs --write-baseline --expires-at YYYY-MM-DD` 并评审。
