@@ -31,7 +31,13 @@
       "command": "cd frontend && npm run check:frontend-architecture",
       "cwd": ".",
       "status": "passed",
-      "notes": "672 files checked, 305 TS/TSX modules scanned; canonical paths, no src/design-system, layer boundaries (with sanctioned Ops overlay registry seam), no canonical --ds-*/--p-* declarations outside core/theme, CSS import order verified."
+      "notes": "673 files checked, 306 TS/TSX modules scanned after adding semanticMode.ts (660+ files with 3 semantic files; final run post-Sonar-duplication refactor); canonical paths, no src/design-system, layer boundaries (with sanctioned Ops overlay registry seam), no canonical --ds-*/--p-* declarations outside core/theme, CSS import order verified."
+    },
+    {
+      "command": "cd frontend && npm run tokens:check (post-Sonar-duplication refactor)",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "semantic/semanticMode.ts extracted shared layout for light.ts/dark.ts to clear SonarCloud PR new-code duplication 7.9% > 3%; token names/order/values unchanged and generated CSS remains byte-identical; token unit tests 6/6 pass after refactor."
     },
     {
       "command": "cd frontend && npm run check:contrast",

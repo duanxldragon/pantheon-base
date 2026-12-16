@@ -52,10 +52,11 @@
 
 - [x] 后端测试：未改动后端；本次不涉及 Go 变更。
 - [x] 前端构建：`cd frontend && npm run build` 通过（prebuild 全部契约 + `tsc -b` + Vite 生产构建 exit 0）。
-- [x] 静态门禁：`tokens:check`、`check:design-tokens`（strict ratchet）、`check:frontend-architecture`（672 files / 305 TS/TSX）、`check:contrast`、`check:ui-contract`（337 files / 0 findings）、`check:shell-visual-contract`、`type-check`、`lint` 全部通过。
+- [x] 静态门禁：`tokens:check`、`check:design-tokens`（strict ratchet）、`check:frontend-architecture`（673 files / 306 TS/TSX after semanticMode refactor）、`check:contrast`、`check:ui-contract`（337 files / 0 findings）、`check:shell-visual-contract`、`type-check`、`lint` 全部通过。
 - [x] 单元/门禁回归：`npx vitest run tests/unit/core/theme/tokens.test.ts` 6/6；`npm run test:foundation-release` 126 pass / 3 skipped (Windows leaf-symlink) / 0 fail。
 - [x] Root 门禁：`check:structure`（5217 files / 0 findings）、`check:docs-frontmatter`（561 docs）、`check:ui-tokens`（exit 0）、`check:harness-encoding`（3895 files）/`inventory`/`docs`/`checker-wiring` 均通过。
 - [x] 新违规阻断验证：临时注入含硬编码色/旧 Token/非标准间距/模块 `--ds-*` 声明的探针文件，`check:design-tokens` 与 `check:frontend-architecture` 均 exit 1，并输出 `file:line [type] content — Fix:`；清理后恢复通过。新增覆盖：函数式 `rgb()/hsl()` 颜色字面量、重复非标准间距计数、`--expires-at` 校验及基线与架构门禁边界。
+- [x] SonarCloud PR 新代码重复率（7.9% > 3%，来自迁移后 light/dark 语义表结构重复）已通过 `semantic/semanticMode.ts` 共享布局重构消除，Token 值/顺序与生成 CSS 字节不变；推送后重新验证托管检查。
 - [x] Token 等价性：`tokens.generated.css` 除源路径注释外与 v0.25.0 相同；`utilities.css` 字节一致；`tokenSource.ts` 与旧 `tokens/index.ts` 字节一致；`core/theme/index.ts` 与旧 `design-system/index.ts` 字节一致。
 - [x] 渲染证据：`.harness/evidence/2026-12-16-base-frontend-directory-governance/visual/` 保存 32 张新截图（登录 4 品牌 × Light/Dark 1440×900；设计体系布局/Modal/Drawer/Workbench 多视口 Light/Dark）+ manifest（32 条记录，`overflowX=0`、0 page error、0 非网络 console error）及 16 张运营 fixture 截图（dashboard 部分失败隔离/重试、条件编辑器/步骤主题状态，`visual/fixtures/manifest.json` 索引）；既有 `theme-baseline.spec.ts` 快照因 2026-09-24 旧基线落后于 2026-10-26 登录 UI 变化而预存失败，未盲改快照，已记录在证据中。
 - [x] 补充说明：`check:contrast` 硬门禁 4 品牌 × Light/Dark 通过；Light status success/warning 等 36 条历史对比度 advisory 已显式记录于 `docs/architecture/ui-accessibility.md`（独立可访问性任务 2027-03-31 前修复，本次不借迁移改色）。

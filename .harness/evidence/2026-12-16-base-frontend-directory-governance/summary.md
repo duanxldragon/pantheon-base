@@ -17,6 +17,7 @@ Branch: `feat/frontend-directory-governance` (base main `cc1b1540`, v0.25.0)
 - Split the token barrel to satisfy the structure contract: `core/theme/tokens/index.ts` re-exports `./tokenSource.ts`; `tokenSource.ts` is byte-identical to the old `tokens/index.ts`.
 - Updated `core/theme/tokens/semantic/brands.ts` relative type import, `frontend/src/index.css` imports (`./core/theme/tokens/tokens.generated.css`, `./core/theme/utilities.css`), `generate-design-tokens.mjs`, `check-design-tokens.mjs`, `check-contrast.mjs`, `.prettierignore`, token unit test (`tests/unit/core/theme/tokens.test.ts`), Foundation release manifest/ownership (`frontend/src/core`, plus new shared ownership for `frontend/config/design-token-baseline.json` and `frontend/scripts/check-frontend-architecture.mjs`), structure contract whitelist and Foundation release test fixtures.
 - Regenerated `tokens.generated.css`; equality check proved generated CSS is identical to v0.25.0 after updating only the source-path comment, `utilities.css` is byte-identical, `tokenSource.ts` is identical to old `tokens/index.ts`, and `core/theme/index.ts` is unchanged from old `design-system/index.ts`. Token values/theme runtime/public component APIs are unchanged except the authorized `frontend/src/components/graph/graph-stage.css` canonical variable rename `--graph-stage-height`/`--graph-node-width` → `--ds-graph-stage-height`/`--ds-graph-node-width` (same computed defaults; explains legacy baseline delta 133/1572 → 131/1570).
+- Post-review SonarCloud new-code duplication failure (moved `semantic/light.ts` and `semantic/dark.ts` had identical structural token layout counted as 7.9% duplication) was resolved by extracting the shared section layout to `semantic/semanticMode.ts`; token names, order and values are unchanged and `tokens:check` proves generated CSS remains byte-identical.
 
 ## PR-2 Governance Gates & Docs
 
@@ -29,7 +30,7 @@ Branch: `feat/frontend-directory-governance` (base main `cc1b1540`, v0.25.0)
 
 ## Verification Results
 
-- `frontend npm run tokens:check`: PASS
+- `frontend npm run tokens:check`: PASS (post-refactor generated CSS still in sync/byte-identical)
 - `frontend npm run check:design-tokens` (strict ratchet): PASS
 - `frontend npm run check:frontend-architecture`: PASS — 672 files checked, 305 TS/TSX modules scanned
 - `frontend npm run check:contrast`: PASS — 4 themes × Light/Dark, hard AA pairs green, 36 documented advisory warnings
