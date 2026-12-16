@@ -12,11 +12,12 @@ Current Foundation tags use `pantheon-base-vX.Y.Z`, with display titles `Pantheo
 
 | Version | Release date | Release notes                                                                                      |
 | ------- | ------------ | -------------------------------------------------------------------------------------------------- |
-| v0.26.0 | 2026-12-16 | [RELEASE_NOTES_v0.26.0.md](./RELEASE_NOTES_v0.26.0.md)                                             |
+| v0.26.1 | 2026-12-17   | [RELEASE_NOTES_v0.26.1.md](./RELEASE_NOTES_v0.26.1.md)                                             |
+| v0.26.0 | 2026-12-16   | [RELEASE_NOTES_v0.26.0.md](./RELEASE_NOTES_v0.26.0.md)                                             |
 | v0.25.0 | 2026-12-16   | [RELEASE_NOTES_v0.25.0.md](./RELEASE_NOTES_v0.25.0.md)                                             |
 | v0.24.2 | 2026-12-15   | [RELEASE_NOTES_v0.24.2.md](./RELEASE_NOTES_v0.24.2.md)                                             |
 | v0.24.1 | 2026-12-15   | [RELEASE_NOTES_v0.24.1.md](./RELEASE_NOTES_v0.24.1.md)                                             |
-| v0.23.0 | 2026-12-14 | [RELEASE_NOTES_v0.23.0.md](./RELEASE_NOTES_v0.23.0.md)
+| v0.23.0 | 2026-12-14   | [RELEASE_NOTES_v0.23.0.md](./RELEASE_NOTES_v0.23.0.md)                                             |
 | v0.22.0 | 2026-12-11   | [RELEASE_NOTES_v0.22.0.md](./RELEASE_NOTES_v0.22.0.md)                                             |
 | v0.21.2 | 2026-12-09   | [RELEASE_NOTES_v0.21.2.md](./RELEASE_NOTES_v0.21.2.md)                                             |
 | v0.21.1 | 2026-12-08   | [RELEASE_NOTES_v0.21.1.md](./RELEASE_NOTES_v0.21.1.md)                                             |
