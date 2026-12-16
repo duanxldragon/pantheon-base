@@ -2,7 +2,7 @@
 
 Chinese version: [README.md](./README.md)
 
-Current facts: [status](../.harness/STATUS.md), [task index](../.harness/TASK_INDEX.md), [product VERSION](../VERSION) and [official Releases](https://github.com/duanxldragon/pantheon-base/releases/latest). `VERSION` currently reads `0.25.0`; release materials for `pantheon-base-v0.25.0` are prepared (pending Foundation Release Cut), and the latest published Foundation release is `pantheon-base-v0.24.2` (2026-12-15). Consumer adoption is defined by its foundation-release.lock.json. The November 13 publication/adoption checkpoint remains in the [original status snapshot](../.harness/archive/2026-11/STATUS-before-workflow-improvement-20261124.md); it is not a latest-version declaration.
+Current facts: [status](../.harness/STATUS.md), [task index](../.harness/TASK_INDEX.md), [product VERSION](../VERSION) and [official Releases](https://github.com/duanxldragon/pantheon-base/releases/latest). `VERSION` currently reads `0.25.0`; the latest published Foundation release is `pantheon-base-v0.25.0` (2026-12-16). Consumer adoption is defined by its foundation-release.lock.json. The November 13 publication/adoption checkpoint remains in the [original status snapshot](../.harness/archive/2026-11/STATUS-before-workflow-improvement-20261124.md); it is not a latest-version declaration.
 
 History is retained in the [monthly archive](../.harness/ARCHIVE.md). The [FULL audit](./reviews/PANTHEON_BASE_GLOBAL_AUDIT_2026-11-04_FULL.md) and [asset matrix](./reviews/PANTHEON_BASE_GLOBAL_AUDIT_2026-11-04_ASSETS.md) provide context; maintenance freeze, provider coverage and independent product acceptance remain separately scoped.
 

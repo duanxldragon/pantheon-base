@@ -3,7 +3,17 @@
   "taskId": "2026-12-16-base-v0250-release",
   "title": "Publish pantheon-base-v0.25.0 Design System 1.0 Foundation release and consume in pantheon-ops",
   "goal": "Publish the merged Design System 1.0 Phase 0-5 foundations and quality-gate fixes as the immutable pantheon-base-v0.25.0 Foundation release with four checksum-valid assets, Release Gate and SonarCloud zero evidence, and consume the official release in pantheon-ops while preserving uncommitted opsinit work.",
-  "status": "in-progress",
+  "status": "completed",
+  "closedAt": "2026-12-16",
+  "disposition": "completed",
+  "closeout": {
+    "date": "2026-12-16",
+    "outcome": "completed",
+    "disposition": "completed",
+    "basis": "pantheon-base-v0.25.0 published from commit 58caed654bd2c04b24809152a88f8cb75c333b96 with Release Gate Summary success, four checksum-valid assets, SonarCloud main Quality Gate OK and zero unresolved issues; pantheon-ops consumed the release via PR #271 with follow-up PR #272 restoring exact shared CSS/token bytes while preserving uncommitted opsinit/docs-design-system work.",
+    "supersededBy": [],
+    "authorizedBy": "maintainer instruction 2026-12-16: clear SonarCloud/CI failures, merge all changes to main with gates green, then publish Design System 1.0 Foundation release and consume in Ops"
+  },
   "priority": "P1",
   "deliveryTier": "L2",
   "primaryLayer": "platform",

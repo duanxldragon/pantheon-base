@@ -20,20 +20,20 @@ Independent findings-first review by a dedicated read-only reviewer subagent (`s
 ### Nits
 
 - `.harness/STATUS.md` v0.25.0 entry now includes the summary link matching older entries.
-- Release-note index rows use `2026-12-16` before publication; this follows the v0.24.2 prep convention and actual publication date is confirmed at cut/closeout.
+- Release-note index rows use `2026-12-16`; publication occurred on 2026-12-16 and is confirmed at closeout.
 
 ## Verified
 
 - Scope hygiene: uncommitted changes are limited to declared version/docs/evidence files; no Base source, tests, lockfiles or workflows modified. PR #571 (`e6990a2e`) and PR #572 (`835dfeb4`) are present in baseline history; #572 contains the TreeSelect smoke stabilization and shared-frontend ownership additions (`frontend/src/design-system`, `frontend/src/assets`, `check-contrast.mjs`, `check-design-tokens.mjs`, `generate-design-tokens.mjs`).
-- SemVer and truthful wording: `VERSION=0.25.0` is a minor bump for additive Design System primitives/tokens with no API/migration/permission/menu/audit/i18n contract changes; README/docs/STATUS consistently say v0.25.0 materials are prepared pending Foundation Release Cut and latest published remains `pantheon-base-v0.24.2`; `release/0.25` matches the version guide.
+- SemVer and truthful wording: `VERSION=0.25.0` is a minor bump for additive Design System primitives/tokens with no API/migration/permission/menu/audit/i18n contract changes; README/docs/STATUS were consistent pre-publication and have been updated post-publication to record `pantheon-base-v0.25.0` as published and consumed by `pantheon-ops` via PR #271; `release/0.25` matches the version guide.
 - Release content claims match repository state: Phase 0-5 docs/reports exist under `docs/design-system/`; 32 responsive screenshots are tracked under `docs/design-system/evidence/phase2/responsive/`; frontend scripts `tokens:generate`, `tokens:check`, `check:design-tokens` exist; Phase 6 is clearly deferred.
-- Pending publication/consumption is clearly marked pending in `summary.md` and `commands.json.knownGaps`; tag `pantheon-base-v0.25.0` does not exist yet.
+- Post-merge closure verified: Release Gate Summary run `49697749252` succeeded on `58caed65`, annotated tag `pantheon-base-v0.25.0` points to `58caed65`, Foundation Release Cut run `49700218667` published four checksum-valid assets, SonarCloud main revision `58caed65` reports Quality Gate `OK` / unresolved `0`, and `pantheon-ops` consumed the release via PR #271 with uncommitted `opsinit`/`docs/design-system` work preserved.
 - Independent read-only checks re-ran `check:task-packet`, `check:docs-frontmatter` (539 docs), `check:doc-inventory` (0 findings), `check:doc-links --strict` (0 findings), `check:encoding` (3849 files, 0 findings) and `git diff --check` clean, matching evidence.
 - No credentials, tokens or passwords found in added/modified release materials. Manifest/task packet/evidence linkage paths are consistent and release-note links resolve.
 
 ## Verdict
 
-Approved after resolution: release content, SemVer, truthful pre-publication wording and evidence claims are sound; the initial P2 closure items (TASK_INDEX summary link and post-review evidence checks) are resolved. No P0/P1 blockers. Baseline #572 main SonarCloud main reports Quality Gate OK and unresolved issues 0; final release commit Release Gate Summary, Foundation Release Cut and Ops consumption remain pending post-merge execution.
+Approved and closed out: release content, SemVer, truthful pre-publication wording and evidence claims were sound; the initial P2 closure items (TASK_INDEX summary link and post-review evidence checks) were resolved, Release Gate Summary and Foundation Release Cut succeeded with four verified assets and SonarCloud main zero issues, and `pantheon-ops` consumed the release via PR #271 with `opsinit`/`docs/design-system` work preserved. Remaining notes are limited to the documented pre-existing unrelated repository gaps and the deferred Phase 6 / upcoming Phase 7 work.
 
 ## Machine Readable
 
@@ -61,8 +61,8 @@ Approved after resolution: release content, SemVer, truthful pre-publication wor
     },
     {
       "severity": "Nit",
-      "status": "open",
-      "summary": "Release-note index date 2026-12-16 precedes publication; confirm actual publication date at cut/closeout"
+      "status": "resolved",
+      "summary": "Release-note index date 2026-12-16 confirmed at publication/closeout"
     }
   ],
   "linkage": {
