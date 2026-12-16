@@ -10,15 +10,15 @@ The project is not intended to be just a login shell plus CRUD scaffolding. Its 
 
 ## Version
 
-| Item                   | Value                                                                                                                                                                     |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Current version        | [`VERSION`](./VERSION) currently reads `0.26.0`; the latest published Foundation release is `pantheon-base-v0.25.0` (2026-12-16), with v0.26.0 release notes prepared for publication |
+| Item                   | Value                                                                                                                                                                                                             |
+| ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Current version        | [`VERSION`](./VERSION) currently reads `0.26.0`; the latest published Foundation release is `pantheon-base-v0.26.0` (2026-12-17, `0845e088`)                                                                      |
 | Release notes          | [docs/release-notes/README.md](./docs/release-notes/README.md) — per-version index (current release: [v0.26.0](./docs/release-notes/RELEASE_NOTES_v0.26.0.md)); full change log in [CHANGELOG.md](./CHANGELOG.md) |
-| Release line           | `release/0.26` (compatibility metadata; immutable tags and official assets are authoritative)                                                                             |
-| Shell/Harness baseline | Take it from [SHELL_VERSION.json](./SHELL_VERSION.json)                                                                                                                   |
-| Deployment guide       | [docs/DEPLOYMENT_GUIDE.md](./docs/DEPLOYMENT_GUIDE.md) (Go 1.26.11, MySQL 8, Redis 7, migrations + runtime seed, health checks, telemetry, backup/restore, and schema-aware rollback) |
+| Release line           | `release/0.26` (compatibility metadata; immutable tags and official assets are authoritative)                                                                                                                     |
+| Shell/Harness baseline | Take it from [SHELL_VERSION.json](./SHELL_VERSION.json)                                                                                                                                                           |
+| Deployment guide       | [docs/DEPLOYMENT_GUIDE.md](./docs/DEPLOYMENT_GUIDE.md) (Go 1.26.11, MySQL 8, Redis 7, migrations + runtime seed, health checks, telemetry, backup/restore, and schema-aware rollback)                             |
 
-This repository is the source of the Foundation. Consumers such as `pantheon-ops` pin an official source snapshot in `foundation-release.lock.json` and rebuild with `npm run rebuild:from-base`. The repository version, changes by version, and published releases are recorded in [`VERSION`](./VERSION), the [release notes index](./docs/release-notes/README.en.md), and [GitHub Releases](https://github.com/duanxldragon/pantheon-base/releases/latest), respectively. The latest published release, `pantheon-base-v0.25.0` (`58caed65`), was consumed by `pantheon-ops` via PR #271; `VERSION` now prepares `0.26.0` (frontend directory convergence and Design System governance), to be consumed and pinned by consumers after official publication.
+This repository is the source of the Foundation. Consumers such as `pantheon-ops` pin an official source snapshot in `foundation-release.lock.json` and rebuild with `npm run rebuild:from-base`. The repository version, changes by version, and published releases are recorded in [`VERSION`](./VERSION), the [release notes index](./docs/release-notes/README.en.md), and [GitHub Releases](https://github.com/duanxldragon/pantheon-base/releases/latest), respectively. The latest published release, `pantheon-base-v0.26.0` (`0845e088589d51a555055302480b9f8f1e220be8`), delivers the frontend directory convergence (`design-system` → `core/theme`) and strict token/architecture governance gates; `pantheon-ops` consumes it through the official `fetch:base-release` lock and clean overlay rebuild (PR #278).
 
 ## Project and Delivery Links
 
@@ -47,11 +47,11 @@ This repository is the source of the Foundation. Consumers such as `pantheon-ops
 
 ## Tech Stack
 
-| Layer       | Technology                                             |
-| ----------- | ------------------------------------------------------ |
-| Backend     | Go 1.26.11, Gin, GORM, Casbin, Redis Token, MySQL, Redis |
+| Layer       | Technology                                                                                                |
+| ----------- | --------------------------------------------------------------------------------------------------------- |
+| Backend     | Go 1.26.11, Gin, GORM, Casbin, Redis Token, MySQL, Redis                                                  |
 | Frontend    | React 19, TypeScript, Vite, Arco Design, Zustand, i18next, `@xyflow/react@13.1.0`, `@dagrejs/dagre@3.1.5` |
-| Engineering | Docker Compose, Playwright, GitHub Actions, SonarCloud, QA flow |
+| Engineering | Docker Compose, Playwright, GitHub Actions, SonarCloud, QA flow                                           |
 
 ## Repository Layout
 

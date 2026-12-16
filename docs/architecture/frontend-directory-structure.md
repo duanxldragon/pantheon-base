@@ -16,8 +16,9 @@ frontend/src/
 │   ├── theme/                 # 主题运行时 + Token 唯一权威
 │   │   ├── tokens/            # Primitive / Semantic / Component TS 源
 │   │   │   ├── primitive/
-│   │   │   ├── semantic/
+│   │   │   ├── semantic/      # light.ts / dark.ts 通过 semanticMode.ts 共享结构布局
 │   │   │   ├── component/
+│   │   │   ├── tokenSource.ts # 源汇总（index.ts 仅 barrel）
 │   │   │   ├── index.ts
 │   │   │   └── tokens.generated.css
 │   │   ├── theme.ts
