@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "taskId": "2026-12-16-base-frontend-directory-governance",
+  "repo": "pantheon-base",
+  "evidenceState": "exercised",
+  "runtimeSensitive": false,
+  "agent": {
+    "tool": "other",
+    "adapter": "windows"
+  },
+  "candidate": {
+    "workingTreeDirty": true,
+    "baseVersion": "pantheon-base-v0.25.0",
+    "baseCommit": "cc1b1540",
+    "branch": "feat/frontend-directory-governance"
+  },
+  "commands": [
+    {
+      "command": "cd frontend && npm run tokens:check",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "Generated core/theme/tokens/tokens.generated.css matches TS token source."
+    },
+    {
+      "command": "cd frontend && npm run check:design-tokens",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "Strict ratchet gate passed using frontend/config/design-token-baseline.json schema v2 (per-token total + per-file counts; expiry 2027-03-31 end-of-day UTC; legacy 131 names / 1570 refs; hardcoded color 3 CSS files / 27 hits incl. rgb/hsl literals; 1 module hit; 10 spacing entries counted by multiplicity)."
+    },
+    {
+      "command": "cd frontend && npm run check:frontend-architecture",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "673 files checked, 306 TS/TSX modules scanned after adding semanticMode.ts (660+ files with 3 semantic files; final run post-Sonar-duplication refactor); canonical paths, no src/design-system, layer boundaries (with sanctioned Ops overlay registry seam), no canonical --ds-*/--p-* declarations outside core/theme, CSS import order verified."
+    },
+    {
+      "command": "cd frontend && npm run tokens:check (post-Sonar-duplication refactor)",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "semantic/semanticMode.ts extracted shared layout for light.ts/dark.ts to clear SonarCloud PR new-code duplication 7.9% > 3%; token names/order/values unchanged and generated CSS remains byte-identical; token unit tests 6/6 pass after refactor."
+    },
+    {
+      "command": "cd frontend && npm run check:contrast",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "AA hard gates pass across 4 themes x Light/Dark; 15 pairs per theme incl. alpha-composited soft backgrounds; 36 documented advisory warnings recorded in docs/architecture/ui-accessibility.md."
+    },
+    {
+      "command": "cd frontend && npm run check:ui-contract && npm run check:shell-visual-contract",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "UI contract 0 findings across 337 files; shell visual contract passed."
+    },
+    {
+      "command": "cd frontend && npm run type-check && npm run lint",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "tsc -b and eslint pass."
+    },
+    {
+      "command": "cd frontend && npm run build",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "Prebuild contracts (tokens:check, strict check:design-tokens, check:frontend-architecture, check:contrast and existing checks) + tsc + Vite build pass; exit 0 (cached 909ms)."
+    },
+    {
+      "command": "cd frontend && npx vitest run tests/unit/core/theme/tokens.test.ts",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "1 file / 6 tests passed."
+    },
+    {
+      "command": "npm run test:foundation-release",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "126 pass / 3 skipped / 0 fail after fixture and manifest path/ownership updates (new shared paths frontend/config/design-token-baseline.json and frontend/scripts/check-frontend-architecture.mjs)."
+    },
+    {
+      "command": "npm run check:structure && npm run check:docs-frontmatter && npm run check:ui-tokens && npm run check:harness-encoding && npm run check:harness-inventory && npm run check:harness-docs && npm run check:checker-wiring",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "Structure 0 findings across 5221 tracked files; frontmatter 561 docs checked; UI tokens advisory-only exit 0; encoding 0 findings across 3895 files; inventory/docs links 0 findings; checker-wiring 32 checkers / 31 wired / 1 exception / 0 unwired."
+    },
+    {
+      "command": "cd frontend && negative gate probe (create temp CSS/TS with hardcoded color, legacy token, non-standard spacing, module --ds-* token; run both gates; remove temp files)",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "Expected-failure probes: check:design-tokens exited 1 with actionable findings for #hex and rgb() hardcoded colors, legacy token and non-standard spacing; third identical baseline spacing declaration also blocked by count-based ratchet; check:frontend-architecture exited 1 on module global --ds-* token and on a non-seam Core->business import while allowing core/router/businessOverlayComponentRegistry.ts seam; cleanup restored both gates to PASS."
+    },
+    {
+      "command": "node equality check: compare cc1b1540 design-system assets with new core/theme assets",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "tokens.generated.css equal after source-path comment update; utilities.css byte-identical; tokenSource.ts identical to old tokens/index.ts; core/theme/index.ts identical to old design-system/index.ts. Authorized graph-stage.css rename changed --graph-stage-height/--graph-node-width to --ds-graph-stage-height/--ds-graph-node-width (same computed defaults; legacy baseline delta 133/1572 -> 131/1570)."
+    },
+    {
+      "command": "cd frontend && npx playwright test -c playwright.visual.config.ts tests/visual/operational-dashboard.spec.ts tests/visual/operational-editor.spec.ts --reporter=line",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "4 passed; 16 fixture screenshots copied to evidence/visual/fixtures (light/dark desktop/mobile dashboard partial failure/retry and condition editor/steps)."
+    },
+    {
+      "command": "cd frontend && Playwright capture of login (4 themes x light/dark) and /__visual/design-system-layouts responsive variants (light/dark x 1440/1280/768/390, modal/drawer 1440/390, workbench)",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "16 capture groups passed; 32 screenshots + manifest.json saved under .harness/evidence/2026-12-16-base-frontend-directory-governance/visual/; all records resolved expected theme/mode, overflowX=0, 0 pageErrors, 0 non-network consoleErrors. Temporary capture spec deleted after run."
+    },
+    {
+      "command": "cd frontend && npx playwright test -c playwright.visual.config.ts tests/visual/theme-baseline.spec.ts --reporter=line",
+      "cwd": ".",
+      "status": "failed",
+      "notes": "Pre-existing stale visual baselines: 4/4 failed with ~3% pixel diff; committed snapshots are from 2026-09-24 while login copy/layout changed in c1b1d702 (2026-10-26). Not caused by token directory move (token assets identical); snapshots intentionally not updated."
+    },
+    {
+      "command": "PR CI + Release Gate + Foundation Release Cut for pantheon-base-v0.26.0",
+      "cwd": ".",
+      "status": "not-run",
+      "notes": "Pending PR creation/merge, Release Gate Summary on merge commit, tag and Foundation Release Cut workflow dispatch; tracked in release task 2026-12-16-base-v0260-release."
+    }
+  ],
+  "knownGaps": [
+    "Existing theme-baseline.spec.ts snapshots are stale from 2026-09-24 versus post-2026-10-26 login UI; fresh rendered evidence is captured instead of updating snapshots.",
+    "Status color contrast advisories (36) remain pre-existing exception with deadline 2027-03-31 (documented in docs/architecture/ui-accessibility.md).",
+    "Legacy token/hardcoded/spacing baseline (131 legacy token names / 1570 refs, 3 CSS files / 27 hardcoded-color hits, 1 module hit, 10 spacing entries) remains as recorded ratchet with deadline 2027-03-31."
+  ],
+  "linkage": {
+    "taskManifest": ".harness/tasks/2026-12-16-base-frontend-directory-governance/manifest.json",
+    "taskDoc": "docs/harness/tasks/2026-12-16-base-frontend-directory-governance.task.md",
+    "evidenceDir": ".harness/evidence/2026-12-16-base-frontend-directory-governance/",
+    "summaryFile": ".harness/evidence/2026-12-16-base-frontend-directory-governance/summary.md",
+    "reviewFile": ".harness/evidence/2026-12-16-base-frontend-directory-governance/review.md",
+    "changeRef": "none",
+    "planRefs": [
+      "docs/contracts/PLATFORM_CONTRACT.md",
+      "docs/architecture/frontend-directory-governance/migration-mapping.md"
+    ]
+  }
+}

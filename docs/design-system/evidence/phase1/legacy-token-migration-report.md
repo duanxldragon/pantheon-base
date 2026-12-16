@@ -14,7 +14,7 @@ task: P1-05
 
 ## 1. 变更内容
 
-- 新增三层 TS Token 源（`frontend/src/design-system/tokens/**`）并由 `frontend/scripts/generate-design-tokens.mjs` 生成 `tokens.generated.css`。
+- 新增三层 TS Token 源（`frontend/src/core/theme/tokens/**`）并由 `frontend/scripts/generate-design-tokens.mjs` 生成 `tokens.generated.css`。
 - `frontend/src/index.css` 顶部引入生成 CSS 与 `utilities.css`。
 - 将 89 个旧变量声明改写为对 canonical token 的别名（`--ds-*` / `--p-*`），覆盖：
   - 表面/边框/文本/品牌/状态/阴影/侧栏（主题与 Dark 块均统一指向语义 Token，由生成 CSS 按主题/Dark 解析）；

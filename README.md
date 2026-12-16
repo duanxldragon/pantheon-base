@@ -10,15 +10,15 @@ Pantheon Base 是一个面向企业后台的模块化单体底座，沉淀认证
 
 | 项                     | 值                                                                                                                                            |
 | ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| 当前版本               | 仓库根 [`VERSION`](./VERSION) 当前为 `0.25.0`；最新已发布正式发行为 `pantheon-base-v0.25.0`（2026-12-16） |
-| 发布说明               | [docs/release-notes/README.md](./docs/release-notes/README.md) — 逐版本索引（当前版本见 [v0.25.0](./docs/release-notes/RELEASE_NOTES_v0.25.0.md)）；变更全量记录见 [CHANGELOG.md](./CHANGELOG.md) |
-| Release line           | `release/0.25`（兼容性元数据，实际交付以不可变 tag 与官方资产为准）                                                                            |
+| 当前版本               | 仓库根 [`VERSION`](./VERSION) 当前为 `0.26.0`；最新已发布正式发行为 `pantheon-base-v0.25.0`（2026-12-16），v0.26.0 发布说明已准备待正式发行 |
+| 发布说明               | [docs/release-notes/README.md](./docs/release-notes/README.md) — 逐版本索引（当前版本见 [v0.26.0](./docs/release-notes/RELEASE_NOTES_v0.26.0.md)）；变更全量记录见 [CHANGELOG.md](./CHANGELOG.md) |
+| Release line           | `release/0.26`（兼容性元数据，实际交付以不可变 tag 与官方资产为准）                                                                            |
 | Shell/Harness 基线版本 | 以 [SHELL_VERSION.json](./SHELL_VERSION.json) 为准                                                                                            |
 | 部署文档               | [docs/DEPLOYMENT_GUIDE.md](./docs/DEPLOYMENT_GUIDE.md)（Go 1.26.11、MySQL 8、Redis 7、迁移 + runtime seed、健康检查、遥测、备份恢复与 schema-aware 回滚） |
 | **任务状态**           | [.harness/STATUS.md](./.harness/STATUS.md) — 当前任务状态总览                                                                                 |
 | **归档记录**           | [.harness/ARCHIVE.md](./.harness/ARCHIVE.md) — 已完成任务归档索引                                                                             |
 
-本仓库是 Foundation 的**唯一源码来源**。`pantheon-ops` 等消费者通过 `foundation-release.lock.json` 锁定正式源码快照，并用 `npm run rebuild:from-base` 重建。当前产品版本、逐版本变更和正式发行分别见 [`VERSION`](./VERSION)、[发布说明索引](./docs/release-notes/README.md)和 [GitHub Releases](https://github.com/duanxldragon/pantheon-base/releases/latest)。最新已发布正式发行 `pantheon-base-v0.25.0`（`58caed65`）已由 `pantheon-ops` 通过 PR #271 消费，具体消费版本以 `pantheon-ops` 的 `foundation-release.lock.json` 为准。
+本仓库是 Foundation 的**唯一源码来源**。`pantheon-ops` 等消费者通过 `foundation-release.lock.json` 锁定正式源码快照，并用 `npm run rebuild:from-base` 重建。当前产品版本、逐版本变更和正式发行分别见 [`VERSION`](./VERSION)、[发布说明索引](./docs/release-notes/README.md)和 [GitHub Releases](https://github.com/duanxldragon/pantheon-base/releases/latest)。最新已发布正式发行为 `pantheon-base-v0.25.0`（`58caed65`），由 `pantheon-ops` 通过 PR #271 消费；`VERSION` 已准备 `0.26.0`（前端目录收敛与 Design System 治理），正式发行后由消费方重建并更新 `foundation-release.lock.json`。
 
 ## 项目与交付入口
 

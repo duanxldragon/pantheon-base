@@ -6,6 +6,12 @@ Pantheon Base 方法追踪记录。方法论本体位于 `pantheon-harness`。
 
 ---
 
+## [pantheon-base-v0.26.0] — 2026-12-16
+
+- Converge frontend Design System directories: move design tokens, generated CSS, utilities and token barrel from `frontend/src/design-system` to `frontend/src/core/theme`, remove the legacy directory, and update imports/scripts/tests/foundation release manifest/structure contract without changing token values or theme runtime behavior.
+- Add strict governance gates: baseline-backed `check:design-tokens` ratchet (new legacy/hardcoded/non-standard findings fail with file:line/type/fix), `check:frontend-architecture` (canonical paths, layer boundaries, no global design-token declarations outside core theme), governance/architecture docs and AI development rules; both gates run in frontend prebuild.
+- Update Foundation release ownership to `frontend/src/core` and preserve Light/Dark and four brand theme semantics; consumers must rebuild and verify after consuming v0.26.0.
+
 ## [pantheon-base-v0.25.0] — 2026-12-16
 
 - Design System 1.0 foundation (Phases 0-5): add the TypeScript-sourced Primitive/Semantic/Component token system with canonical generated CSS (`frontend/src/design-system/`), Light/Dark, four brand themes and compact density; migrate legacy `index.css`/shared CSS variables with zero computed-value drift and add token sync/usage/contrast checks plus `docs/design-system/TOKEN_DICTIONARY.md` and Phase 1 evidence.

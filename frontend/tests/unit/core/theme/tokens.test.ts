@@ -10,7 +10,7 @@ import {
   requiredSemanticPaths,
   semanticDark,
   semanticLight,
-} from '../../../src/design-system/tokens/index.ts';
+} from '../../../../src/core/theme/tokens/index.ts';
 
 function hasPath(obj: unknown, dotted: string): boolean {
   return (
@@ -107,7 +107,7 @@ describe('design tokens (P1-01 ~ P1-04)', () => {
 
   it('generated CSS contains canonical variables for every layer', () => {
     const generated = fs.readFileSync(
-      path.resolve(process.cwd(), 'src/design-system/tokens/tokens.generated.css'),
+      path.resolve(process.cwd(), 'src/core/theme/tokens/tokens.generated.css'),
       'utf8',
     );
     for (const prefix of [

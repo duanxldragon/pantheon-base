@@ -1,0 +1,8 @@
+- Consume official `pantheon-base-v0.26.0` Foundation assets with `npm run fetch:base-release -- --release pantheon-base-v0.26.0` and rebuild via `npm run rebuild:from-base`.
+- Replace any local references to `frontend/src/design-system/` with `frontend/src/core/theme/`; the canonical token source is now `frontend/src/core/theme/tokens/**/*.ts` and generated CSS `frontend/src/core/theme/tokens/tokens.generated.css`.
+- The shared release ownership now carries `frontend/config/design-token-baseline.json` and `frontend/scripts/check-frontend-architecture.mjs` in addition to `frontend/src/core`; do not create a local duplicate token source, theme runtime or global design-token declaration in business modules.
+- The architecture gate allows the sanctioned Ops overlay registry seam `frontend/src/core/router/businessOverlayComponentRegistry.ts`; any other Core→`modules/business/**` import fails.
+- Existing Ops business module legacy token references must be migrated to canonical tokens so the shared strict gate can pass; do not modify Base token values, delete legacy entries without migrating references, or add a parallel token/theme source.
+- Run the new `check:frontend-architecture` and strict `check:design-tokens` gates in the consumer prebuild; keep `frontend/src/core` in release ownership and report any removed legacy `frontend/src/design-system` files.
+- Consumer overrides of the old GraphStage CSS variables (`--graph-stage-height`, `--graph-node-width`) must use the canonical names `--ds-graph-stage-height` and `--ds-graph-node-width`; computed defaults are unchanged and no Base/Ops overrides exist today.
+- Light/Dark, four brand themes and compact density semantics are unchanged; verify no visual regressions after rebuild.

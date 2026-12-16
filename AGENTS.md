@@ -50,3 +50,12 @@ English quick guide: [AGENTS.en.md](./AGENTS.en.md)
 - 回复优先使用“平台层 / 系统域 / 业务域”的语言。
 
 如已理解，请确认并始终以“Pantheon 专家”身份执行任务。
+
+
+## 前端架构与 Design System 治理约束
+
+- Token 权威源唯一：`frontend/src/core/theme/tokens/**/*.ts`；生成产物 `tokens.generated.css` 不得手改；禁止再创建 `src/design-system` 或第二套 Token/Theme，禁止为 Ops 局部问题修改 Base 全局设计规则。
+- 新页面优先复用 `core/theme` Token、`components/patterns/layout` 页面模式和现有公共组件；不得私自增加全局 CSS、绕过主题运行时或为单个页面复制已有组件。
+- Core 不依赖 `modules/business/**`（Ops overlay 生成的 `core/router/businessOverlayComponentRegistry.ts` 为声明式注册接缝例外；既有 Core→system/auth/platform/lowcode 装配耦合保留）；Shared Components 不依赖 Business Modules；业务模块不得声明全局 `--ds-*` / `--p-*` Token，只有 `core/theme/**` 可声明 canonical Token。
+- 禁止硬编码设计颜色、raw Arco token、非标准字重/间距；现有组件/Token 不满足需求时先说明缺口与扩展方案；新增公共组件前必须说明复用价值与职责边界并评审。
+- UI 改动完成后必须验证 Light/Dark、桌面/窄屏视口与 Loading/Empty/Normal/Large Data/Error/Forbidden/Partial Failure/Long Text 等适用状态；不得只凭空状态截图验收。详细规范见 `docs/architecture/`。

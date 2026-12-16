@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-16T15:01:00.000Z",
+  "sourceCommands": [
+    "cd frontend && npx playwright test -c playwright.visual.config.ts tests/visual/operational-dashboard.spec.ts tests/visual/operational-editor.spec.ts --reporter=line"
+  ],
+  "sourceSpecs": [
+    "frontend/tests/visual/operational-dashboard.spec.ts",
+    "frontend/tests/visual/operational-editor.spec.ts"
+  ],
+  "result": "4/4 Playwright tests passed",
+  "files": [
+    { "file": "conditions-dark-desktop.png", "spec": "operational-editor", "state": "condition editor / steps dark desktop" },
+    { "file": "conditions-dark-mobile.png", "spec": "operational-editor", "state": "condition editor dark mobile" },
+    { "file": "conditions-light-desktop.png", "spec": "operational-editor", "state": "condition editor / steps light desktop" },
+    { "file": "conditions-light-mobile.png", "spec": "operational-editor", "state": "condition editor light mobile" },
+    { "file": "dashboard-dark-desktop-retry-waiting.png", "spec": "operational-dashboard", "state": "partial failure isolation retry waiting dark desktop" },
+    { "file": "dashboard-dark-desktop.png", "spec": "operational-dashboard", "state": "partial failure isolation dark desktop" },
+    { "file": "dashboard-dark-mobile-retry-waiting.png", "spec": "operational-dashboard", "state": "partial failure isolation retry waiting dark mobile" },
+    { "file": "dashboard-dark-mobile.png", "spec": "operational-dashboard", "state": "partial failure isolation dark mobile" },
+    { "file": "dashboard-light-desktop-retry-waiting.png", "spec": "operational-dashboard", "state": "partial failure isolation retry waiting light desktop" },
+    { "file": "dashboard-light-desktop.png", "spec": "operational-dashboard", "state": "partial failure isolation light desktop" },
+    { "file": "dashboard-light-mobile-retry-waiting.png", "spec": "operational-dashboard", "state": "partial failure isolation retry waiting light mobile" },
+    { "file": "dashboard-light-mobile.png", "spec": "operational-dashboard", "state": "partial failure isolation light mobile" },
+    { "file": "steps-dark-desktop.png", "spec": "operational-editor", "state": "execution step rail dark desktop" },
+    { "file": "steps-dark-mobile.png", "spec": "operational-editor", "state": "execution step rail dark mobile" },
+    { "file": "steps-light-desktop.png", "spec": "operational-editor", "state": "execution step rail light desktop" },
+    { "file": "steps-light-mobile.png", "spec": "operational-editor", "state": "execution step rail light mobile" }
+  ]
+}
