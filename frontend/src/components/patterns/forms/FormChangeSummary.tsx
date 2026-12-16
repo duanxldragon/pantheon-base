@@ -46,9 +46,7 @@ const FormChangeSummary: React.FC<FormChangeSummaryProps> = ({
     >
       {heading}
       {items.length === 0 ? (
-        <div className="ds-change-summary__empty" role="status">
-          {emptyText ?? t('common.noData')}
-        </div>
+        <output className="ds-change-summary__empty">{emptyText ?? t('common.noData')}</output>
       ) : (
         <ul className="ds-change-summary__list">
           {items.map((item) => (

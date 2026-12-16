@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { Drawer, Modal, type DrawerProps } from '@arco-design/web-react';
 import { useTranslation } from 'react-i18next';
-import type { AppModalCloseConfirmProps } from './AppModal.shared';
+import { resolveNumericDialogWidth, type AppModalCloseConfirmProps } from './AppModal.shared';
 
 type AppDrawerSize = 'sm' | 'md' | 'lg' | 'xl' | 'detail';
 
@@ -36,12 +36,7 @@ const AppDrawer: React.FC<AppDrawerProps> = ({
 }) => {
   const { t } = useTranslation();
   const resolvedWidth = width ?? sizeWidthMap[size];
-  const numericWidth =
-    typeof resolvedWidth === 'number'
-      ? resolvedWidth
-      : /^\d+(\.\d+)?$/.test(String(resolvedWidth))
-        ? Number(resolvedWidth)
-        : null;
+  const numericWidth = resolveNumericDialogWidth(resolvedWidth);
   // P2-08: drawers become full-width on narrow screens instead of overflowing.
   const responsiveWidth = numericWidth !== null ? `min(100vw, ${numericWidth}px)` : resolvedWidth;
   const [confirmOpen, setConfirmOpen] = useState(false);

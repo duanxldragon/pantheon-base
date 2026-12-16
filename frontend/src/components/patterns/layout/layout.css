@@ -347,6 +347,7 @@
   background: transparent;
   border: 0;
   padding: 0;
+  margin: 0;
   position: relative;
 }
 
@@ -429,6 +430,14 @@ body[data-pantheon-workbench-open='true'] #root {
   flex-direction: column;
   min-width: 0;
   min-height: 0;
+  width: auto;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  color: inherit;
+  font: inherit;
   border: 1px solid var(--ds-border-strong);
   border-radius: var(--p-radius-xl);
   background: var(--ds-surface-base);
@@ -598,6 +607,8 @@ body[data-pantheon-workbench-open='true'] #root {
 
   .ds-fullscreen-workbench {
     inset: 0;
+    width: auto;
+    height: auto;
     border-radius: 0;
     border-left: 0;
     border-right: 0;

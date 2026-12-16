@@ -37,9 +37,7 @@ type EChartsRuntime = typeof import('echarts/core');
 let echartsRuntimePromise: Promise<EChartsRuntime> | null = null;
 
 async function loadEChartsRuntime(): Promise<EChartsRuntime> {
-  if (!echartsRuntimePromise) {
-    echartsRuntimePromise = import('./echartsRuntime').then((mod) => mod.getEChartsRuntime());
-  }
+  echartsRuntimePromise ??= import('./echartsRuntime').then((mod) => mod.getEChartsRuntime());
   try {
     return await echartsRuntimePromise;
   } catch (error) {

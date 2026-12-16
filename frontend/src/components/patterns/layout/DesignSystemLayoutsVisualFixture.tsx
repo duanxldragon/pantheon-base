@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import PageContainer from './PageContainer';
 import PageHeader from './PageHeader';
-import MasterDetailLayout from './MasterDetailLayout';
+import MasterDetailLayout, { type MasterDetailRenderArgs } from './MasterDetailLayout';
 import SplitWorkspace from './SplitWorkspace';
 import FullscreenWorkbench from './FullscreenWorkbench';
 import AppModal from '../modals/AppModal';
@@ -12,6 +12,24 @@ const SERVICES = [
   { id: 'svc-2', name: 'order-service', env: 'staging' },
   { id: 'svc-3', name: 'inventory-worker', env: 'prod' },
 ];
+
+function renderServiceMaster({ select, selectedKey }: MasterDetailRenderArgs) {
+  return (
+    <div style={{ display: 'grid', gap: 8 }}>
+      {SERVICES.map((service) => (
+        <button
+          key={service.id}
+          type="button"
+          className="ds-fullscreen-workbench__action"
+          aria-pressed={selectedKey === service.id}
+          onClick={() => select(service.id)}
+        >
+          {service.name} ({service.env})
+        </button>
+      ))}
+    </div>
+  );
+}
 
 /**
  * Dev-only responsive fixture for P2-08 visual evidence. Not exported from the
@@ -144,21 +162,7 @@ export default function DesignSystemLayoutsVisualFixture() {
         onSelectionChange={(key) => {
           if (key !== null) setSelected(String(key));
         }}
-        master={({ select, selectedKey }) => (
-          <div style={{ display: 'grid', gap: 8 }}>
-            {SERVICES.map((service) => (
-              <button
-                key={service.id}
-                type="button"
-                className="ds-fullscreen-workbench__action"
-                aria-pressed={selectedKey === service.id}
-                onClick={() => select(service.id)}
-              >
-                {service.name} ({service.env})
-              </button>
-            ))}
-          </div>
-        )}
+        master={renderServiceMaster}
         detail={
           <SplitWorkspace
             storageKey="ds-layout-fixture-split"

@@ -31,3 +31,9 @@ export function mergeDialogClassName(base: string, className?: string | string[]
   }
   return className ? `${base} ${className}` : base;
 }
+
+export function resolveNumericDialogWidth(value: number | string | undefined): number | null {
+  if (typeof value === 'number') return value;
+  if (/^\d+(\.\d+)?$/.test(String(value))) return Number(value);
+  return null;
+}
