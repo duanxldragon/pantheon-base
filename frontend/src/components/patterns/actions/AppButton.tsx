@@ -52,6 +52,7 @@ const AppButton: React.FC<AppButtonProps> = ({
     'app-button',
     `app-button--${variant}`,
     `app-button--${size}`,
+    loading ? 'app-button--loading' : '',
     iconOnly ? 'app-button--icon-only' : '',
     fullWidth ? 'app-button--full-width' : '',
     className,
