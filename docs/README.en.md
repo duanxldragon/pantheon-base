@@ -2,7 +2,7 @@
 
 Chinese version: [README.md](./README.md)
 
-Current facts: [status](../.harness/STATUS.md), [task index](../.harness/TASK_INDEX.md), [product VERSION](../VERSION) and [official Releases](https://github.com/duanxldragon/pantheon-base/releases/latest). `VERSION` currently reads `0.26.0`; the latest published Foundation release is `pantheon-base-v0.25.0` (2026-12-16), with v0.26.0 release notes prepared for publication. Consumer adoption is defined by its foundation-release.lock.json. The November 13 publication/adoption checkpoint remains in the [original status snapshot](../.harness/archive/2026-11/STATUS-before-workflow-improvement-20261124.md); it is not a latest-version declaration.
+Current facts: [status](../.harness/STATUS.md), [task index](../.harness/TASK_INDEX.md), [product VERSION](../VERSION) and [official Releases](https://github.com/duanxldragon/pantheon-base/releases/latest). `VERSION` currently reads `0.26.0`; the latest published Foundation release is `pantheon-base-v0.26.0` (2026-12-17, `0845e088`). Consumer adoption is defined by its foundation-release.lock.json. The November 13 publication/adoption checkpoint remains in the [original status snapshot](../.harness/archive/2026-11/STATUS-before-workflow-improvement-20261124.md); it is not a latest-version declaration.
 
 History is retained in the [monthly archive](../.harness/ARCHIVE.md). The [FULL audit](./reviews/PANTHEON_BASE_GLOBAL_AUDIT_2026-11-04_FULL.md) and [asset matrix](./reviews/PANTHEON_BASE_GLOBAL_AUDIT_2026-11-04_ASSETS.md) provide context; maintenance freeze, provider coverage and independent product acceptance remain separately scoped.
 
@@ -58,6 +58,7 @@ Start with [AGENTS](../AGENTS.md), [current status](../.harness/STATUS.md) and [
 
 ### Acceptance and delivery
 
+- Frontend directory convergence and Design System governance (Base v0.26.0 → Ops consumption) final reports: [final acceptance](./reports/frontend-directory-governance/final-acceptance-report.md) · [migration](./reports/frontend-directory-governance/migration-report.md) · [token audit](./reports/frontend-directory-governance/token-audit-report.md) · [theme compatibility](./reports/frontend-directory-governance/theme-compatibility-report.md) · [Base/Ops drift](./reports/frontend-directory-governance/base-ops-drift-report.md) · [real-data UI regression](./reports/frontend-directory-governance/visual-regression-report.md)
 - [Enterprise release readiness review (2026-10-07; current release decision, Chinese)](./reviews/ENTERPRISE_RELEASE_READINESS_REVIEW_2026-10-07.md)
 - [Release readiness remediation task packet (2026-10-07; Chinese)](./harness/tasks/2026-10-07-release-readiness-remediation.task.md) — machine-readable tasks are under `../.harness/tasks/2026-10-07-*/manifest.json`
 - [acceptances/ACCEPTANCE_CHECKLIST.md](./acceptances/ACCEPTANCE_CHECKLIST.md)

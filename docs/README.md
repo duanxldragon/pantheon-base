@@ -2,7 +2,7 @@
 
 English version: [README.en.md](./README.en.md)
 
-当前事实入口：[当前状态](../.harness/STATUS.md) · [任务索引](../.harness/TASK_INDEX.md) · [产品 VERSION](../VERSION) · [官方 Releases](https://github.com/duanxldragon/pantheon-base/releases/latest)。当前 `VERSION` 为 `0.26.0`；最新已发布正式发行为 `pantheon-base-v0.25.0`（2026-12-16），v0.26.0 发布说明已准备待发行。消费版本以业务仓库 foundation-release.lock.json 为准。11/13 的发行/消费说明保留在[原状态快照](../.harness/archive/2026-11/STATUS-before-workflow-improvement-20261124.md)，不作为最新版本声明。
+当前事实入口：[当前状态](../.harness/STATUS.md) · [任务索引](../.harness/TASK_INDEX.md) · [产品 VERSION](../VERSION) · [官方 Releases](https://github.com/duanxldragon/pantheon-base/releases/latest)。当前 `VERSION` 为 `0.26.0`；最新已发布正式发行为 `pantheon-base-v0.26.0`（2026-12-17，`0845e088`）。消费版本以业务仓库 foundation-release.lock.json 为准。11/13 的发行/消费说明保留在[原状态快照](../.harness/archive/2026-11/STATUS-before-workflow-improvement-20261124.md)，不作为最新版本声明。
 
 历史任务与执行证据见[月度归档](../.harness/ARCHIVE.md)；审计背景可查[完整审计](./reviews/PANTHEON_BASE_GLOBAL_AUDIT_2026-11-04_FULL.md)和[资产矩阵](./reviews/PANTHEON_BASE_GLOBAL_AUDIT_2026-11-04_ASSETS.md)。维护冻结、真实 provider、生产迁移和独立业务验收仍按当前状态保留。
 
@@ -89,6 +89,7 @@ Shared skills live in `../../pantheon-harness/skills/`; recommended shared skill
 - [租户菜单边界、登录审计归属与套餐差异化修复验收（2026-10-22）](./reviews/PANTHEON_BASE_TENANT_PLAN_AND_AUDIT_FIXES_2026-10-22.md)
 - [企业级最终验收评估报告（2026-10-07，被 2026-10-21 验收继任确认）](./reviews/ENTERPRISE_RELEASE_READINESS_REVIEW_2026-10-07.md)
 - 历史多模型评审转写（审计凭证，2026-09-10 基线评审与六模型交叉评审）：[20260910](./reviews/pantheon-base-review-20260910.md) · [ChatGPT](./reviews/pantheon-base-review-chatgpt.md) · [Claude](./reviews/pantheon-base-review-claude.md) · [DeepSeek](./reviews/pantheon-base-review-deepseek.md) · [GLM](./reviews/pantheon-base-review-glm.md) · [Grok](./reviews/pantheon-base-review-grok.md) · [Kimi](./reviews/pantheon-base-review-kimi.md)
+- 前端目录收敛与 Design System 治理（Base v0.26.0 → Ops 消费）最终交付报告：[总验收](./reports/frontend-directory-governance/final-acceptance-report.md) · [迁移报告](./reports/frontend-directory-governance/migration-report.md) · [Token 审计](./reports/frontend-directory-governance/token-audit-report.md) · [主题兼容性](./reports/frontend-directory-governance/theme-compatibility-report.md) · [Base/Ops 漂移](./reports/frontend-directory-governance/base-ops-drift-report.md) · [真实数据 UI 回归](./reports/frontend-directory-governance/visual-regression-report.md)
 - 最终验收整改任务包（2026-10-07，已归档）：`harness/tasks/2026-10-07-release-readiness-remediation.task.md` — 可执行任务清单位于 `../.harness/tasks/2026-10-07-*/manifest.json`
 - [设计与实现验收清单](./acceptances/ACCEPTANCE_CHECKLIST.md)
 - [Pantheon Base Agent 执行清单](./acceptances/AGENT_EXECUTION_CHECKLIST.md)

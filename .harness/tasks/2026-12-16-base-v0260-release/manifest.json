@@ -3,7 +3,7 @@
   "taskId": "2026-12-16-base-v0260-release",
   "title": "Publish pantheon-base-v0.26.0 frontend directory convergence and Design System governance release",
   "goal": "Publish the merged frontend directory convergence and Design System governance changes as immutable pantheon-base-v0.26.0 Foundation release with Release Gate Summary success, SonarCloud main zero issues, four checksum-valid assets and truthful release metadata; track downstream Ops consumption and governance PRs separately.",
-  "status": "in-progress",
+  "status": "completed",
   "priority": "P1",
   "deliveryTier": "L2",
   "primaryLayer": "platform",

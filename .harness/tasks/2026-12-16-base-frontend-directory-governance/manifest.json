@@ -3,7 +3,7 @@
   "taskId": "2026-12-16-base-frontend-directory-governance",
   "title": "Frontend directory convergence and Design System governance (Base PR-0/1/2)",
   "goal": "Execute the Base side of the Pantheon frontend directory convergence task: audit and mapping (PR-0), migrate design tokens/utilities to core/theme and remove src/design-system (PR-1), add strict token/architecture governance gates and AI rules (PR-2), then prepare v0.26.0 release.",
-  "status": "in-progress",
+  "status": "completed",
   "priority": "P1",
   "deliveryTier": "L2",
   "primaryLayer": "platform",

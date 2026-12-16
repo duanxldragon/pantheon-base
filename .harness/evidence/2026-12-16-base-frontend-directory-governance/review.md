@@ -16,6 +16,10 @@ Independent read-only review by a dedicated reviewer subagent (`ses_d809c3d7cffe
 4. **Architecture gate coverage/doc boundary clarity.** Resolved: gate scans `frontend/config`, root `package.json`, and frontend/root config files; normalizes backslash/`@` paths; verifies tokens→utilities import order; only `src/core/theme/**` may declare canonical `--ds-*`/`--p-*` tokens; allows only the sanctioned Ops overlay seam `core/router/businessOverlayComponentRegistry.ts`; docs state inherited Core→system/auth/platform/lowcode assembly coupling as an explicit exception.
 5. **Bilingual/fixture documentation nits.** Resolved: `AGENTS.en.md` got the governance pointer; `visual/fixtures/manifest.json` indexes all 16 fixture PNGs; `compareTokenMap` safely handles legacy numeric baseline entries without per-file false excess.
 
+### Post-Review SonarCloud Refactor
+
+- PR #576 SonarCloud initially failed on PR new-code duplication 7.9% > 3% because moved `semantic/light.ts` and `semantic/dark.ts` shared the same structural layout. Resolved before merge by extracting the shared section layout to `frontend/src/core/theme/tokens/semantic/semanticMode.ts`; Light/Dark values, key order and generated CSS stayed byte-identical (`tokens:check`/type-check/lint/6 token tests/build passed), and reviewer re-check confirmed runtime objects equal to `cc1b1540` with duplication 0.0%. Non-blocking P3 note: helper widens leaf literal types to `string`; no in-repo caller depends on narrower literal types, so left as documented.
+
 ### Nits
 
 - Initial mid-review fixes (U+000C form-feed characters in release notes/notes, `consumer-impact.md` wrong `frontend/index.css` path, extra blank line in `VERSION`, 560→561 docs count) were corrected during review; final re-check confirmed no control chars, clean `git diff --check`, and exact current counts.
@@ -65,6 +69,11 @@ Approved. All P0/P1/P2 findings from the initial review were fixed and verified 
       "severity": "P2",
       "status": "resolved",
       "summary": "AGENTS.en.md governance pointer and visual/fixtures/manifest.json added; compareTokenMap numeric baseline fallback hardened"
+    },
+    {
+      "severity": "P2",
+      "status": "resolved",
+      "summary": "SonarCloud PR new-code duplication 7.9% from moved light/dark semantic tables resolved via shared semanticMode.ts layout; generated CSS and value/key order byte-identical; reviewer re-check approved"
     },
     {
       "severity": "Nit",
