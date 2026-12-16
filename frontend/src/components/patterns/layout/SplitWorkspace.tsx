@@ -99,6 +99,9 @@ const WorkspaceSplitter: React.FC<WorkspaceSplitterProps> = ({
   useEffect(() => {
     const element = handleRef.current;
     if (!element) return undefined;
+    // A focusable ARIA separator is an interactive resizer; apply tabIndex
+    // after mount so the native <hr> remains keyboard accessible.
+    element.tabIndex = 0;
     const handlePointerDown = (event: globalThis.PointerEvent) => {
       pointerResizeRef.current(side, event);
     };
@@ -122,7 +125,6 @@ const WorkspaceSplitter: React.FC<WorkspaceSplitterProps> = ({
       aria-valuemin={minWidth}
       aria-valuemax={maxWidth}
       aria-valuenow={Math.round(width)}
-      tabIndex={0}
     />
   );
 };
