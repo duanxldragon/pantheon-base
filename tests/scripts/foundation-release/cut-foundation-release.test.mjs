@@ -57,6 +57,14 @@ test('cut-foundation-release creates both release metadata and dist bundle outpu
     fs.writeFileSync(path.join(root, 'frontend', 'src', 'App.tsx'), 'export const App = 1;\n', 'utf8');
     fs.writeFileSync(path.join(root, 'frontend', 'src', 'main.tsx'), 'export const main = 1;\n', 'utf8');
     fs.writeFileSync(path.join(root, 'frontend', 'src', 'vite-env.d.ts'), '/// <reference types="vite/client" />\n', 'utf8');
+    fs.mkdirSync(path.join(root, 'frontend', 'src', 'assets'), { recursive: true });
+    fs.writeFileSync(path.join(root, 'frontend', 'src', 'assets', 'list-page.css'), '.list {}\n', 'utf8');
+    fs.mkdirSync(path.join(root, 'frontend', 'src', 'design-system', 'tokens'), { recursive: true });
+    fs.writeFileSync(
+      path.join(root, 'frontend', 'src', 'design-system', 'tokens', 'tokens.generated.css'),
+      ':root { --p-space-4: 16px; }\n',
+      'utf8',
+    );
     fs.writeFileSync(path.join(root, 'frontend', 'src', 'api', 'request.ts'), 'export const request = 1;\n', 'utf8');
     fs.writeFileSync(path.join(root, 'frontend', 'src', 'api', 'file.ts'), 'export const file = 1;\n', 'utf8');
     fs.writeFileSync(path.join(root, 'frontend', 'src', 'api', 'requestErrorUtils.ts'), 'export const errors = 1;\n', 'utf8');
@@ -101,9 +109,12 @@ test('cut-foundation-release creates both release metadata and dist bundle outpu
       'frontend/playwright.master-detail.config.ts',
       'frontend/scripts/cleanup-generated-modules.mjs',
       'frontend/scripts/cleanup-smoke-fixtures.mjs',
+      'frontend/scripts/check-contrast.mjs',
+      'frontend/scripts/check-design-tokens.mjs',
       'frontend/scripts/check-menu-contract.mjs',
       'frontend/scripts/check-smoke-web-base.mjs',
       'frontend/scripts/database-import-qa-setup.mjs',
+      'frontend/scripts/generate-design-tokens.mjs',
       'frontend/scripts/go-module.test.mjs',
       'frontend/scripts/lib/auth-cookie-session.mjs',
       'frontend/scripts/lib/cleanup-fixture-cache.mjs',
