@@ -30,17 +30,20 @@
 - `git diff --check` 无空白问题。
 - 既有独立差异：`npm run check:harness-review` 全量检查仍因 `.harness/evidence/2026-12-14-base-graphstage/review.md` 缺少 Machine Readable JSON block 失败（本任务 review strict 通过，未越界修改）；`check-method-consumption` 因 sibling `pantheon-harness` HEAD 与 receipt `sourceCommit` pin 不一致失败，未自动刷新。
 
-## 远程发布与 Ops 消费
+## 发布后收口（2026-12-16）
 
-- 发布流程：本 PR 合并 → 目标 commit `Release Gate Summary` 成功 → 创建 annotated tag `pantheon-base-v0.25.0` → 触发 Foundation Release Cut workflow（`dry_run=false`）→ 核对 4 个校验资产、tag commit、GitHub Release body 与 SonarCloud main `Quality Gate OK` / unresolved issue = 0。
-- Foundation Release Cut 输入固定为：`release_version=pantheon-base-v0.25.0`、`release_line=release/0.25`、`notes_dir=.harness/evidence/2026-12-16-base-v0250-release/notes`、`base_commit=<合并后的 main 完整 SHA>`、`dry_run=false`。
-- 四个官方资产：`foundation-release-pantheon-base-v0.25.0.tgz`、`foundation-release-pantheon-base-v0.25.0.tgz.sha256`、`repo.tar`、`repo.tar.sha256`。
-- Ops 消费：`pantheon-ops` 通过 `fetch:base-release -- --release pantheon-base-v0.25.0` 锁定官方资产，重建 overlay，更新 `foundation-release.lock.json`、`VERSION` 与继承锚点，并通过 shared drift / overlay / 继承 / 前端检查及共享页面渲染抽查；`opsinit` 未提交工作保持原位且不纳入提交。
-- 发布后由后续文档收口 PR 将 README/STATUS 中的“发布材料已准备”更新为“已发布/已消费”，并记录远程结果、资产校验值与 Ops 消费证据。
+- 发布 PR #573 合并为 `58caed654bd2c04b24809152a88f8cb75c333b96`；该 commit 的 `Release Gate Summary`（run `49697749252`）成功，Full Smoke / CI / Quality / Security 与 `SonarCloud Gate` 全绿。
+- annotated tag `pantheon-base-v0.25.0`（tag object `e7808573c060db25377c7009809ce414b4017456`）已推送并指向 `58caed65`。
+- `Foundation Release Cut`（run `49700218667`）成功发布 GitHub Release `https://github.com/duanxldragon/pantheon-base/releases/tag/pantheon-base-v0.25.0`，含 `Release Notes` / `Upgrade Notes` / `Consumer Impact` 正文与 4 个校验资产：
+  - `foundation-release-pantheon-base-v0.25.0.tgz`：SHA-256 `6b25c7b577845d0cf43aa6f43201ea2219f2870dc2689718f2cf9c0e9de7fefc`
+  - `foundation-release-pantheon-base-v0.25.0.tgz.sha256`
+  - `repo.tar`：SHA-256 `9f868bac2eaa0793e7c363d89ce5dc6f5d15c4a1a2cdb6ac8e8a29fa389a5efd`
+  - `repo.tar.sha256`
+- SonarCloud main 分析 revision `58caed654bd2c04b24809152a88f8cb75c333b96`（analysis `5ddabac5-8c72-45f8-81b8-d0fb1ec758d8`）：Quality Gate `OK`，未解决问题 `0`。
+- `pantheon-ops` 已通过 PR #271 消费官方 v0.25.0：锁定 `58caed65`、重建 5186 文件、`VERSION=0.25.0`、共享漂移 `955 / 945 identical / 10 allowlisted drift / 36 migrations verified`、overlay 54 路径、overlay 测试 61/61、inheritance contract、前端 type-check/lint/build、完整 CGO race 与 76 文件 532 单测全部通过；`opsinit` / `docs/design-system/` 未提交工作经暂存备份后恢复原位且未纳入消费提交。PR #271 合并后提交钩子曾重排 3 个共享 CSS/Token 文件，后续 PR #272 恢复官方快照逐字节内容并复验 live shared drift `955/945/10`。
+- README / docs README / STATUS 已更新为“v0.25.0 已发布并由 pantheon-ops 消费”。
 
 ## 剩余 gap
 
-- Foundation Release Cut 发布与 pantheon-ops 消费待本 PR 合并及远程门禁通过后执行。
-- 维护者最终验收（Human Gate）待确认。
 - Phase 6（Figma/Pencil）保持 DEFERRED；Phase 7 Ops 页面整改在正式消费 v0.25.0 后开始。
-- 既有独立差异：`check-method-consumption` 的 `sourceCommit` pin 与 sibling `pantheon-harness` HEAD 不一致，本轮不修改 receipt/pin。
+- 既有独立差异：`check-method-consumption` 的 `sourceCommit` pin 与 sibling `pantheon-harness` HEAD 不一致，本轮不修改 receipt/pin；`.harness/evidence/2026-12-14-base-graphstage/review.md` 缺少 Machine Readable JSON block 的既有 `check:harness-review` finding 未在本次范围修改。

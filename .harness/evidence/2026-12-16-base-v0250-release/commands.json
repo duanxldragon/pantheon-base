@@ -101,7 +101,49 @@
       "command": "SonarCloud API project_status / issues/search (main)",
       "cwd": ".",
       "status": "passed",
-      "notes": "main commit 835dfeb4 Quality Gate OK and unresolved issues total 0"
+      "notes": "main commit 835dfeb4 Quality Gate OK and unresolved issues total 0; final release commit 58caed65 later verified 0 unresolved issues"
+    },
+    {
+      "command": "gh pr view 573 / release PR #573 merged as main commit 58caed654bd2c04b24809152a88f8cb75c333b96",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "Release-preparation PR #573 merged as main commit 58caed654bd2c04b24809152a88f8cb75c333b96; all PR checks passed before merge."
+    },
+    {
+      "command": "gh run view 49697749252 --json status,conclusion",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "Release Gate workflow on main commit 58caed65 succeeded (Candidate Checks, SonarCloud Gate, Release Gate Summary all success); Full Smoke completed success."
+    },
+    {
+      "command": "git tag -a pantheon-base-v0.25.0 58caed654bd2c04b24809152a88f8cb75c333b96 && git push origin refs/tags/pantheon-base-v0.25.0",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "Annotated tag object e7808573c060db25377c7009809ce414b4017456 resolves to target commit 58caed65 on the remote."
+    },
+    {
+      "command": "gh workflow run foundation-release-cut.yml --repo duanxldragon/pantheon-base --ref main -f release_version=pantheon-base-v0.25.0 -f release_line=release/0.25 -f notes_dir=.harness/evidence/2026-12-16-base-v0250-release/notes -f base_commit=58caed654bd2c04b24809152a88f8cb75c333b96 -f dry_run=false",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "Run 49700218667 succeeded and published GitHub Release https://github.com/duanxldragon/pantheon-base/releases/tag/pantheon-base-v0.25.0 with Release Notes/Upgrade Notes/Consumer Impact body sections."
+    },
+    {
+      "command": "gh release view pantheon-base-v0.25.0 --repo duanxldragon/pantheon-base --json assets",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "Four uploaded assets verified: bundle sha256 6b25c7b577845d0cf43aa6f43201ea2219f2870dc2689718f2cf9c0e9de7fefc, repo.tar sha256 9f868bac2eaa0793e7c363d89ce5dc6f5d15c4a1a2cdb6ac8e8a29fa389a5efd; sidecars present; tag target commit 58caed65."
+    },
+    {
+      "command": "SonarCloud API project_status / issues/search / project_analyses (final release commit)",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "Main analysis revision 58caed654bd2c04b24809152a88f8cb75c333b96 (analysis 5ddabac5-8c72-45f8-81b8-d0fb1ec758d8) reports Quality Gate OK and unresolved issues total 0."
+    },
+    {
+      "command": "pantheon-ops consumption PR #271 / follow-up PR #272 verification",
+      "cwd": "../pantheon-ops",
+      "status": "passed",
+      "notes": "Ops locked official v0.25.0 bundle/repo checksums at 58caed65, rebuilt 5186 files, passed shared drift 955/945/10, overlay 54 paths, overlay tests 61/61, inheritance contract, frontend type-check/lint/build, full CGO race and unit tests 76 files/532 tests; PR #272 restored exact shared CSS/token bytes after commit-hook formatting and live drift re-verified 955/945/10; opsinit/docs-design-system WIP restored unchanged. Details: ../pantheon-ops/.harness/evidence/2026-12-16-ops-v0250-foundation-consumption/."
     }
   ],
   "linkage": {
@@ -117,9 +159,7 @@
     ]
   },
   "knownGaps": [
-    "Release Gate Summary on final release commit and Foundation Release Cut publication are pending after release-prep PR merge.",
-    "pantheon-ops consumption of official v0.25.0 assets is pending after publication.",
-    "Maintainer final acceptance (Human Gate) pending.",
-    "check-method-consumption sourceCommit pin mismatch is a pre-existing independent gap; receipt/pin not modified."
+    "check-method-consumption sourceCommit pin mismatch is a pre-existing independent gap; receipt/pin not modified.",
+    "Pre-existing unrelated .harness/evidence/2026-12-14-base-graphstage/review.md lacks Machine Readable JSON block; not modified."
   ]
 }

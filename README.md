@@ -10,7 +10,7 @@ Pantheon Base 是一个面向企业后台的模块化单体底座，沉淀认证
 
 | 项                     | 值                                                                                                                                            |
 | ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| 当前版本               | 仓库根 [`VERSION`](./VERSION) 当前为 `0.25.0`（v0.25.0 发布材料已准备，待 Foundation Release Cut）；最新已发布正式发行为 `pantheon-base-v0.24.2`（2026-12-15） |
+| 当前版本               | 仓库根 [`VERSION`](./VERSION) 当前为 `0.25.0`；最新已发布正式发行为 `pantheon-base-v0.25.0`（2026-12-16） |
 | 发布说明               | [docs/release-notes/README.md](./docs/release-notes/README.md) — 逐版本索引（当前版本见 [v0.25.0](./docs/release-notes/RELEASE_NOTES_v0.25.0.md)）；变更全量记录见 [CHANGELOG.md](./CHANGELOG.md) |
 | Release line           | `release/0.25`（兼容性元数据，实际交付以不可变 tag 与官方资产为准）                                                                            |
 | Shell/Harness 基线版本 | 以 [SHELL_VERSION.json](./SHELL_VERSION.json) 为准                                                                                            |
@@ -18,7 +18,7 @@ Pantheon Base 是一个面向企业后台的模块化单体底座，沉淀认证
 | **任务状态**           | [.harness/STATUS.md](./.harness/STATUS.md) — 当前任务状态总览                                                                                 |
 | **归档记录**           | [.harness/ARCHIVE.md](./.harness/ARCHIVE.md) — 已完成任务归档索引                                                                             |
 
-本仓库是 Foundation 的**唯一源码来源**。`pantheon-ops` 等消费者通过 `foundation-release.lock.json` 锁定正式源码快照，并用 `npm run rebuild:from-base` 重建。当前产品版本、逐版本变更和正式发行分别见 [`VERSION`](./VERSION)、[发布说明索引](./docs/release-notes/README.md)和 [GitHub Releases](https://github.com/duanxldragon/pantheon-base/releases/latest)。最新已发布正式发行 `pantheon-base-v0.24.2`（`3f78ec03`）已由 `pantheon-ops` 通过 PR #270 消费；`pantheon-base-v0.25.0` 发布材料已准备（待 Foundation Release Cut），具体消费版本以 `pantheon-ops` 的 `foundation-release.lock.json` 为准。
+本仓库是 Foundation 的**唯一源码来源**。`pantheon-ops` 等消费者通过 `foundation-release.lock.json` 锁定正式源码快照，并用 `npm run rebuild:from-base` 重建。当前产品版本、逐版本变更和正式发行分别见 [`VERSION`](./VERSION)、[发布说明索引](./docs/release-notes/README.md)和 [GitHub Releases](https://github.com/duanxldragon/pantheon-base/releases/latest)。最新已发布正式发行 `pantheon-base-v0.25.0`（`58caed65`）已由 `pantheon-ops` 通过 PR #271 消费，具体消费版本以 `pantheon-ops` 的 `foundation-release.lock.json` 为准。
 
 ## 项目与交付入口
 
