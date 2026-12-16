@@ -153,7 +153,7 @@ test.describe('system secondary route interaction states', () => {
         await saveButton.click({ noWaitAfter: true });
 
         await expect.poll(() => intercepted).toBeTruthy();
-        await expect(saveButton).toHaveClass(/arco-btn-loading/);
+        await expect(saveButton).toHaveAttribute('aria-busy', 'true');
         await expect(page.locator('.submit-bar')).toBeVisible();
         await expectNoViewportOverflow(page);
         await page.screenshot({
@@ -165,7 +165,7 @@ test.describe('system secondary route interaction states', () => {
         });
 
         submitGate.resolve();
-        await expect(saveButton).not.toHaveClass(/arco-btn-loading/);
+        await expect(saveButton).not.toHaveAttribute('aria-busy', 'true');
         await expect(nicknameInput).toHaveValue(nextNickname);
       } finally {
         await page.unroute(/\/api\/v1\/system\/profile$/);
@@ -276,7 +276,7 @@ test.describe('system secondary route interaction states', () => {
         await saveButton.click({ noWaitAfter: true });
 
         await expect.poll(() => intercepted).toBeTruthy();
-        await expect(saveButton).toHaveClass(/arco-btn-loading/);
+        await expect(saveButton).toHaveAttribute('aria-busy', 'true');
         await expect(page.locator('.submit-bar')).toBeVisible();
         await expect(refreshButton).toBeVisible();
         await expectNoViewportOverflow(page);
@@ -289,7 +289,7 @@ test.describe('system secondary route interaction states', () => {
         });
 
         submitGate.resolve();
-        await expect(saveButton).not.toHaveClass(/arco-btn-loading/);
+        await expect(saveButton).not.toHaveAttribute('aria-busy', 'true');
       } finally {
         await page.unroute(/\/api\/v1\/system\/setting\/group\/security$/);
       }

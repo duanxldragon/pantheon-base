@@ -506,7 +506,7 @@ test.describe('system form state matrix', () => {
       await submit.click({ noWaitAfter: true });
 
       await expect.poll(() => intercepted).toBeTruthy();
-      await expect(submit).toHaveClass(/arco-btn-loading/);
+      await expect(submit).toHaveAttribute('aria-busy', 'true');
 
       gate.resolve();
       if (matrixCase.key === 'setting-security-update') {
