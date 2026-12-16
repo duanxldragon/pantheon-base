@@ -120,8 +120,8 @@ platform
 - [x] Contract anchors read
 - [x] Implementation complete
 - [x] Verification run or exception recorded
-- [ ] Evidence saved or summarized
-- [ ] Review completed
-- [ ] STATUS/TASK_INDEX refreshed
-- [ ] v0.26.1 tag and four official assets published
-- [ ] Final reports/README closure updated with publication facts and Ops consumption
+- [x] Evidence saved or summarized
+- [x] Review completed
+- [x] STATUS/TASK_INDEX refreshed
+- [x] v0.26.1 tag and four official assets published
+- [x] Final reports/README closure updated with publication facts and Ops consumption

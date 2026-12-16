@@ -59,3 +59,7 @@ task: 2026-12-16-base-v0260-release
 
 - Base CI `Frontend Contract` 运行结构契约、严格 Token 与架构门禁；Ops `quality.yml` 增加 `check:shared-design-contract` 步骤并保留 overlay/shared-drift/继承契约与 CGO `-race` 门禁。
 - 后续版本仍通过官方 Foundation release + `rebuild:from-base` 同步；如新增 Ops overlay 文件，必须登记 `business-overlay.json` 与 allowlist 说明，禁止直接修改 Base 共享所有权文件。
+
+## 5. v0.26.1 例外关闭与继承更新（2026-12-17）
+
+本报告保留 v0.26.0 历史验收时点；其后 `pantheon-base-v0.26.1` 已发布并由 Ops 任务 `2026-12-17-ops-v0261-exception-closure-and-consume`（PR #280 合并为 `f9d7bc0eea9b1f1273e774bd598cf6893fd2fe68`） 消费：Base commit `bb295111d4b20337fbd1b4d4376b6f95978bb8a8`（annotated tag object `cb225c293ec768419810f5799e33a26489107feb`），bundle SHA-256 `8d9184e297269bdd08ab19659f73b52f0477132ec150a353dc4eb2f7046a219a`，`repo.tar` SHA-256 `57445ed1f6f2f1ef459179a508b437ffcb011a71e42f741ccf58820d4b6538cb`；Ops `VERSION=0.26.1`、`foundation-release.lock.json` 与 `docs/PROJECT_INHERITANCE*.md` 已更新至 v0.26.1 / `bb295111...`。同步后 10 个 allowed-drift Ops overlay 文件保持不变，live 与 clean `check:shared-drift` 仍为 959/949/10/459/36，`check:business-overlay` 54 路径、`test:business-overlay` 61/61、`check:inheritance-contract` 0 findings、`check:shared-design-contract`（764 files / 190 business / lock v0.26.1）与 4/4 测试、clean overlay rebuild 5608 owned / 62 generated 均通过。原 v0.26.0 保留的对比度 advisory 与 stale 登录快照例外已在 v0.26.1 关闭（见 `theme-compatibility-report.md` / `visual-regression-report.md` 补注）。
