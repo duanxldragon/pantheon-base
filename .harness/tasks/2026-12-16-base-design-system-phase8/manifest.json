@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "taskId": "2026-12-16-base-design-system-phase8",
+  "title": "Pantheon Design System 1.0 Phase 8 final acceptance, report and Phase 6 removal",
+  "goal": "Complete Design System 1.0 Phase 8: remove the Phase 6 Figma/Pencil task per maintainer instruction, produce the final acceptance matrix and completion report, re-verify token/contrast/UI quality evidence and record Ops inheritance closure without changing product source.",
+  "status": "completed",
+  "closedAt": "2026-12-16",
+  "disposition": "completed",
+  "priority": "P1",
+  "deliveryTier": "L2",
+  "primaryLayer": "platform",
+  "dependencyLayers": [
+    "platform",
+    "business/*"
+  ],
+  "runtimeSensitive": false,
+  "activation": "core",
+  "dependencies": [
+    "2026-12-16-base-v0250-release",
+    "2026-12-16-ops-design-system-phase8"
+  ],
+  "taskDoc": "docs/harness/tasks/2026-12-16-base-design-system-phase8.task.md",
+  "baseline": {
+    "mainCommit": "58caed654bd2c04b24809152a88f8cb75c333b96",
+    "foundationVersion": "pantheon-base-v0.25.0",
+    "opsPhase7Commit": "02cfea32501566b76b30fb5a6203a7c6e4d1706c"
+  },
+  "scope": {
+    "in": [
+      "P8-01 final acceptance matrix covering DS-01..DS-06 and Phase 0..8",
+      "P8-02 final UI/responsive evidence verification referencing Ops Phase 7 48-shot evidence",
+      "P8-03 token/contrast/accessibility/UI quality audit commands",
+      "P8-04 Phase 8 completion report and docs/STATUS sync",
+      "P8-05 Ops inheritance closure verification (lock/drift/overlay/inheritance)",
+      "P8-06 remove Phase 6 Figma/Pencil task (DS-05 REMOVED) from plan and documentation"
+    ],
+    "out": [
+      "Product source, API, database, permissions, menu, i18n, audit, dependency or workflow changes",
+      "Creating Figma or Pencil assets",
+      "Publishing a new Foundation release (docs-only acceptance phase; no shared runtime source changed)",
+      "Modifying Ops business WIP"
+    ]
+  },
+  "expectedFiles": {
+    "create": [
+      "docs/design-system/FINAL_ACCEPTANCE.md",
+      "docs/design-system/PHASE8_COMPLETION_REPORT.md",
+      ".harness/tasks/2026-12-16-base-design-system-phase8/manifest.json",
+      "docs/harness/tasks/2026-12-16-base-design-system-phase8.task.md",
+      ".harness/evidence/2026-12-16-base-design-system-phase8/summary.md",
+      ".harness/evidence/2026-12-16-base-design-system-phase8/commands.json",
+      ".harness/evidence/2026-12-16-base-design-system-phase8/review.md"
+    ],
+    "modify": [
+      "docs/design-system/audit/TASK_PLAN_REVISION.md",
+      "docs/design-system/audit/TASK_DECOMPOSITION_REVIEW.md",
+      "docs/design-system/PHASE7_PREREQUISITE_STATUS.md",
+      ".harness/STATUS.md",
+      ".harness/TASK_INDEX.md"
+    ],
+    "doNotTouch": [
+      "frontend/**",
+      "backend/**",
+      "pantheon-ops product source and uncommitted WIP"
+    ]
+  },
+  "harnessProfile": {
+    "template": "admin-platform",
+    "overlay": "pantheon-base",
+    "ownerLayer": "platform",
+    "coverageDimensions": [
+      "behaviour",
+      "maintainability",
+      "method-health"
+    ]
+  },
+  "acceptanceCriteria": [
+    "A1 DS-01..DS-04 and DS-06 are recorded PASS with evidence; DS-05/Phase 6 is REMOVED with no remaining task rows or recovery list.",
+    "A2 FINAL_ACCEPTANCE.md and PHASE8_COMPLETION_REPORT.md cover P8-01..P8-06, visual/responsive evidence, non-blocking caveats and Ops inheritance closure.",
+    "A3 Base token sync, contrast, UI contract, shell visual contract, UI quality gate and targeted design-system unit tests pass.",
+    "A4 Ops shared-drift/overlay/inheritance/UI quality/structure checks are verified and Phase 7 evidence is referenced without modification.",
+    "A5 No product source, dependency, backend or Ops WIP changes; no credentials; independent review recorded."
+  ],
+  "verificationPlan": {
+    "commands": [
+      "frontend npm run tokens:check",
+      "frontend npm run check:design-tokens",
+      "frontend npm run check:contrast",
+      "frontend npm run check:ui-contract",
+      "frontend npm run check:shell-visual-contract",
+      "frontend targeted vitest design-system tests",
+      "npm run check:ui-quality-gate",
+      "npm run check:docs-frontmatter",
+      "npm run check:task-packet",
+      "ops npm run check:shared-drift",
+      "ops npm run check:business-overlay",
+      "ops npm run test:business-overlay",
+      "ops npm run check:inheritance-contract",
+      "ops npm run check:ui-quality-gate",
+      "ops npm run check:structure"
+    ],
+    "runtimeEvidence": [
+      "Phase 7 Ops live screenshot evidence 48 shots (6 pages x light/dark x 4 viewports) referenced via pantheon-ops/.harness/evidence/2026-12-16-ops-design-system-phase7/"
+    ]
+  },
+  "executionRoles": {
+    "implementerPosture": "Docs-only final acceptance and plan cleanup; no product source changes.",
+    "reviewerPosture": [
+      "verify Phase 6 removal from plan/tasks and final acceptance matrix",
+      "verify evidence truthfulness and command results",
+      "verify no product source or Ops WIP changes"
+    ]
+  },
+  "humanGates": [
+    "Maintainer instruction 2026-12-16: remove Phase 6 Figma/Pencil task and complete Phase 8 sequentially."
+  ],
+  "linkage": {
+    "taskManifest": ".harness/tasks/2026-12-16-base-design-system-phase8/manifest.json",
+    "taskDoc": "docs/harness/tasks/2026-12-16-base-design-system-phase8.task.md",
+    "evidenceDir": ".harness/evidence/2026-12-16-base-design-system-phase8/",
+    "summaryFile": ".harness/evidence/2026-12-16-base-design-system-phase8/summary.md",
+    "reviewFile": ".harness/evidence/2026-12-16-base-design-system-phase8/review.md",
+    "changeRef": "none",
+    "planRefs": [
+      "docs/design-system/audit/TASK_PLAN_REVISION.md"
+    ]
+  }
+}

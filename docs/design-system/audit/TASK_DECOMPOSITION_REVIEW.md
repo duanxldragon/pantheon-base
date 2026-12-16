@@ -6,7 +6,7 @@ layer: platform
 status: Active
 linked_contracts:
   - docs/contracts/PLATFORM_CONTRACT.md
-updated_at: 2026-12-15
+updated_at: 2026-12-16
 scope: pantheon-base + pantheon-ops (read-only plan review)
 ---
 
@@ -88,7 +88,7 @@ scope: pantheon-base + pantheon-ops (read-only plan review)
 ### R6（阻断 Phase 3 验收）Component Manifest 的 Figma Key 与 Phase 6 顺序冲突
 
 - P3-01 要求 Manifest 包含 Figma Key，但 Figma 文件在 P6-01/P6-05 才建立。建议 Manifest 的 Figma Key 允许 `pending`，由 P6-05 回填，并在 P3 验收中明确该项不阻断。
-- **更新（2026-12-15）**：Figma 不可用且 Pencil 禁用，原 Phase 6 整体暂缓。此项已按 `TASK_PLAN_REVISION.md` 解除：Figma Key 允许 `DEFERRED`，不再回填、不阻断验收。
+- **更新（2026-12-16）**：维护者决定删除原 Phase 6（Figma 需付费会员，Pencil 禁用避免 token 消耗），详见 `TASK_PLAN_REVISION.md`。Figma Key 保持可选/DEFERRED，不再回填、不阻断验收，无恢复任务。
 
 ### R7（阻断 Phase 4 验收）条件性能力与验收项冲突
 
@@ -99,7 +99,7 @@ scope: pantheon-base + pantheon-ops (read-only plan review)
 
 - 当前环境无 Figma MCP/凭据；工作区仅有 Pencil MCP 与 `.sketch` 文件。
 - 任务书要求「真实创建 Figma 文件 + Variables + Variants + Token 一致性检查」，需在 Phase 6 前确认 Figma 访问方式与导入/校验工具链；不得人工维护两套 Token。
-- **更新（2026-12-15）**：Figma 不可用且 Pencil 禁用，Phase 6（P6-01 ~ P6-06）整体 DEFERRED，不进入当前顺序与门禁；详见 `TASK_PLAN_REVISION.md`。恢复需用户单独批准。
+- **更新（2026-12-16）**：维护者决定删除 Phase 6（P6-01 ~ P6-06），不进入当前顺序、门禁或恢复清单；详见 `TASK_PLAN_REVISION.md`。
 
 ### R9（阻断 Phase 7/8）Ops 对 Base 的继承现状描述需对齐
 
@@ -126,10 +126,10 @@ scope: pantheon-base + pantheon-ops (read-only plan review)
 
 ## 5. 依赖与顺序检查
 
-- Phase 0 → Phase 1 → Phase 2 → Phase 3 → Phase 4 → Phase 5 → Phase 6 → Phase 7 → Phase 8 主链成立；且 P5-04 决策先于 P7-06，P2-07 先于 P5-08，依赖方向正确。
+- 原 Phase 0 → Phase 1 → Phase 2 → Phase 3 → Phase 4 → Phase 5 → Phase 6 → Phase 7 → Phase 8 主链经修订后为 Phase 0 → 1 → 2 → 3 → 4 → 5 → 7 → 8（Phase 6 已删除）；P5-04 决策先于 P7-06，P2-07 先于 P5-08，依赖方向正确。
 - 需要调整/明确的顺序点：
-  1. R6：P3-01 Figma Key 延迟到 P6-05 回填。
-  2. R8：Phase 6 工具前置条件需在进入 Phase 6 前确认。
+  1. R6：P3-01 Figma Key 保持可选/DEFERRED，无 P6-05 回填任务。
+  2. R8：原 Phase 6 已删除，不保留工具前置条件或恢复任务。
   3. P7 前需要有可发布的稳定 Base 版本（走仓库发布流程）；Phase 7 任务不得直接改 Ops 中从 Base 复制的共享文件。
   4. P0-06 可在 P0-01..05 盘点期间并行采集，但其环境/夹具需先确认。
 
@@ -139,13 +139,13 @@ scope: pantheon-base + pantheon-ops (read-only plan review)
 2. P0-03 明确输出 `COMPONENT_CAPABILITY_INVENTORY.md`。
 3. 文档路径落点按第 2 节固定。
 4. P1-01 增加「旧 Token 兼容映射与迁移策略」，明确 `--space-*` 新旧命名关系；禁止两套并行。
-5. P3-01 Figma Key 允许 `pending`，由 P6-05 回填。
+5. P3-01 Figma Key 保持可选/DEFERRED，不设 P6-05 回填任务。
 6. P4-03/P4-04 增加 N/A 规则与需求证据要求。
-7. P6 前置条件补充「Figma 访问/同步工具已确认」。
+7. 原 Phase 6 已删除，不保留 Figma 访问/同步工具前置条件。
 8. P8-05 补充 Ops 真实继承机制（foundation release + business-overlay + shared-drift）与 lock 现状核实。
 9. 全局补充禁止直接修改 Ops 未提交改动，以及 Token/AppLayout/GraphStage 单负责人约束。
 
 ## 7. 启动建议
 
 - Phase 0 可立即启动 P0-01；R2/R3/R4/R5 属于 P0 执行中需采用的修正口径。
-- Phase 1 启动前必须关闭 R1（Token 兼容策略）；Phase 3 前关闭 R6；Phase 4 前关闭 R7；Phase 6 前关闭 R8；Phase 7/8 前关闭 R9。
+- Phase 1 启动前必须关闭 R1（Token 兼容策略）；Phase 3 前关闭 R6；Phase 4 前关闭 R7；原 Phase 6/R8 已删除；Phase 7/8 前关闭 R9。

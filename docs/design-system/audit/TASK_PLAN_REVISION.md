@@ -6,19 +6,19 @@ layer: platform
 status: Active
 linked_contracts:
   - docs/contracts/PLATFORM_CONTRACT.md
-updated_at: 2026-12-15
+updated_at: 2026-12-16
 scope: pantheon-base + pantheon-ops
-supersedes: 原任务书 Phase 6（P6-01 ~ P6-06）及依赖 Figma 的验收条目
+supersedes: 原任务书 Phase 6（P6-01 ~ P6-06，已删除）及依赖 Figma 的验收条目
 ---
 
 # Pantheon Design System 1.0 任务书修订
 
 ## 1. 变更原因（已确认约束）
 
-- 当前无法使用 Figma。
-- Pencil 不允许使用。
-- 因此原 Phase 6「Pantheon Design System Figma Library」（DS-05，P6-01 ~ P6-06）整体**暂缓（DEFERRED）**，不进入当前执行顺序与验收门禁。
-- 不以其他设计工具替代 Figma/Pencil；设计资产文件建设不在当前范围内，除非后续单独批准新的替代任务。
+- 维护者 2026-12-16 明确：Figma 需要付费会员；Pencil 不使用（避免额外 token 消耗）。
+- 原 Phase 6「Pantheon Design System Figma Library」（DS-05，P6-01 ~ P6-06）整体**删除（REMOVED）**，不保留为 DEFERRED 任务，不进入执行顺序、验收门禁或恢复清单。
+- 不以其他设计工具替代 Figma/Pencil；设计资产文件建设不在当前范围内。
+- Design System 的文档化输出不缺失：Token 字典、Page Pattern、Component Manifest/状态矩阵与视觉证据由仓库内代码文档与 Phase 0/P7/P8 提供。
 
 ## 2. 修订后的总体交付物
 
@@ -28,10 +28,10 @@ supersedes: 原任务书 Phase 6（P6-01 ~ P6-06）及依赖 Figma 的验收条�
 | DS-02 | Pantheon Page Pattern | Base | 当前范围 |
 | DS-03 | Pantheon Component Contract | Base | 当前范围（无 Figma 映射要求） |
 | DS-04 | Pantheon Workbench Foundation | Base | 当前范围 |
-| DS-05 | Pantheon Design System Figma Library | Figma | **DEFERRED（原 P6-01 ~ P6-06 暂缓）** |
+| DS-05 | Pantheon Design System Figma Library | Figma | **REMOVED（原 P6-01 ~ P6-06 已删除）** |
 | DS-06 | Ops UI/UX Consistency | Ops | 当前范围 |
 
-说明：Design System 的文档化输出不缺失——Token 字典由 P1-08 提供，页面模式规范由 P2-01 提供，组件 Manifest / 状态矩阵 / 测试映射由 P3-01、P3-02、P3-09 提供，视觉证据由 Phase 0/P7/P8 提供。原 Phase 6 中“Figma Variables / Component Variants / Page Pattern 设计模板 / Figma Token 一致性检查”均随 DS-05 暂缓。
+说明：Design System 的文档化输出不缺失——Token 字典由 P1-08 提供，页面模式规范由 P2-01 提供，组件 Manifest / 状态矩阵 / 测试映射由 P3-01、P3-02、P3-09 提供，视觉证据由 Phase 0/P7/P8 提供。原 Phase 6 中“Figma Variables / Component Variants / Page Pattern 设计模板 / Figma Token 一致性检查”随 DS-05 一并删除，不再保留任务或恢复清单。
 
 ## 3. 修订后的执行顺序
 
@@ -47,7 +47,7 @@ Phase 0 → 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8
 Phase 0 → 1 → 2 → 3 → 4 → 5 → 7 → 8
 ```
 
-- Phase 6 跳过，进入 Deferred Queue（D-01），不设阶段验收门禁，不阻塞 Phase 7/8。
+- Phase 6 已删除（REMOVED），不设置 Deferred Queue 或恢复任务，不阻塞 Phase 7/8。
 - Phase 7/8 编号保持不变，避免与既有任务引用冲突。
 - 阶段门禁仍为：Phase 0、1、2、3、4、5、7、8 各由独立只读审查 Agent 验收。
 
@@ -95,21 +95,11 @@ Phase 0 → 1 → 2 → 3 → 4 → 5 → 7 → 8
 |---|---|
 | P5-01 ~ P5-08 | 活跃（P5-04 ArgoCD 决策报告仍在 P7-06 前完成） |
 
-### Phase 6 — Figma Design System（整体暂缓）
+### Phase 6 — Figma Design System（已删除 / REMOVED）
 
-| 任务 | 原内容 | 修订状态 |
-|---|---|---|
-| P6-01 | 建立 Figma 文件 `Pantheon Design System 1.0` | DEFERRED |
-| P6-02 | 建立 Figma Variables Collections / Modes | DEFERRED |
-| P6-03 | 建立组件 Variant | DEFERRED |
-| P6-04 | 建立 Page Pattern 设计模板 | DEFERRED |
-| P6-05 | 建立 Figma 与代码映射 | DEFERRED |
-| P6-06 | 建立 Figma Token 一致性检查 | DEFERRED |
-
-- 暂缓原因：Figma 不可用；Pencil 禁止使用；未批准替代设计工具。
-- 不创建 Pencil 文件、不使用 `.sketch` 文件替代、不人工维护两套 Token。
-- 工程侧 Token 权威源仍为仓库内代码 Token（不变）。
-- 恢复条件（需用户单独批准）：Figma 访问可用 + 确定自动导入/校验工具链 + 更新本修订文档。
+- 原 P6-01 ~ P6-06 任务已按维护者 2026-12-16 指令删除，不再保留任务行、Deferred Queue 或恢复清单。
+- 删除原因：Figma 需要付费会员；Pencil 禁用（避免额外 token 消耗）。
+- 不创建 Figma/Pencil/`.sketch` 文件，不人工维护两套 Token；仓库内代码 Token 仍为唯一权威源。
 
 ### Phase 7 — Ops 真实业务验证（不变，提前至 Phase 5 之后）
 
@@ -121,24 +111,23 @@ Phase 0 → 1 → 2 → 3 → 4 → 5 → 7 → 8
 
 | 任务 | 调整 |
 |---|---|
-| P8-01 ~ P8-05 | 活跃 |
-| P8-06 | **调整**：`FINAL_ACCEPTANCE.md` 的「Figma 映射情况」记为 `DS-05 DEFERRED（Figma 不可用、Pencil 禁用）`；不得标记为完成，不计入失败项；其余验收项不变；列出恢复 Figma 后的遗留任务清单（原 P6-01 ~ P6-06） |
+| P8-01 ~ P8-05 | 已完成（最终验收证据见 `FINAL_ACCEPTANCE.md`） |
+| P8-06 | **调整**：`FINAL_ACCEPTANCE.md` 的「Figma 映射情况」记为 `DS-05 REMOVED（维护者 2026-12-16 删除，Figma 需付费会员、Pencil 禁用）`；不标记为完成、不计入失败项；无恢复任务清单 |
 
 ## 5. 依赖与阻断关系变化
 
 | 原依赖 | 修订后 |
 |---|---|
-| P3-01 Figma Key → 依赖 P6-05 回填 | 解除：Figma Key 允许 `DEFERRED`，无需回填 |
-| P6 Token 一致性检查 → 依赖 Token 冻结 | 解除：暂缓；Token 唯一权威源为仓库代码 Token |
-| Phase 6 门禁 → Phase 7 准入 | 解除：Phase 5 通过审查后，完成 Base 稳定版本发布与 Ops 消费即可进入 Phase 7 |
-| DS-05 验收 → 总体完成定义 | 修订：DS-05 作为显式暂缓项记录，不阻塞总体发布；若用户要求 DS-05 必须完成才能发布，则项目停在 Phase 5/7 之间等待 Figma 恢复 |
+| P3-01 Figma Key → 依赖 P6-05 回填 | 解除：Figma Key 保持可选/DEFERRED，无需回填 |
+| P6 Token 一致性检查 → 依赖 Token 冻结 | 解除：Phase 6 已删除；Token 唯一权威源为仓库代码 Token |
+| Phase 6 门禁 → Phase 7 准入 | 解除：Phase 6 已删除；Phase 5 通过审查并完成 Base 发布与 Ops 消费后进入 Phase 7 |
+| DS-05 验收 → 总体完成定义 | 已确认：DS-05 已删除，不纳入完成定义，不保留恢复清单 |
 
-## 6. 需用户确认的一项范围决策
+## 6. 已确认的范围决策（2026-12-16）
 
-**DS-05 是否允许作为显式 DEFERRED 项随 1.0 发布？**
-
-- 推荐：允许。理由：DS-05 是设计资产库交付，不是代码工程与 Ops 验证的前置条件；代码侧 Token / Manifest / 规范 / 视觉证据已由 DS-01~04、DS-06 覆盖。
-- 若不接受：需在 Phase 7/8 前提供 Figma 访问与同步工具链，否则项目只能完成到 DS-01~04、DS-06，无法完成 D5。
+- 维护者确认删除 DS-05 / Phase 6，不再等待 Figma 或替代设计工具。
+- 总体交付范围为 DS-01 ~ DS-04 + DS-06；原“是否允许 DEFERRED 随 1.0 发布”的问题已关闭。
+- 不再维护 P6-01 ~ P6-06 恢复清单。
 
 ## 7. 第一轮派发建议（不变）
 

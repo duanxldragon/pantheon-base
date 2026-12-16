@@ -3,7 +3,7 @@
 title: Phase 7 前置状态与 Base 发版阻断报告
 doc_type: Assessment
 layer: platform
-status: Active
+status: Archived
 linked_contracts:
   - docs/contracts/PLATFORM_CONTRACT.md
 updated_at: 2026-12-16
@@ -11,10 +11,12 @@ updated_at: 2026-12-16
 
 # Phase 7 前置状态与 Base 发版阻断报告
 
+> 后续更新（2026-12-16）：本报告记录的发版阻断已由 `pantheon-base-v0.25.0` 正式 Foundation Release 与 Ops PR #271/#272 消费解除；Ops Phase 7 已由 PR #274 合并完成，Phase 8 最终验收见 `FINAL_ACCEPTANCE.md`。Phase 6 已按维护者指令删除（REMOVED）。
+
 ## 1. 当前已完成
 
 - Phase 0（PASS）、Phase 1（PASS）、Phase 2（PASS）、Phase 3（PASS）、Phase 4（PASS）、Phase 5（PASS）均已完成并通过独立只读审查。
-- Phase 6（Figma/Pencil）按 `TASK_PLAN_REVISION.md` 整体 DEFERRED，不进入当前验收门禁。
+- 原 Phase 6（Figma/Pencil）已于 2026-12-16 按维护者指令删除（REMOVED），不进入当前验收门禁，也不保留恢复任务。
 - Base 当前候选验证：
   - `npm run test:unit`：**52 files / 350 tests PASS**（2026-12-16）。
   - `npm run build` / `npm run build:lib`：PASS（prebuild 全链 + tsc + Vite）。
@@ -36,7 +38,7 @@ updated_at: 2026-12-16
 ## 3. 因此暂停的位置
 
 - Phase 7 P7-01 起尚未开始（未修改 Ops 业务代码、未创建 Ops 新提交），等待 Base 候选提交并完成正式 Foundation Release 后，再执行 Ops 消费与 P7-01~P7-10。
-- Phase 8 最终验收与发布同样等待 Phase 7 完成。
+- Phase 8 最终验收与报告已在 Phase 7 完成后于 2026-12-16 完成，见 `FINAL_ACCEPTANCE.md`。
 
 ## 4. 恢复执行所需（维护者/外部步骤）
 

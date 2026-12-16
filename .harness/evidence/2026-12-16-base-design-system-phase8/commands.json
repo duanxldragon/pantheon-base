@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "taskId": "2026-12-16-base-design-system-phase8",
+  "repo": "pantheon-base",
+  "evidenceState": "exercised",
+  "runtimeSensitive": false,
+  "agent": {
+    "tool": "other",
+    "adapter": "windows"
+  },
+  "candidate": {
+    "workingTreeDirty": true,
+    "baseVersion": "pantheon-base-v0.25.0",
+    "baseCommit": "58caed654bd2c04b24809152a88f8cb75c333b96",
+    "opsPhase7MergeCommit": "02cfea32501566b76b30fb5a6203a7c6e4d1706c",
+    "branch": "docs/design-system-phase8-final-acceptance"
+  },
+  "commands": [
+    {
+      "command": "npm run tokens:check",
+      "cwd": "frontend",
+      "status": "passed",
+      "notes": "Design tokens CSS is in sync with the TypeScript token source."
+    },
+    {
+      "command": "npm run check:design-tokens",
+      "cwd": "frontend",
+      "status": "passed",
+      "notes": "Report-mode check completed (exit 0); advisory observations include hardcoded/spacing findings, 6 undefined CSS vars and 133 legacy token references."
+    },
+    {
+      "command": "npm run check:contrast",
+      "cwd": "frontend",
+      "status": "passed",
+      "notes": "AA contrast passed across 4 themes x light/dark including primary buttons."
+    },
+    {
+      "command": "npm run check:ui-contract",
+      "cwd": "frontend",
+      "status": "passed",
+      "notes": "0 findings across 336 files."
+    },
+    {
+      "command": "npm run check:shell-visual-contract",
+      "cwd": "frontend",
+      "status": "passed",
+      "notes": "Shell visual contract passed."
+    },
+    {
+      "command": "npm run check:ui-quality-gate",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "Strict UI quality gate: 0 findings."
+    },
+    {
+      "command": "npx vitest run tests/unit/design-system/tokens.test.ts tests/unit/components/patterns/layout/layoutPrimitives.test.tsx tests/unit/components/data-display/ChartBox.test.tsx tests/unit/components/operational/CodeDiffViewer.test.tsx tests/unit/components/patterns/forms/phase4-forms.test.tsx tests/unit/components/patterns/forms/form-composition.test.tsx tests/unit/components/table/columnFormatters.test.ts",
+      "cwd": "frontend",
+      "status": "passed",
+      "notes": "7 files / 38 tests passed with VITEST_MAX_WORKERS=4."
+    },
+    {
+      "command": "npm run check:ui-quality-gate",
+      "cwd": "pantheon-ops",
+      "status": "passed",
+      "notes": "Strict UI quality gate: 0 findings."
+    },
+    {
+      "command": "npm run check:structure",
+      "cwd": "pantheon-ops",
+      "status": "passed",
+      "notes": "Structure contract: 0 findings across 6889 tracked files."
+    },
+    {
+      "command": "npm run check:shared-drift / check:business-overlay / test:business-overlay / check:inheritance-contract (Phase 7 evidence re-verified)",
+      "cwd": "pantheon-ops",
+      "status": "passed",
+      "notes": "955 shared files (945 identical, 10 allowlisted, 457 skipped, 36 migrations); 54 overlay paths; 61/61 overlay tests; inheritance contract 0 findings/0 warnings."
+    },
+    {
+      "command": "Phase 7 48-shot manifest verification (read-only)",
+      "cwd": "pantheon-ops",
+      "status": "passed",
+      "notes": "48/48 PNG files present/non-empty; 0 horizontal overflow; 0 console errors; no duplicate page/mode/width entries."
+    }
+  ]
+}
