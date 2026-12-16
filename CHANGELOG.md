@@ -6,6 +6,15 @@ Pantheon Base 方法追踪记录。方法论本体位于 `pantheon-harness`。
 
 ---
 
+## [pantheon-base-v0.25.0] — 2026-12-16
+
+- Design System 1.0 foundation (Phases 0-5): add the TypeScript-sourced Primitive/Semantic/Component token system with canonical generated CSS (`frontend/src/design-system/`), Light/Dark, four brand themes and compact density; migrate legacy `index.css`/shared CSS variables with zero computed-value drift and add token sync/usage/contrast checks plus `docs/design-system/TOKEN_DICTIONARY.md` and Phase 1 evidence.
+- Add layout and page-pattern primitives: banded `PageContainer`, `PageHeader`, `StandardListPage`, `DetailPage`/`DetailSection`, `MasterDetailLayout`, `SplitWorkspace`, `FullscreenWorkbench`; add responsive mobile bounds/full-page behavior to `AppModal`/`AppDrawer` and 32 rendered responsive evidence screenshots.
+- Add component primitives and accessibility/state contracts: `AppButton`, `FormField`, `Status`, `AsyncTaskFeedback`, unified `notification`, `FormModalFooter`/`SubmitBar`, modal/drawer `closeConfirm` + Escape coordination, `PageEmpty` reasons/recovery, stable component barrel exports, component manifest and state matrix.
+- Add form/data/graph/operational enhancements: `FormGrid`, `FormChangeSummary`, `columnFormatters`, `FormField` dependency/placeholder/id composition, `ChartBox` error/retry and `CodeDiffViewer` loading/error while preserving the CodeMirror host mount; record decisions for deferred DataGrid/TreeTable/SchemaForm/typed charts and the ArgoCD Resource Flow boundary; Phase 6 (Figma/Pencil) remains deferred.
+- Clear all unresolved SonarCloud `main` findings from #571, stabilize the TreeSelect visual smoke assertion, and extend Foundation release shared-frontend ownership to include `frontend/src/design-system`, `frontend/src/assets` and the design-token/contrast scripts (`#572`).
+- No API, database migration, permission, menu, audit or i18n resource contract changes; shared frontend tokens/components/styles changed and require consumer rebuild and rendered verification after consumption.
+
 ## [pantheon-base-v0.24.2] — 2026-12-15
 
 - Resolve all seven open SonarCloud `main` issues without suppressions: semantic `<article>` node cards and `role="toolbar"` zoom controls in shared frontend, explicit GraphStage render branching, linear workspace trailing-slash normalization, and role member-count test helper split.
