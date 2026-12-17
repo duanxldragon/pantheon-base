@@ -1,0 +1,4 @@
+- Consume official `pantheon-base-v0.26.2` with `npm run fetch:base-release -- --release pantheon-base-v0.26.2` and rebuild via `npm run rebuild:from-base`.
+- Base now owns `scripts/check-security-reports.mjs`, `tests/scripts/security-gates-reports.test.mjs`, `tests/scripts/security-workflow.test.mjs` and the updated `tests/scripts/security-audit-exit.test.mjs`; Ops clean rebuild must keep the shared copies and retain its `.github/workflows/security.yml` overlay.
+- Keep `business-overlay.json` `goDependencies["github.com/pkg/sftp"]` at `v1.13.13`; the upgraded Base Go module covers Go 1.26.12, `golang.org/x/net v0.64.0`, `golang.org/x/crypto v0.60.0`; frontend lockfile covers `semver 6.3.2/7.8.6`.
+- Do not add vulnerability ignore rules or lower Security Gates scan scope; rerun Security Gates and the shared scripts tests after consuming.
