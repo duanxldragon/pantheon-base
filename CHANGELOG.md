@@ -6,6 +6,13 @@ Pantheon Base 方法追踪记录。方法论本体位于 `pantheon-harness`。
 
 ---
 
+## [pantheon-base-v0.26.2] — 2026-12-17
+
+- Sync Security Gates hardening from the Ops security-gates task into Base: Dependency Vulnerabilities runs on `pull_request`, `merge_group`, `push`, `schedule` and `workflow_dispatch` with strict PR/merge_group enforcement; the summary gate accepts only `success` for every required job and fails closed on failure/cancelled/skipped/neutral/missing results.
+- Add shared `scripts/check-security-reports.mjs` strict report validation (govulncheck findings even when exit is 0, npm audit high/critical and metadata consistency, OSV per-advisory explicit `called:false` proof; missing/malformed reports fail closed) plus shared workflow/script tests.
+- Upgrade vulnerable shared dependencies: Go toolchain `1.26.12`, `golang.org/x/net v0.64.0`, `golang.org/x/crypto v0.60.0`, frontend lockfile `semver 6.3.2 / 7.8.6`; no ignore rules.
+- No business API, database migration, permission, menu, audit or i18n contract changes.
+
 ## [pantheon-base-v0.26.1] — 2026-12-17
 
 - Close the v0.26.0 governance contrast and visual-baseline exceptions: map Light/Dark status semantic foregrounds to accessible primitives (Light green-700/orange-700/red-700/info-700; Dark green-400/orange-500/red-400/info-400) so all 15 contrast pairs × 4 brands × Light/Dark pass WCAG AA with alpha-composited soft backgrounds, and make every contrast pair hard blocking in `check:contrast` (the 36 former advisory warnings are eliminated).

@@ -1,0 +1,4 @@
+- Shared workflow security gate behavior changes for Base and consumers: dependency scans are enforced on PR/merge_group/push/schedule/dispatch, and required job failure/cancelled/skipped/neutral is blocking.
+- Shared Go module (`backend/go.mod`, `backend/go.sum`) and frontend lockfile (`frontend/package-lock.json`) change to patched versions; consumers must lock and rebuild v0.26.2 and retain Ops overlay sftp v1.13.13.
+- Shared security scripts/tests now live in Base and flow to Ops on rebuild; Ops overlay workflow remains authoritative for the Ops repository.
+- No backend API, DTO, permission, menu, audit, i18n or database migration contract changes.
