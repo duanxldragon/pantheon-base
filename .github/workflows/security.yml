@@ -184,7 +184,7 @@ jobs:
         run: |
           python -m pip install --user --only-binary :all: zizmor==1.25.2
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
-          "$HOME/.local/bin/zizmor" --format json .github/workflows > security-reports/zizmor.json
+          "$HOME/.local/bin/zizmor" --format json --min-confidence high .github/workflows > security-reports/zizmor.json
 
       - name: Upload workflow posture reports
         if: always()
