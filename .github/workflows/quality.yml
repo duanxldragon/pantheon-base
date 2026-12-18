@@ -13,10 +13,12 @@ on:
       - main
       - release/**
   merge_group:
+    types: [checks_requested]
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
+  # Merge queue entries must never cancel another candidate's required checks.
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name != 'merge_group' }}
 
 env:
   NODE_VERSION: "24"
@@ -1002,7 +1004,7 @@ jobs:
           SMOKE_SANITY_RESULT: ${{ needs.smoke-sanity.result }}
           PR_SMOKE_MODULES_RESULT: ${{ needs.pr-smoke-modules.result }}
           PR_SMOKE_CORE_RESULT: ${{ needs.pr-smoke-core.result }}
-          SOLO_OVERRIDE: ${{ contains(github.event.pull_request.labels.*.name, 'solo-override') }}
+          SOLO_OVERRIDE: ${{ github.event_name == 'pull_request' && contains(github.event.pull_request.labels.*.name, 'solo-override') }}
           GATE_OK: success
         run: |
           # Maintainer escape hatch: a PR labelled `solo-override` treats every gate
