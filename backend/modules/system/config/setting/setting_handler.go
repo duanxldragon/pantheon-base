@@ -176,9 +176,13 @@ func (h *SettingHandler) UploadFile(c *gin.Context) {
 	}
 
 	maxBytes, err := h.uploadService.MaxBytes()
-	if err == nil && maxBytes > 0 {
-		c.Request.Body = http.MaxBytesReader(c.Writer, c.Request.Body, maxBytes)
+	if err != nil || maxBytes <= 0 {
+		// Fail closed before reading the body: a broken limit configuration
+		// must never disable the upload size cap.
+		common.Fail(c, common.CodeError, "upload.config.unavailable")
+		return
 	}
+	c.Request.Body = http.MaxBytesReader(c.Writer, c.Request.Body, maxBytes)
 
 	fileHeader, err := c.FormFile("file")
 	if err != nil {

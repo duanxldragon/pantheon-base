@@ -117,7 +117,11 @@ English version: [UPLOAD_AND_STORAGE_DESIGN.en.md](./UPLOAD_AND_STORAGE_DESIGN.e
 ### 4.2 当前默认语义
 
 - `local`：文件写入本地路径，再通过平台路由访问
-- `s3`：文件写入对象存储，直接返回对象访问 URL 或拼装后的公开 URL
+- `s3`：文件写入对象存储；未显式配置 `upload.public_base_url` 时统一返回平台受保护下载代理 URL（`/api/v1/system/upload/files/*filepath`），不返回对象存储 Endpoint/Bucket 直连地址；仅显式配置公开基地址时才拼装公开 URL
+- 上传配置读取失败（除记录不存在的空值默认外）Fail Closed；`upload.max_file_size` 在上传 Handler 读取请求体之前强制生效，统一上传入口不受通用 10MB 请求体上限压缩
+- 本地写入先写同目录临时文件再原子提交，失败清理；目标已存在则拒绝；存储根目录和现有父目录解析符号链接，禁止逃逸存储根目录
+- 文件类型同时校验扩展名白名单与真实内容签名（图片、PDF、ZIP/DOCX/XLSX、GZ/TGZ、DOC/XLS、TAR）；未知签名 Fail Closed
+- 下载代理仅接受已认证请求，multi 模式仅允许当前租户的 `t{tenantID}/` 对象前缀；跨租户请求在访问存储前拒绝
 
 ---
 
