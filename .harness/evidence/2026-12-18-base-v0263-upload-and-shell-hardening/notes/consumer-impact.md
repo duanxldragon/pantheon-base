@@ -1,0 +1,4 @@
+- Shared backend upload behavior changes: file URLs no longer return direct object-storage endpoint URLs, upload content must match the allowed extension signature, upload configuration and size limits fail closed, and local storage rejects symlink escapes.
+- Shared frontend shell behavior changes: workspace menus are filtered by the active workspace; consumers with multiple workspaces must re-verify menu visibility and navigation after rebuild.
+- Shared security workflow behavior changes for CodeQL delta gating, baseline refresh and trusted Base dependency gating.
+- No database migration, business API, permission, menu, audit or i18n contract changes. `pantheon-ops` must lock `pantheon-base-v0.26.3`, rebuild from the official asset and run its compatibility verification.

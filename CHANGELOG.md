@@ -6,6 +6,15 @@ Pantheon Base 方法追踪记录。方法论本体位于 `pantheon-harness`。
 
 ---
 
+## [pantheon-base-v0.26.3] — 2026-12-18
+
+- Harden shared file upload: S3 file URLs always route through the platform download proxy; unreadable upload config and non-positive size limits fail closed; max file size is enforced before reading the request body; local writes use atomic temp-file rename and block symlink escapes; uploaded bytes are checked against extension signatures for all allowed file types; the global 10MB body limit exempts only the upload endpoint while the handler enforces the configured limit.
+- Update upload tests and the upload/storage design contract for the fail-closed and content-verification behavior.
+- Filter shell workspace menus by the active workspace, including refresh, shared links and login landing.
+- Sync CodeQL PR delta gate, baseline refresh, trusted Base dependency gate and merge-queue compatible required checks, with security acceptance records.
+- Add BASE/TENANT/UPLOAD/LOWCODE implementation reports and the Foundation freeze assessment. Remaining validation items in the freeze report are not claimed as passed by this patch release.
+- No business API, database migration, permission, menu, audit or i18n contract changes.
+
 ## [pantheon-base-v0.26.2] — 2026-12-17
 
 - Sync Security Gates hardening from the Ops security-gates task into Base: Dependency Vulnerabilities runs on `pull_request`, `merge_group`, `push`, `schedule` and `workflow_dispatch` with strict PR/merge_group enforcement; the summary gate accepts only `success` for every required job and fails closed on failure/cancelled/skipped/neutral/missing results.
