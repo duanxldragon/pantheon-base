@@ -764,6 +764,12 @@ func containsString(items []string, target string) bool {
 	return false
 }
 
+const (
+	mimeApplicationZip           = "application/zip"
+	mimeApplicationZipCompressed = "application/x-zip-compressed"
+	mimeTextPlain                = "text/plain"
+)
+
 // fileSniffTypes maps an allowed extension to the content-type prefixes that
 // http.DetectContentType (or the custom signature checks below) must report.
 var fileSniffTypes = map[string][]string{
@@ -773,14 +779,14 @@ var fileSniffTypes = map[string][]string{
 	"gif":  {"image/gif"},
 	"webp": {"image/webp"},
 	"pdf":  {"application/pdf"},
-	"zip":  {"application/zip", "application/x-zip-compressed"},
-	"docx": {"application/zip", "application/x-zip-compressed"},
-	"xlsx": {"application/zip", "application/x-zip-compressed"},
+	"zip":  {mimeApplicationZip, mimeApplicationZipCompressed},
+	"docx": {mimeApplicationZip, mimeApplicationZipCompressed},
+	"xlsx": {mimeApplicationZip, mimeApplicationZipCompressed},
 	"gz":   {"application/x-gzip", "application/gzip"},
 	"tgz":  {"application/x-gzip", "application/gzip"},
-	"txt":  {"text/plain"},
-	"csv":  {"text/plain"},
-	"json": {"text/plain"},
+	"txt":  {mimeTextPlain},
+	"csv":  {mimeTextPlain},
+	"json": {mimeTextPlain},
 }
 
 var (

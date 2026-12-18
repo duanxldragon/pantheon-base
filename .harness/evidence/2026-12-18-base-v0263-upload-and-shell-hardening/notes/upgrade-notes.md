@@ -1,0 +1,4 @@
+- Consume official `pantheon-base-v0.26.3` with `npm run fetch:base-release -- --release pantheon-base-v0.26.3` and rebuild via `npm run rebuild:from-base`.
+- After rebuild, verify upload size rejection, content-type spoof rejection, download proxy URLs, and workspace menu visibility for the active workspace.
+- No database migration is required by this release.
+- Keep consumer-owned business overlay, permissions, menus, audit and i18n entries unchanged; update `foundation-release.lock.json` to the published v0.26.3 release artifact and run consumer compatibility checks.
