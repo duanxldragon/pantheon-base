@@ -105,7 +105,11 @@ Compatibility note:
 ### 4.2 Current Default Semantics
 
 - `local`: write files locally, then expose them through platform routes
-- `s3`: write to object storage, then return either object URLs or assembled public URLs
+- `s3`: write to object storage; without an explicit `upload.public_base_url`, return the protected platform download proxy URL (`/api/v1/system/upload/files/*filepath`) instead of a direct object-store Endpoint/Bucket URL; a public URL is assembled only when a public base URL is explicitly configured
+- Upload configuration read failures (other than a missing row that keeps defaults) fail closed; `upload.max_file_size` is enforced before the upload handler reads the body, and the unified upload endpoint is exempt from the generic 10MB request-body cap
+- Local writes use a sibling temporary file and an atomic commit with cleanup on failure; existing targets are rejected; symlinks are resolved for the storage root and existing parents to block escapes
+- File type validation checks both the extension allowlist and real content signatures (images, PDF, ZIP/DOCX/XLSX, GZ/TGZ, DOC/XLS, TAR); unknown signatures fail closed
+- The download proxy requires authentication; in multi mode it only allows the current tenant's `t{tenantID}/` prefix, rejecting cross-tenant requests before touching storage
 
 ## 5. Local Storage Design
 
