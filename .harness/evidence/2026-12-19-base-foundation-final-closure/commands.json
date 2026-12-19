@@ -50,6 +50,18 @@
       "notes": "Production build PASS (built in 20.26s)."
     },
     {
+      "command": "cd frontend && PANTHEON_EXTERNAL_WEB_SERVER=1 npx.cmd playwright test tests/smoke/system/system-config.spec.ts -g \"upload\" --config playwright.config.ts --workers=1",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "PASS 2/2 against rebuilt local preview backend (127.0.0.1:8080, preview DB) and running Vite frontend (127.0.0.1:5173): upload storage driver selection UI and upload config affecting runtime upload endpoint (upload, proxy download, disallowed type rejection)."
+    },
+    {
+      "command": "cd frontend && PANTHEON_EXTERNAL_WEB_SERVER=1 npx.cmd playwright test tests/smoke/system/governance/module-governance.spec.ts --config playwright.config.ts --workers=1",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "PASS 5/5 browser UI: module re-register, generator overwrite confirmation, generator system-scope name validation, datasource placeholders/errors, generator workbench entry. Generator API calls are mocked with page.route."
+    },
+    {
       "command": "Independent read-only Claude Code CLI tenant review (pass 1: 8 files; pass 2: 9 full files) and primary-agent full-code verification",
       "cwd": ".",
       "status": "passed",
@@ -63,8 +75,8 @@
     }
   ],
   "knownGaps": [
-    "Real browser/Playwright execution for upload consumers/config page and lowcode wizard was not run (base frontend automated checks passed only); isolation environment not available in this closure.",
-    "AWS S3, MinIO and OSS compatible gateways were not tested end-to-end; only RustFS 1.1.0 was verified against the S3-compatible path.",
+    "Browser Playwright execution for upload config/runtime and low-code generator wizard was completed on 2026-12-19 (2/2 and 5/5 PASS); generator wizard spec mocks generator APIs via page.route, so real generator backend execution still relies on the recorded LOWCODE-02 evidence.",
+    "AWS S3, MinIO and OSS compatible gateways were not tested end-to-end; only RustFS 1.1.0 was verified against the S3-compatible path. MinIO could not be started locally (MinIO download endpoint returned HTTP 410, Docker daemon not running) and AWS/OSS have no credentials on this host.",
     "Post-release Content-Type hardening and test/docs changes are on main after v0.26.3 and are not in the immutable v0.26.3 release assets; patch release decision pending maintainer.",
     "Maintainer final sign-off on accepted risks/deferred items is pending.",
     "DB-backed tenant/setting integration tests requiring PANTHEON_TEST_DSN skipped in the plain run; real MySQL+Redis tenant evidence is the previously recorded TENANT-01 closure."

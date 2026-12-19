@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "taskId": "2026-12-19-base-v0264-patch-release",
+  "repo": "pantheon-base",
+  "evidenceState": "exercised",
+  "runtimeSensitive": false,
+  "agent": {
+    "tool": "other",
+    "adapter": "windows"
+  },
+  "candidate": {
+    "workingTreeDirty": true,
+    "baseVersion": "pantheon-base-v0.26.3",
+    "baseCommit": "f6ed744cf7ea2a067e894e6f1c6a5f0a96229498",
+    "branch": "chore/release-v0.26.4",
+    "targetVersion": "pantheon-base-v0.26.4"
+  },
+  "commands": [
+    {
+      "command": "cd frontend && PANTHEON_EXTERNAL_WEB_SERVER=1 npx.cmd playwright test tests/smoke/system/system-config.spec.ts -g \"upload\" --config playwright.config.ts --workers=1",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "PASS 2/2 against rebuilt main preview backend and Vite frontend (upload config UI and runtime upload/proxy download/type rejection). Executed 2026-12-19."
+    },
+    {
+      "command": "cd frontend && PANTHEON_EXTERNAL_WEB_SERVER=1 npx.cmd playwright test tests/smoke/system/governance/module-governance.spec.ts --config playwright.config.ts --workers=1",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "PASS 5/5 browser UI for low-code generator wizard interactions (generator APIs mocked with page.route). Executed 2026-12-19."
+    },
+    {
+      "command": "node scripts/frontmatter-check.mjs && node scripts/harness/check-encoding.mjs --root . --strict && npm run check:structure && npm run check:task-packet && node scripts/harness/check-evidence.mjs --root . .harness/evidence/2026-12-19-base-v0264-patch-release/commands.json && node scripts/harness/check-review.mjs --root . --strict .harness/evidence/2026-12-19-base-v0264-patch-release/review.md && npm run check:ui-quality-gate && git diff --check",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "Executed 2026-12-19 on the release candidate tree: frontmatter passed (585 docs, 438 with frontmatter), encoding strict 0 findings / 3954 files, structure strict 0 findings / 5274 tracked files, task-packet PASS for both closure and release task packets, evidence check PASS, ui-quality-gate strict 0 findings, git diff --check clean."
+    }
+  ],
+  "knownGaps": [
+    "AWS S3, MinIO and OSS compatible gateways remain NOT VERIFIED (MinIO download endpoint returned HTTP 410 and Docker daemon was not running; no AWS/OSS credentials on this host); only RustFS 1.1.0 was verified.",
+    "Maintainer final sign-off on accepted risks/deferred items is pending.",
+    "Ops lock/rebuild for v0.26.4 is tracked in pantheon-ops after publication."
+  ],
+  "linkage": {
+    "taskManifest": ".harness/tasks/2026-12-19-base-v0264-patch-release/manifest.json",
+    "evidenceDir": ".harness/evidence/2026-12-19-base-v0264-patch-release/",
+    "summaryFile": ".harness/evidence/2026-12-19-base-v0264-patch-release/summary.md",
+    "reviewFile": ".harness/evidence/2026-12-19-base-v0264-patch-release/review.md",
+    "changeRef": "none",
+    "planRefs": [
+      "docs/designs/FOUNDATION_RELEASE_MODEL.md",
+      "docs/VERSION_MANAGEMENT_GUIDE.md",
+      "docs/releases/FOUNDATION_FREEZE_REPORT.md"
+    ]
+  },
+  "completedAt": "2026-12-19"
+}
