@@ -25,6 +25,16 @@ Independent read-only release-readiness review of the `pantheon-base-v0.26.4` pa
 
 **Approved with documented P2 follow-up** — P1 fixed and verified by the second pass; remaining items are documented P2/Nit follow-ups or publication facts recorded after the cut.
 
+## Post-Publication Closure Addendum
+
+Publication executed and verified after the pre-publication approval:
+
+- Release PR #594 squashed to `main` as `f665212343bf95f3d3b72666f327406f05eecf04`; PR required checks green.
+- Release Gate run `50449761322` completed `success` with `Release Gate Summary` success on the exact release commit.
+- Annotated tag `pantheon-base-v0.26.4` points to `f665212343bf95f3d3b72666f327406f05eecf04` (tag object `7124b9d5c34e76a855c50cfcf352fb07f80a4641`).
+- Foundation publish created GitHub Release `pantheon-base-v0.26.4` (published 2026-12-19T06:00:21Z, non-draft, non-prerelease, Latest) with four checksum-valid assets: bundle SHA-256 `c901011a303222484f0eb116dcdd4029f09c874488bb1d9fd8a5d3c376e408e4`, repo.tar SHA-256 `4f39cbdeca856c9bf86e970e3568db1bcd5eddf4b74e3eb48a5fe17fba414143`, each matching its sidecar and local `sha256sum`.
+- Closure evidence, manifest status `completed`, task checklist and freeze report publication wording updated from pending to executed. Maintainer final sign-off on accepted risks and Ops v0.26.4 lock/rebuild remain explicitly pending.
+
 ## Machine Readable
 
 ```json
@@ -54,8 +64,8 @@ Independent read-only release-readiness review of the `pantheon-base-v0.26.4` pa
     },
     {
       "severity": "P2",
-      "status": "follow-up",
-      "summary": "Publication facts (merge commit, Release Gate Summary, tag, asset checksums) recorded after Foundation Release Cut executes"
+      "status": "resolved",
+      "summary": "Publication facts recorded: PR #594 merge f6652123, Release Gate run 50449761322 success, tag pantheon-base-v0.26.4, four checksum-valid assets"
     }
   ],
   "verified": {

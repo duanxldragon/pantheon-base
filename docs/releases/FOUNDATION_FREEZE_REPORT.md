@@ -27,7 +27,7 @@ Released Foundation Baseline:
 
 Post-release Closure (this task, 2026-12-19):
 - Documentation status closure, review record, test correction/coverage, and upload Content-Type hardening are on main after v0.26.3.
-- They are not contained in the immutable v0.26.3 assets or the Ops v0.26.3 lock. A later patch release is needed before Ops consumes these hardening/test changes.
+- They are not contained in the immutable v0.26.3 assets or the Ops v0.26.3 lock. They were delivered in the `pantheon-base-v0.26.4` patch release: commit `f665212343bf95f3d3b72666f327406f05eecf04`, annotated tag object `7124b9d5c34e76a855c50cfcf352fb07f80a4641`, GitHub Release published 2026-12-19T06:00:21Z, four checksum-verified assets (bundle SHA-256 `c901011a303222484f0eb116dcdd4029f09c874488bb1d9fd8a5d3c376e408e4`, repo.tar SHA-256 `4f39cbdeca856c9bf86e970e3568db1bcd5eddf4b74e3eb48a5fe17fba414143`). Ops must lock and rebuild v0.26.4 before consuming this hardening.
 
 Tenant:
 - PASS（公共多租户核心实现与真实 MySQL + Redis 验证通过；独立 CODE/ARCH 审查已归档，发现项已处置，见下方证据）
@@ -72,7 +72,7 @@ Ops Compatibility:
 3. **遗留 `ModeLoader` fail-safe compat**：业务严格路由使用 `NewStrictSettingModeReader`，模式读取失败/非法时拒绝；遗留系统/租户路由的缓存 `ModeLoader` 在配置读取异常时仍回退 compat。该行为为既有 fail-safe 语义，需维护者确认是否在后续安全修复中收紧。
 4. **S3 兼容范围**：本轮真实验证 RustFS 1.1.0；2026-12-19 尝试补测 MinIO 时下载端点返回 HTTP 410 且 Docker daemon 未运行，AWS S3/OSS 无凭据，AWS S3、MinIO、OSS 兼容网关仍未实测，等待有环境时补测或维护者明确接受设计兼容范围。
 5. **浏览器级 UI 验收**：2026-12-19 已在本地隔离 preview 环境补跑现有 Playwright 用例：上传配置/运行时 2/2 PASS，低代码生成器向导 5/5 PASS（生成器 API 为 mock）；不再作为未验证项，但未在 Ops 环境复跑，生成器真实后端交互仍以 LOWCODE-02 证据为准。
-6. **发布边界**：本收尾任务在主分支补充的 Content-Type 安全加固、测试与文档未包含在已发布的 v0.26.3 不可变资产中；正在通过 `pantheon-base-v0.26.4` 补丁发行流程交付（切版完成前不得宣称已交付）；发行事实以 GitHub Release 资产与 `.harness/evidence/2026-12-19-base-v0264-patch-release/summary.md` 为准。Ops 需在发行后按正式资产重新锁定与重建，v0.26.3 不可变资产保持不变。
+6. **发布边界**：本收尾任务在主分支补充的 Content-Type 安全加固、测试与文档未包含在已发布的 v0.26.3 不可变资产中；已通过 `pantheon-base-v0.26.4` 补丁发行交付并核验（GitHub Release 2026-12-19T06:00:21Z，tag object `7124b9d5...`，四个资产 SHA-256 匹配）；发行事实见 `.harness/evidence/2026-12-19-base-v0264-patch-release/summary.md`。Ops 需按正式资产重新锁定与重建，v0.26.3 不可变资产保持不变。
 
 ## Known Limitations
 
@@ -90,4 +90,4 @@ Ops Compatibility:
 
 ## 是否需要重新评审冻结
 
-技术收口已完成，满足进入最终冻结签署的条件。维护者签署前需确认上述 Accepted Risks / 待确认项（尤其发布边界与浏览器/未实测 S3 范围）；如需将主分支 Content-Type 加固交付 Ops，则应执行后续补丁发布流程，不能以 v0.26.3 资产宣称已包含该加固。
+技术收口已完成，满足进入最终冻结签署的条件。维护者签署前需确认上述 Accepted Risks / 待确认项（尤其未实测 S3 范围与其他残留风险）；主分支 Content-Type 加固已通过 `pantheon-base-v0.26.4` 补丁发行交付，Ops 需消费 v0.26.4 正式资产，不能用 v0.26.3 资产宣称已包含该加固。

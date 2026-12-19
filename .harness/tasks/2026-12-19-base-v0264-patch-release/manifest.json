@@ -3,16 +3,23 @@
   "taskId": "2026-12-19-base-v0264-patch-release",
   "title": "Publish pantheon-base-v0.26.4 upload Content-Type hardening and Foundation final-closure patch release",
   "goal": "Deliver the post-v0.26.3 upload Content-Type hardening, setting audit tenant binding fix, real RustFS 1.1.0 integration tests, final-closure docs and browser Playwright results as immutable pantheon-base-v0.26.4 Foundation release with Release Gate Summary success, four checksum-valid assets and truthful metadata.",
-  "status": "in-progress",
+  "status": "completed",
   "priority": "P1",
   "deliveryTier": "L2",
   "primaryLayer": "platform",
-  "dependencyLayers": ["platform", "business/*"],
+  "dependencyLayers": [
+    "platform",
+    "business/*"
+  ],
   "runtimeSensitive": false,
   "activation": "core",
-  "dependencies": ["2026-12-19-base-foundation-final-closure"],
+  "dependencies": [
+    "2026-12-19-base-foundation-final-closure"
+  ],
   "taskDoc": "docs/harness/tasks/2026-12-19-base-v0264-patch-release.task.md",
-  "qualityProfiles": ["ci-workflow"],
+  "qualityProfiles": [
+    "ci-workflow"
+  ],
   "baseline": {
     "mainCommit": "35b5b74b0e1fe47239bd6a433dd7d2c23b072854",
     "publishedFoundationVersion": "pantheon-base-v0.26.3",
@@ -64,7 +71,11 @@
     "template": "admin-platform",
     "overlay": "pantheon-base",
     "ownerLayer": "platform",
-    "coverageDimensions": ["behaviour", "maintainability", "method-health"]
+    "coverageDimensions": [
+      "behaviour",
+      "maintainability",
+      "method-health"
+    ]
   },
   "acceptanceCriteria": [
     "A1 VERSION=0.26.4, CHANGELOG, bilingual release-note index, RELEASE_NOTES_v0.26.4 and cut notes are consistent and truthful pre-publication.",
@@ -115,8 +126,12 @@
   "workspaceContext": {
     "targetRepository": "pantheon-base",
     "repositoryRole": "foundation-source",
-    "upstreamDependencies": ["pantheon-harness"],
-    "downstreamConsumers": ["pantheon-ops"],
+    "upstreamDependencies": [
+      "pantheon-harness"
+    ],
+    "downstreamConsumers": [
+      "pantheon-ops"
+    ],
     "contextSyncExpectation": "required",
     "releaseRequirement": "foundation-release"
   }
