@@ -1,0 +1,4 @@
+- Consume official `pantheon-base-v0.26.4` with `npm run fetch:base-release -- --release pantheon-base-v0.26.4` and rebuild via `npm run rebuild:from-base`.
+- After rebuild, verify downloaded upload files return the canonical Content-Type for their extension, non-image downloads are attachments, and hostile client/object Content-Type values are ignored.
+- No database migration is required by this release.
+- Keep consumer-owned business overlay, permissions, menus, audit and i18n entries unchanged; update `foundation-release.lock.json` to the published v0.26.4 release artifact and run consumer compatibility checks.

@@ -33,11 +33,11 @@ Tenant:
 - PASS（公共多租户核心实现与真实 MySQL + Redis 验证通过；独立 CODE/ARCH 审查已归档，发现项已处置，见下方证据）
 
 Upload:
-- PASS（上传安全修复已发布；真实 RustFS 1.1.0 上传 + 平台代理下载 + 跨租户拒绝通过；本任务补充 Content-Type 加固）
-- 真实 AWS S3 / MinIO / OSS 兼容网关：NOT VERIFIED（仅设计兼容）
+- PASS（上传安全修复已发布；真实 RustFS 1.1.0 上传 + 平台代理下载 + 跨租户拒绝通过；本任务补充 Content-Type 加固；2026-12-19 Playwright 浏览器上传配置/运行时 2/2 PASS）
+- 真实 AWS S3 / MinIO / OSS 兼容网关：NOT VERIFIED（仅设计兼容；MinIO 本机不可用、无 AWS/OSS 凭据）
 
 Low-code:
-- PASS（真实 MySQL + Redis 生成、gofmt、race、vet、build、真实 HTTP CRUD 与 V1 回归通过；Base 前端 type-check/lint/build 与 generator smoke 通过；向导真实浏览器交互未执行）
+- PASS（真实 MySQL + Redis 生成、gofmt、race、vet、build、真实 HTTP CRUD 与 V1 回归通过；Base 前端 type-check/lint/build 与 generator smoke 通过；2026-12-19 Playwright 向导浏览器交互 5/5 PASS，生成器 API 由 page.route 模拟）
 
 Quality Gates:
 - PASS（v0.26.3 release commit 的 CI、Release Gate、Security Gates、SonarCloud、Full Smoke Suite、Core Smoke Tests 等均为 success）
@@ -54,10 +54,10 @@ Ops Compatibility:
 | 多租户最终独立 CODE/ARCH 复审 | PASS（含已处置发现项） | `docs/reviews/TENANT-CODE-ARCH-REVIEW_2026-12-19.md`；独立只读 CLI 两轮审查，复审结论 `APPROVED WITH FINDINGS`；上传 Content-Type 与设置审计租户绑定问题已修复并测试 |
 | 上传安全缺陷修复 | PASS | `docs/reviews/UPLOAD-01_IMPLEMENTATION_REPORT.md`；`go test -count=1 ./pkg/upload ./modules/system/config/setting ./internal/middleware` 通过 |
 | 真实 S3-compatible 集成（RustFS 1.1.0） | PASS | 本机隔离 RustFS 1.1.0：`TestServiceStoreUsesRealS3WhenConfigured`、`TestServeUploadedFileS3_RealStorageUploadAndDownload` 通过（真实上传、平台代理下载、跨租户拒绝）；证据见 `.harness/evidence/2026-12-19-base-foundation-final-closure/summary.md` |
-| 其他 S3-compatible 实现（AWS S3、MinIO、OSS 网关） | NOT VERIFIED | 仅设计兼容；未执行端到端验收，不得写成已验证 |
-| 上传前端消费者与配置页 | PASS（自动化）/ NOT EXECUTED（浏览器交互） | Base `frontend` type-check、lint、build 通过；`ProfileCenter.test.tsx` + `useUserList.joinTenant.test.tsx` 11/11；现有 Playwright 上传 smoke 用例存在于 `frontend/tests/smoke/system/system-config.spec.ts`，本任务未启动隔离浏览器环境执行 |
+| 其他 S3-compatible 实现（AWS S3、MinIO、OSS 网关） | NOT VERIFIED | 仅设计兼容；未执行端到端验收，不得写成已验证。2026-12-19 补测尝试：本机 MinIO 下载端点返回 HTTP 410，Docker daemon 未运行；AWS S3/OSS 无可用凭据 |
+| 上传前端消费者与配置页 | PASS（自动化 + 浏览器） | Base `frontend` type-check、lint、build 通过；`ProfileCenter.test.tsx` + `useUserList.joinTenant.test.tsx` 11/11；2026-12-19 在本地 preview 后端（重建 main 二进制，127.0.0.1:8080）+ Vite 前端（127.0.0.1:5173）执行 Playwright 上传用例 `system-config.spec.ts -g upload` 2/2 PASS（存储驱动选择 UI、上传配置影响运行时上传/代理下载/类型拒绝），见 `.harness/evidence/2026-12-19-base-foundation-final-closure/commands.json` |
 | 低代码生成物真实运行 | PASS | `docs/reviews/LOWCODE-02_IMPLEMENTATION_REPORT.md`；回执 `.harness/evidence/2026-11-07-ops-formal-queue-foundation-gaps/resume-o4-generator-exports/3c31c0b1-4f5f-4825-8920-590ecb6a02f7/receipt.json`，`success: true`，无 SKIP |
-| 低代码前端构建与专项验收 | PASS（自动化）/ NOT EXECUTED（向导真实交互） | Base `frontend` type-check/lint/build 通过；`test:generator:smoke` 通过（generator quality 20 tests、dashboard widget 1 test、lowcode smoke basic/enterprise/many-to-many 均 gofmt/tsc 通过）；Playwright 向导交互未执行 |
+| 低代码前端构建与专项验收 | PASS（自动化 + 浏览器） | Base `frontend` type-check/lint/build 通过；`test:generator:smoke` 通过（generator quality 20 tests、dashboard widget 1 test、lowcode smoke basic/enterprise/many-to-many 均 gofmt/tsc 通过）；2026-12-19 Playwright 浏览器执行 `module-governance.spec.ts` 5/5 PASS（模块重新注册、生成器覆盖确认、系统域模块名校验、数据源占位与错误、生成器工作台入口；生成器 API 由 `page.route` 模拟）；真实生成器后端运行沿用 LOWCODE-02 证据 |
 | 质量门禁全量 | PASS | release commit `f6ed744c...` 上 GitHub workflows：CI、Release Gate、Code Quality Gates、Security Gates、Core Smoke Tests、Full Smoke Suite、SonarCloud、Lint Workflows 均 `success` |
 | Foundation Release 切版与不可变资产 | PASS | GitHub Release `pantheon-base-v0.26.3`，annotated tag 指向 `f6ed744c...`，4 个资产校验值匹配（见上方摘要） |
 | Ops 消费锁定与兼容构建 | PASS | `pantheon-ops` `foundation-release.lock.json` 锁定 v0.26.3（baseCommit `f6ed744c...`，bundle/repoSnapshot SHA-256 匹配），PR #294 已合并为 `440ea0c0...` |
@@ -70,9 +70,9 @@ Ops Compatibility:
 1. **兼容模式下载授权**：已认证用户凭 `objectKey` 可通过平台下载代理读取文件（既有“认证即能力”合同）；multi 模式仅校验 `t{tenantID}/` 前缀，不做文件所有者 ACL 二次授权。本轮未改变该合同。
 2. **租户级 `upload.*` 配置权限边界**：`upload.Service` 以未绑定租户的 `SettingService` 读取全局配置（`tenantScope` 仅 `tenant_id=0`）；租户写操作通过 `boundService(c).UpdateGroup` 只创建/更新该租户自己的覆盖行，不能修改全局行或改变上传运行时策略。设置更新路由受 `system:setting:update` 权限与审计约束。该“租户覆盖不影响上传运行时”的行为已按代码确认；如未来需要租户级上传策略，应单独合同变更与专项测试。
 3. **遗留 `ModeLoader` fail-safe compat**：业务严格路由使用 `NewStrictSettingModeReader`，模式读取失败/非法时拒绝；遗留系统/租户路由的缓存 `ModeLoader` 在配置读取异常时仍回退 compat。该行为为既有 fail-safe 语义，需维护者确认是否在后续安全修复中收紧。
-4. **S3 兼容范围**：本轮真实验证 RustFS 1.1.0；AWS S3、MinIO、OSS 兼容网关未实测，等待补测或维护者明确接受设计兼容范围。
-5. **浏览器级 UI 验收**：上传前端消费者/配置页与低代码向导自动构建、单测、生成器 smoke 已通过，但真实浏览器交互回归未在本任务隔离执行；建议后续在 Ops 或 Base 隔离环境补跑现有 Playwright 用例。
-6. **发布边界**：本收尾任务在主分支补充的 Content-Type 安全加固、测试与文档未包含在已发布的 v0.26.3 不可变资产中；需要维护者决定是否切 v0.26.4 补丁发布并由 Ops 消费。
+4. **S3 兼容范围**：本轮真实验证 RustFS 1.1.0；2026-12-19 尝试补测 MinIO 时下载端点返回 HTTP 410 且 Docker daemon 未运行，AWS S3/OSS 无凭据，AWS S3、MinIO、OSS 兼容网关仍未实测，等待有环境时补测或维护者明确接受设计兼容范围。
+5. **浏览器级 UI 验收**：2026-12-19 已在本地隔离 preview 环境补跑现有 Playwright 用例：上传配置/运行时 2/2 PASS，低代码生成器向导 5/5 PASS（生成器 API 为 mock）；不再作为未验证项，但未在 Ops 环境复跑，生成器真实后端交互仍以 LOWCODE-02 证据为准。
+6. **发布边界**：本收尾任务在主分支补充的 Content-Type 安全加固、测试与文档未包含在已发布的 v0.26.3 不可变资产中；正在通过 `pantheon-base-v0.26.4` 补丁发行流程交付（切版完成前不得宣称已交付）；发行事实以 GitHub Release 资产与 `.harness/evidence/2026-12-19-base-v0264-patch-release/summary.md` 为准。Ops 需在发行后按正式资产重新锁定与重建，v0.26.3 不可变资产保持不变。
 
 ## Known Limitations
 

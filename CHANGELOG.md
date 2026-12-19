@@ -6,6 +6,14 @@ Pantheon Base 方法追踪记录。方法论本体位于 `pantheon-harness`。
 
 ---
 
+## [pantheon-base-v0.26.4] — 2026-12-19
+
+- Harden shared file upload Content-Type handling: upload object metadata and local/S3 download Content-Type headers use canonical server-side MIME types from the validated extension; non-image downloads force attachment; hostile client multipart Content-Type and stored object metadata are ignored.
+- Bind setting update audit payload to the tenant-scoped service in `UpdateSettingGroup`.
+- Add real S3-compatible integration tests (RustFS 1.1.0) for upload, platform proxy download and cross-tenant denial, plus hostile/client Content-Type regression tests.
+- Close Foundation final evidence: update freeze report, split tenant contract §2.7, archive independent tenant code/arch review, add browser Playwright smoke for upload config/runtime (2/2) and low-code generator wizard (5/5), and update upload/storage design docs.
+- No business API, database migration, permission, menu, audit or i18n contract changes.
+
 ## [pantheon-base-v0.26.3] — 2026-12-18
 
 - Harden shared file upload: S3 file URLs always route through the platform download proxy; unreadable upload config and non-positive size limits fail closed; max file size is enforced before reading the request body; local writes use atomic temp-file rename and block symlink escapes; uploaded bytes are checked against extension signatures for all allowed file types; the global 10MB body limit exempts only the upload endpoint while the handler enforces the configured limit.

@@ -1,0 +1,3 @@
+- Shared backend upload behavior changes: download Content-Type is generated server-side from the canonical extension MIME type for local and S3 storage; non-image downloads force `Content-Disposition: attachment`; client multipart Content-Type and stored object metadata are ignored.
+- Shared system setting behavior changes: setting group update audit payload uses the tenant-bound service, so audit rows follow the updating tenant context.
+- No database migration, business API, permission, menu, audit or i18n contract changes. `pantheon-ops` must lock `pantheon-base-v0.26.4`, rebuild from the official asset and run its compatibility verification. Immutable `pantheon-base-v0.26.3` assets remain unchanged.

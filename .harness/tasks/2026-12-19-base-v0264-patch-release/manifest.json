@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "taskId": "2026-12-19-base-v0264-patch-release",
+  "title": "Publish pantheon-base-v0.26.4 upload Content-Type hardening and Foundation final-closure patch release",
+  "goal": "Deliver the post-v0.26.3 upload Content-Type hardening, setting audit tenant binding fix, real RustFS 1.1.0 integration tests, final-closure docs and browser Playwright results as immutable pantheon-base-v0.26.4 Foundation release with Release Gate Summary success, four checksum-valid assets and truthful metadata.",
+  "status": "in-progress",
+  "priority": "P1",
+  "deliveryTier": "L2",
+  "primaryLayer": "platform",
+  "dependencyLayers": ["platform", "business/*"],
+  "runtimeSensitive": false,
+  "activation": "core",
+  "dependencies": ["2026-12-19-base-foundation-final-closure"],
+  "taskDoc": "docs/harness/tasks/2026-12-19-base-v0264-patch-release.task.md",
+  "qualityProfiles": ["ci-workflow"],
+  "baseline": {
+    "mainCommit": "35b5b74b0e1fe47239bd6a433dd7d2c23b072854",
+    "publishedFoundationVersion": "pantheon-base-v0.26.3",
+    "publishedFoundationCommit": "f6ed744cf7ea2a067e894e6f1c6a5f0a96229498",
+    "opsLockCommit": "440ea0c099c8966cd0fac3e63bd36a79cafeae31"
+  },
+  "scope": {
+    "in": [
+      "Prepare VERSION 0.26.4, CHANGELOG, bilingual release-note index, RELEASE_NOTES_v0.26.4.md and cut notes",
+      "Record browser Playwright results (upload 2/2, low-code wizard 5/5) and S3-provider not-verified status in freeze report and closure evidence",
+      "After merge and Release Gate Summary success on the exact release commit, create annotated tag pantheon-base-v0.26.4 and publish four checksum-valid assets through foundation-release-cut.yml",
+      "Complete task packet, evidence and review artifacts; run harness/docs checks"
+    ],
+    "out": [
+      "Editing already-published v0.26.3 tag/assets or rewriting frozen historical release notes",
+      "New Base product features beyond the already-merged closure hardening",
+      "Ops lock/rebuild and Ops O4 resource acceptance",
+      "Declaring AWS S3/MinIO/OSS or maintainer sign-off as verified/accepted"
+    ]
+  },
+  "expectedFiles": {
+    "create": [
+      "docs/release-notes/RELEASE_NOTES_v0.26.4.md",
+      ".harness/evidence/2026-12-19-base-v0264-patch-release/notes/release-notes.md",
+      ".harness/evidence/2026-12-19-base-v0264-patch-release/notes/upgrade-notes.md",
+      ".harness/evidence/2026-12-19-base-v0264-patch-release/notes/consumer-impact.md",
+      ".harness/tasks/2026-12-19-base-v0264-patch-release/manifest.json",
+      "docs/harness/tasks/2026-12-19-base-v0264-patch-release.task.md",
+      ".harness/evidence/2026-12-19-base-v0264-patch-release/summary.md",
+      ".harness/evidence/2026-12-19-base-v0264-patch-release/commands.json",
+      ".harness/evidence/2026-12-19-base-v0264-patch-release/review.md"
+    ],
+    "modify": [
+      "VERSION",
+      "CHANGELOG.md",
+      "docs/release-notes/README.md",
+      "docs/release-notes/README.en.md",
+      "docs/releases/FOUNDATION_FREEZE_REPORT.md",
+      ".harness/evidence/2026-12-19-base-foundation-final-closure/summary.md",
+      ".harness/evidence/2026-12-19-base-foundation-final-closure/commands.json"
+    ],
+    "doNotTouch": [
+      "Published pantheon-base-v0.26.3 tag, checksums and release assets",
+      "Frozen historical release notes",
+      "pantheon-ops source and Ops O4 acceptance records"
+    ]
+  },
+  "harnessProfile": {
+    "template": "admin-platform",
+    "overlay": "pantheon-base",
+    "ownerLayer": "platform",
+    "coverageDimensions": ["behaviour", "maintainability", "method-health"]
+  },
+  "acceptanceCriteria": [
+    "A1 VERSION=0.26.4, CHANGELOG, bilingual release-note index, RELEASE_NOTES_v0.26.4 and cut notes are consistent and truthful pre-publication.",
+    "A2 Browser Playwright results and S3-provider not-verified status are recorded without overstating unverified scope.",
+    "A3 Annotated tag pantheon-base-v0.26.4 resolves to the release commit and Foundation Release Cut publishes GitHub Release with four checksum-valid assets and non-placeholder notes.",
+    "A4 Evidence, task packet and review are complete and harness checks pass.",
+    "A5 No credential leakage or unrelated scope changes."
+  ],
+  "verificationPlan": {
+    "commands": [
+      "cd frontend && PANTHEON_EXTERNAL_WEB_SERVER=1 npx.cmd playwright test tests/smoke/system/system-config.spec.ts -g \"upload\" --config playwright.config.ts --workers=1",
+      "cd frontend && PANTHEON_EXTERNAL_WEB_SERVER=1 npx.cmd playwright test tests/smoke/system/governance/module-governance.spec.ts --config playwright.config.ts --workers=1",
+      "node scripts/frontmatter-check.mjs && node scripts/harness/check-encoding.mjs --root . --strict && npm run check:structure && npm run check:task-packet && node scripts/harness/check-evidence.mjs --root . .harness/evidence/2026-12-19-base-v0264-patch-release/commands.json && node scripts/harness/check-review.mjs --root . --strict .harness/evidence/2026-12-19-base-v0264-patch-release/review.md && npm run check:ui-quality-gate && git diff --check",
+      "gh pr checks <release-pr>",
+      "gh workflow run foundation-release-cut.yml ...",
+      "gh release view pantheon-base-v0.26.4 --json assets,targetCommitish,body"
+    ],
+    "runtimeEvidence": [
+      "Browser Playwright upload config/runtime 2/2 and low-code wizard 5/5 PASS on 2026-12-19",
+      "Release Gate Summary success on exact release commit, four release assets with SHA-256 verification"
+    ]
+  },
+  "executionRoles": {
+    "implementerPosture": "prepare consistent release materials, merge release PR with green gates, tag and publish v0.26.4 through official Foundation Release Cut workflow",
+    "reviewerPosture": [
+      "verify release materials and SemVer/version-line consistency",
+      "verify gate evidence, tag and asset checksums bind to exact release commit",
+      "verify no credentials or unverified claims"
+    ]
+  },
+  "humanGates": [
+    "Maintainer instruction: complete remaining Foundation closure items including v0.26.4 patch release and browser acceptance.",
+    "Maintainer final sign-off on accepted risks (S3 provider compatibility range, objectKey download authorization contract, legacy ModeLoader fail-safe compat) remains separate and pending."
+  ],
+  "linkage": {
+    "taskManifest": ".harness/tasks/2026-12-19-base-v0264-patch-release/manifest.json",
+    "taskDoc": "docs/harness/tasks/2026-12-19-base-v0264-patch-release.task.md",
+    "evidenceDir": ".harness/evidence/2026-12-19-base-v0264-patch-release/",
+    "summaryFile": ".harness/evidence/2026-12-19-base-v0264-patch-release/summary.md",
+    "reviewFile": ".harness/evidence/2026-12-19-base-v0264-patch-release/review.md",
+    "changeRef": "none",
+    "planRefs": [
+      "docs/designs/FOUNDATION_RELEASE_MODEL.md",
+      "docs/VERSION_MANAGEMENT_GUIDE.md",
+      "docs/releases/FOUNDATION_FREEZE_REPORT.md"
+    ]
+  },
+  "workspaceContext": {
+    "targetRepository": "pantheon-base",
+    "repositoryRole": "foundation-source",
+    "upstreamDependencies": ["pantheon-harness"],
+    "downstreamConsumers": ["pantheon-ops"],
+    "contextSyncExpectation": "required",
+    "releaseRequirement": "foundation-release"
+  }
+}
