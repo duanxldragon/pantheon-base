@@ -20,3 +20,11 @@ Base standalone authorizes only the system workspace, so the switcher does not r
 ## Release
 
 `VERSION` is `0.23.0`. Release notes and the CHANGELOG entry are prepared; publication and Ops lock follow after the merged candidate passes the hosted gates.
+
+## Closeout (2026-12-19)
+
+- Disposition: `completed`.
+- Basis: 工作区注册表、按 URL 激活、授权可见性与登录落点已随 pantheon-base-v0.23.0 发布（tag 指向 b9158fd5），并由 pantheon-ops 在 v0.24.0 消费链（PR #266 / f651726a，v0.22.0→v0.24.0 继承）继承；后续 v0.24.2/v0.26.3 的尾斜杠归一化、Radio.Group 无障碍与菜单按工作区过滤修复已验证。2026-12-19 补记独立只读收口审查（approved with documented P2 follow-up），记录非阻断 P2 后续（历史 hosted Release Gate Summary 未归档、登录落点 plan entitlement 过滤防御性改进），A1–A5 达成，最终验收随维护者收口指令完成。
+- Independent closeout review: `.harness/evidence/2026-12-14-base-shell-workspace-switcher/review.md` records approved with documented P2 follow-up and resolves the historical gateway-503 review gap; original blocked self-review remains preserved above.
+- Follow-up P2 notes: hosted Release Gate Summary run ID was not archived in task evidence; `DefaultHomeRedirect` plan-entitlement filtering and distinguishing later verified fixes (v0.24.2/v0.26.3) are documented non-blocking follow-ups.
+- Evidence: historical implementation, verification and release artifacts remain preserved; this closeout updates task lifecycle disposition only.

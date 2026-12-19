@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "taskId": "2026-12-19-base-task-closeout",
+  "repo": "pantheon-base",
+  "evidenceState": "exercised",
+  "runtimeSensitive": false,
+  "agent": {
+    "tool": "other",
+    "adapter": "windows"
+  },
+  "candidate": {
+    "workingTreeDirty": true,
+    "baseVersion": "pantheon-base-v0.26.4",
+    "baseCommit": "aa2d5a231f0d57fcb6b3247382b80945aa504bd9",
+    "branch": "docs/base-task-truth-closeout"
+  },
+  "commands": [
+    {
+      "command": "npm run check:docs-frontmatter",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "Frontmatter check passed: 586 docs checked, 438 with frontmatter, 148 without (informational)."
+    },
+    {
+      "command": "npm run check:task-packet",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "Task packet schema check passed for all current packets including the new closeout packet; pre-existing legacy warnings remain non-blocking."
+    },
+    {
+      "command": "npm run check:harness-evidence",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "Strict evidence check passed with 0 errors / 0 warnings after repairing phase8 commands.json linkage/knownGaps and adding closeout commands."
+    },
+    {
+      "command": "npm run check:harness-review",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "Strict review check passed with 0 errors across current evidence reviews; 8 historical artifacts remain exempted by the existing legacy allowlist."
+    },
+    {
+      "command": "npm run check:harness-runtime-evidence",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "Strict runtime-evidence check passed with 0 errors; one pre-existing warning concerns external provider evidence on task 2026-12-19-base-foundation-final-closure and is outside this task."
+    },
+    {
+      "command": "npm run check:ui-quality-gate",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "Strict UI quality gate passed with 0 findings."
+    },
+    {
+      "command": "node ../pantheon-harness/scripts/harness/render-task-index.mjs --root . --write && node ../pantheon-harness/scripts/harness/render-task-index.mjs --root . --check",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "TASK_INDEX generated and verified: planned 0, in-progress 0, completed 31, abandoned 0; live manifest count 31 all completed."
+    },
+    {
+      "command": "npm run check:structure",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "Structure contract check passed with 0 findings across tracked files."
+    },
+    {
+      "command": "npm run check:harness-docs && npm run check:harness-inventory && npm run check:harness-encoding",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "Docs link check 0 findings, docs inventory strict 0 findings, encoding strict 0 findings across scanned files."
+    },
+    {
+      "command": "git diff --check",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "No whitespace errors; diff limited to task/evidence/status/index and current-truth documentation."
+    }
+  ],
+  "knownGaps": [
+    "Maintainer final written sign-off on Foundation accepted risks remains pending.",
+    "AWS S3, MinIO and OSS compatible gateways remain NOT VERIFIED; only RustFS 1.1.0 was verified.",
+    "Historical closeout P2 follow-ups are documented in the GraphStage and workspace-switcher review records without changing product source."
+  ],
+  "linkage": {
+    "taskManifest": ".harness/tasks/2026-12-19-base-task-closeout/manifest.json",
+    "taskDoc": "docs/harness/tasks/2026-12-19-base-task-closeout.task.md",
+    "evidenceDir": ".harness/evidence/2026-12-19-base-task-closeout/",
+    "summaryFile": ".harness/evidence/2026-12-19-base-task-closeout/summary.md",
+    "reviewFile": ".harness/evidence/2026-12-19-base-task-closeout/review.md",
+    "changeRef": "none",
+    "planRefs": [
+      "docs/designs/FOUNDATION_RELEASE_MODEL.md",
+      "docs/harness/REVIEW_LOOP_SPEC.md"
+    ]
+  },
+  "completedAt": "2026-12-19"
+}

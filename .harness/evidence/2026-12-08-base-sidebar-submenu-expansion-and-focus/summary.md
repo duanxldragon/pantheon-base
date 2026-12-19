@@ -34,3 +34,9 @@ Diagnosed the cross-repo boundary between `pantheon-base` (`platform` layer shar
 - `pantheon-base` root: `check-method-consumption`, `npm run check:ui-quality-gate` (0 findings), `npm run check:structure` (0 findings across 4,852 files), `npm run check:task-packet`, `npm run check:harness-encoding` (0 findings across 3,674 files).
 - Real Chromium Playwright verification (`1440×900` light/dark & `390×844` mobile): all 5 behavioral checks `PASS` (`singleHistoryPushOnLeafClick`, `childDirectLandingExpandAndHighlight`, `singleAuthorizedVisibleChild`, `zeroVisibleChildrenPresentation`, `mouseAndKeyboardExpansion`), 0px overflow, `consoleErrors=[]`, 4 screenshots + `sidebar-browser-receipt.json` saved.
 - **Explicit Cross-Repo Sync Gap**: Per `Base-first` rule (`docs/WORKSPACE_INHERITANCE.md`), `pantheon-ops` remains locked to `pantheon-base-v0.20.0` (`0` shared drift) and will consume this fix automatically when `pantheon-base-v0.21.0` Foundation Release is published and upgraded via `fetch:base-release` + `rebuild:from-base`.
+
+## Closeout (2026-12-19)
+
+- Disposition: `completed`.
+- Basis: 共享侧栏展开、键盘/焦点与可见子项修复已实现并通过独立评审及 Chromium 证据，随 pantheon-base-v0.21.1 发布，pantheon-ops 通过 PR #256（c8bea15c）消费并回归；最终验收随 2026-12-19 维护者收口指令完成。
+- Evidence: historical implementation, verification and review artifacts above remain preserved; this closeout updates task lifecycle disposition only.

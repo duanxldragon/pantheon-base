@@ -3,7 +3,17 @@
   "taskId": "2026-12-15-base-graphstage-fit-view",
   "title": "Base GraphStage fitView padding and layout-change auto-fit",
   "goal": "Fix shared GraphStage fitView padding and refit automatically when layered layout positions change, then publish patch release v0.24.1 for Ops consumption.",
-  "status": "in-progress",
+  "status": "completed",
+  "closedAt": "2026-12-19",
+  "disposition": "completed",
+  "closeout": {
+    "date": "2026-12-19",
+    "outcome": "completed",
+    "disposition": "completed",
+    "basis": "GraphStage fitView 百分比 padding 与布局变化自动适配已通过独立评审（approved with documented P2 follow-up）、单测与渲染证据，随 pantheon-base-v0.24.1 发布，pantheon-ops 通过 PR #268（732747b6）消费并移除临时 workaround；最终验收随 2026-12-19 维护者收口指令完成。",
+    "supersededBy": [],
+    "authorizedBy": "maintainer instruction 2026-12-19: continue and close remaining planned unfinished pantheon-base tasks"
+  },
   "priority": "P1",
   "deliveryTier": "L2",
   "primaryLayer": "platform",

@@ -2,8 +2,8 @@
 title: Base GraphStage 图基础设施与 React Flow 引入
 doc_type: Remediation
 layer: platform
-status: Active
-updated_at: 2026-12-14
+status: Archived
+updated_at: 2026-12-19
 linked_contracts:
   - docs/contracts/PLATFORM_CONTRACT.md
   - docs/designs/FOUNDATION_RELEASE_MODEL.md
@@ -170,7 +170,9 @@ platform
 - [x] Implementation complete (component + tokens + tests)
 - [x] Verification run or exception recorded
 - [x] Evidence saved or summarized
-- [ ] Review completed
+- [x] Review completed
 - [x] Visual evidence captured
-- [ ] Foundation Release published
-- [ ] Ops consumption verified
+- [x] Foundation Release published
+- [x] Ops consumption verified
+
+Closeout (2026-12-19): independent read-only closeout review recorded in `.harness/evidence/2026-12-14-base-graphstage/review.md` (approved with documented P2 follow-up); release facts: pantheon-base-v0.24.0 (Ops PR #266 / f651726a) and fitView follow-up pantheon-base-v0.24.1 (Ops PR #268 / 732747b6).

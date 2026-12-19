@@ -2,8 +2,8 @@
 title: Base IAM list improvements and Foundation v0.22.0
 doc_type: Remediation
 layer: system/iam
-status: Active
-updated_at: 2026-12-11
+status: Archived
+updated_at: 2026-12-19
 linked_contracts:
   - docs/contracts/SYSTEM_IAM_CONTRACT.md
   - docs/designs/FOUNDATION_RELEASE_MODEL.md
@@ -177,7 +177,7 @@ Ops consumes the official assets, rebuilds the overlay, and verifies shared drif
 - [x] Regression sensor added
 - [x] Delivery governance gates declared
 - [x] Contract anchors read
-- [ ] Verification run or exception recorded
-- [ ] Evidence saved or summarized
-- [ ] Review completed
-- [ ] Publication and consumer lock verified
+- [x] Verification run or exception recorded
+- [x] Evidence saved or summarized
+- [x] Review completed
+- [x] Publication and consumer lock verified

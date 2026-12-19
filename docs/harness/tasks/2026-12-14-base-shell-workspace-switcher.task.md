@@ -2,8 +2,8 @@
 title: Base shell workspace switcher and Foundation v0.23.0
 doc_type: Remediation
 layer: platform
-status: Active
-updated_at: 2026-12-14
+status: Archived
+updated_at: 2026-12-19
 linked_contracts:
   - docs/contracts/PLATFORM_CONTRACT.md
   - docs/designs/FOUNDATION_RELEASE_MODEL.md
@@ -174,7 +174,9 @@ Ops consumes the official assets, rebuilds the overlay, registers its own worksp
 - [x] Regression sensor added
 - [x] Delivery governance gates declared
 - [x] Contract anchors read
-- [ ] Verification run or exception recorded
-- [ ] Evidence saved or summarized
-- [ ] Review completed
-- [ ] Publication and consumer lock verified
+- [x] Verification run or exception recorded
+- [x] Evidence saved or summarized
+- [x] Review completed
+- [x] Publication and consumer lock verified
+
+Closeout (2026-12-19): independent read-only closeout review recorded in `.harness/evidence/2026-12-14-base-shell-workspace-switcher/review.md` (approved with documented P2 follow-up); released as pantheon-base-v0.23.0 (tag target b9158fd5) and consumed by pantheon-ops via the v0.24.0 Foundation lock/rebuild chain (PR #266 / f651726a).

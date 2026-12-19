@@ -3,7 +3,17 @@
   "taskId": "2026-12-08-base-sidebar-submenu-expansion-and-focus",
   "title": "Shared sidebar submenu expansion, keyboard activation, direct-landing highlight, and visibility boundary fixes",
   "goal": "Fix shared sidebar mouse/keyboard submenu expansion, direct-landing auto-expand and highlight on routable and directory parents, single authorized child fallback, zero visible child presentation, and duplicate leaf history pushes.",
-  "status": "in-progress",
+  "status": "completed",
+  "closedAt": "2026-12-19",
+  "disposition": "completed",
+  "closeout": {
+    "date": "2026-12-19",
+    "outcome": "completed",
+    "disposition": "completed",
+    "basis": "共享侧栏展开、键盘/焦点与可见子项修复已实现并通过独立评审及 Chromium 证据，随 pantheon-base-v0.21.1 发布，pantheon-ops 通过 PR #256（c8bea15c）消费并回归；最终验收随 2026-12-19 维护者收口指令完成。",
+    "supersededBy": [],
+    "authorizedBy": "maintainer instruction 2026-12-19: continue and close remaining planned unfinished pantheon-base tasks"
+  },
   "priority": "P1",
   "deliveryTier": "L2",
   "primaryLayer": "platform",

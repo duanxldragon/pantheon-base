@@ -40,3 +40,9 @@ Applied a restrained visual polish pass to the shared `pantheon-base` shell, tab
 - Existing visual baseline snapshots/CI Playwright suites run on the PR/main CI; this pass refreshed local rendered screenshots only and did not regenerate hosted snapshots.
 - Loading/error/forbidden states were verified on the user list via route interception; other pages rely on shared `PageLoading`/`PageRequestError`/`PageEmpty` components and existing smoke suites.
 - Full keyboard focus/zoom-200 states rely on existing UI contracts; screenshots cover default and dark/light rendering.
+
+## Closeout (2026-12-19)
+
+- Disposition: `completed`.
+- Basis: 共享壳层/列表/仪表盘视觉精修已通过独立评审（approved with documented P2 follow-up）与 26 张渲染证据，随 pantheon-base-v0.24.2 发布，pantheon-ops 通过 PR #270（1af44e6e）消费；最终验收随 2026-12-19 维护者收口指令完成。
+- Evidence: historical implementation, verification and review artifacts above remain preserved; this closeout updates task lifecycle disposition only.

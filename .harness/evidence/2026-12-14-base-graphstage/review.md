@@ -57,3 +57,87 @@
 ## 结论
 
 实现质量达到“可进入 Ops 集成验证”的水平；**未达到发布/结单条件**。必须先完成独立评审、Foundation Release 授权与 Ops 真实场景验收。
+
+## Independent Closeout Review (2026-12-19)
+
+Independent read-only reviewer subagent (`ses_d72a6a395ffeRuHSyNFoO16FI1`) re-reviewed task `2026-12-14-base-graphstage` for historical closeout against shipped `pantheon-base-v0.24.0`, the later `2026-12-15-base-graphstage-fit-view` independent review, Ops GraphStage consumption evidence, and v0.24.1 consumption. No P0/P1 defect remains. One P2 bookkeeping closure item is resolved by this closeout; remaining P2 items are documented non-blocking follow-ups.
+
+### Closeout Findings
+
+- P2 resolved by closeout: historical manifest/task packet/review/TASK_INDEX `in-progress` or self-review-only state updated to completed lifecycle with v0.24.0/v0.24.1 and Ops consumption linkage.
+- P2 documented follow-up: standalone GraphStage edge deletion is not user-reachable (`deleteKeyCode={null}` and no built-in delete affordance); Ops supplies toolbar/keyboard deletion and calls the removal path directly. Clarify the public contract or add a reachable path in a future Base change.
+- P2 documented follow-up: `GraphStageLabels.edgeAriaLabel` is declared but unused; either implement edge accessible naming or remove the unused label field in a future Base change.
+- P2 documented follow-up: actual consumed application chunk size is not recorded beyond library build and Bundlephobia estimates.
+- P2 documented follow-up: reduced-motion CSS only disables node transition; React Flow internal animations remain library-controlled; Base unit coverage for some interaction branches relies on Ops Playwright integration coverage.
+
+### Acceptance Criteria Confirmed
+
+- A1 met: light/dark nodes, edges, status, toolbar and inspector render with theme-derived `--graph-*` tokens.
+- A2 met with documented P2 caveat: selection, connect, zoom/pan/fit and read-only paths implemented; edge deletion is supplied by Ops toolbar/keyboard in current consumption.
+- A3 met: dagre layered layout tests cover branched graphs, siblings, dangling/self edges, and empty graphs; fit tests cover layered re-layout.
+- A4 met: keyboard focus-visible, injectable empty/error slots, labels injected without business i18n keys.
+- A5 met: historical commands record type-check, unit, build and build:lib; later fit-view patch records updated verification.
+- A6 met: official `pantheon-base-v0.24.0` assets consumed by Ops PR #266; v0.24.1 fitView patch consumed by Ops PR #268.
+
+## Machine Readable
+
+```json
+{
+  "taskId": "2026-12-14-base-graphstage",
+  "reviewer": "independent read-only reviewer subagent (ses_d72a6a395ffeRuHSyNFoO16FI1)",
+  "reviewedAt": "2026-12-19",
+  "verdict": "approved with documented P2 follow-up",
+  "decision": "approved with documented P2 follow-up",
+  "scope": "Independent read-only historical closeout review of Base GraphStage (React Flow 13.1.0 + dagre 3.1.5) foundation, v0.24.0 release, Ops consumption, v0.24.1 fitView patch consumed by Ops, and later independent fit-view review.",
+  "findings": [
+    {
+      "severity": "P2",
+      "status": "resolved",
+      "blocking": false,
+      "summary": "Historical in-progress/self-review-only task state was updated by this closeout with v0.24.0/v0.24.1 and Ops consumption linkage."
+    },
+    {
+      "severity": "P2",
+      "status": "documented-gap",
+      "blocking": false,
+      "summary": "Standalone GraphStage edge deletion is not user-reachable because deleteKeyCode is null and no built-in delete affordance exists; Ops supplies toolbar/keyboard deletion."
+    },
+    {
+      "severity": "P2",
+      "status": "documented-gap",
+      "blocking": false,
+      "summary": "GraphStageLabels.edgeAriaLabel is declared but unused; edge accessible naming is not implemented."
+    },
+    {
+      "severity": "P2",
+      "status": "documented-gap",
+      "blocking": false,
+      "summary": "Actual consumed application chunk size delta is not quantitatively recorded beyond library build and Bundlephobia estimates."
+    },
+    {
+      "severity": "P2",
+      "status": "documented-gap",
+      "blocking": false,
+      "summary": "Reduced-motion CSS only disables node transition and Base unit tests do not directly cover every interaction branch; Ops Playwright supplies integration coverage."
+    }
+  ],
+  "acceptanceCriteria": {
+    "A1": "met",
+    "A2": "met-with-documented-p2-caveat",
+    "A3": "met",
+    "A4": "met",
+    "A5": "met",
+    "A6": "met"
+  },
+  "linkage": {
+    "taskManifest": ".harness/tasks/2026-12-14-base-graphstage/manifest.json",
+    "evidence": ".harness/evidence/2026-12-14-base-graphstage/commands.json",
+    "reviewFile": ".harness/evidence/2026-12-14-base-graphstage/review.md",
+    "changeRef": "none",
+    "planRefs": [
+      "docs/designs/FRONTEND_COMPONENT_PLAN.md",
+      "docs/designs/FOUNDATION_RELEASE_MODEL.md"
+    ]
+  }
+}
+```

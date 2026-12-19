@@ -38,7 +38,7 @@ Approved with documented follow-up; all closeout follow-ups resolved. No P0/P1 b
 {
   "taskId": "2026-12-16-base-design-system-phase8",
   "reviewer": "independent read-only reviewer subagent (ses_d822facd7ffeyBKfYI0Cr7YWR2)",
-  "verdict": "approved_with_documented_follow_up",
+  "verdict": "approved with documented P2 follow-up",
   "scope": "Read-only review across pantheon-base branch docs/design-system-phase8-final-acceptance over 58caed65 and pantheon-ops branch feat/ops-design-system-phase8 over 02cfea32: Design System Phase 8 docs/acceptance matrix, Phase 6 removal, Base checks, Ops inheritance closure and WIP preservation.",
   "findings": [
     {

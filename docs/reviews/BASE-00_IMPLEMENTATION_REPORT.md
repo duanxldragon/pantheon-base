@@ -2,8 +2,8 @@
 title: BASE-00 最新代码基线复核实施报告
 doc_type: Assessment
 layer: platform
-status: Active
-updated_at: 2026-12-18
+status: Archived
+updated_at: 2026-12-19
 linked_contracts:
   - docs/contracts/PLATFORM_CONTRACT.md
   - docs/contracts/TENANT_CONTRACT_V1.md
@@ -39,3 +39,7 @@ linked_contracts:
 ## 遗留风险
 
 未在本次执行中复核 GitHub 远端未合并 PR 与最近远端提交状态；结论基于本地 `main` 工作副本。
+
+## 收口补注（2026-12-19）
+
+本报告保留 2026-12-18 BASE-00 实施时点结论；上述阻塞项后续由 v0.26.3/v0.26.4 收口：RustFS 1.1.0 真实验证通过，独立多租户 CODE/ARCH 审查归档并修复真实发现，浏览器上传/生成器向导 Playwright 验证通过，质量门禁与 Release 资产核验完成，AWS S3/MinIO/OSS 与维护者最终签署仍按 [Foundation 冻结报告](../releases/FOUNDATION_FREEZE_REPORT.md) 保留为未实测/待确认。原缺口矩阵保留在 [BASE_FINAL_GAP_ASSESSMENT.md](./BASE_FINAL_GAP_ASSESSMENT.md) 作历史基线。

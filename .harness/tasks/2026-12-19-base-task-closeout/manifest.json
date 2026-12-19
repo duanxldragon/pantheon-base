@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 1,
+  "taskId": "2026-12-19-base-task-closeout",
+  "title": "Close out pantheon-base historical in-progress tasks and reconcile Foundation truth",
+  "goal": "Close the 8 remaining in-progress pantheon-base task manifests whose delivered scope was shipped and consumed, repair strict evidence/review schema defects and historical review gaps, synchronize README/STATUS/docs to v0.26.4, and leave zero planned/in-progress Base tasks with green harness checks.",
+  "status": "completed",
+  "closedAt": "2026-12-19",
+  "disposition": "completed",
+  "closeout": {
+    "date": "2026-12-19",
+    "outcome": "completed",
+    "disposition": "completed",
+    "basis": "Maintainer instruction 2026-12-19 closed all 8 historical in-progress Base tasks as completed (delivered in v0.21.1-v0.24.2 and consumed by pantheon-ops), repaired strict evidence/review schema and independent-review gaps, and synchronized current truth to v0.26.4 without changing product source.",
+    "supersededBy": [],
+    "authorizedBy": "maintainer instruction 2026-12-19: continue and close remaining planned unfinished pantheon-base tasks"
+  },
+  "priority": "P1",
+  "deliveryTier": "L1",
+  "primaryLayer": "platform",
+  "dependencyLayers": [
+    "platform"
+  ],
+  "runtimeSensitive": false,
+  "activation": "core",
+  "dependencies": [
+    "2026-12-19-base-v0264-patch-release"
+  ],
+  "taskDoc": "docs/harness/tasks/2026-12-19-base-task-closeout.task.md",
+  "baseline": {
+    "mainCommit": "aa2d5a231f0d57fcb6b3247382b80945aa504bd9",
+    "foundationVersion": "pantheon-base-v0.26.4",
+    "foundationCommit": "f665212343bf95f3d3b72666f327406f05eecf04"
+  },
+  "scope": {
+    "in": [
+      "Close 8 historical in-progress task manifests as completed with closedAt/disposition/closeout basis and maintainer closeout instruction",
+      "Mark closed task packet frontmatter Archived, complete checklists and append Closeout (2026-12-19) records to evidence summaries",
+      "Repair 2026-12-16-base-design-system-phase8 strict evidence schema and review verdict vocabulary",
+      "Record independent closeout reviews for historical GraphStage and workspace-switcher review gaps",
+      "Synchronize README/docs indexes and .harness/STATUS.md to VERSION 0.26.4 and current accepted-risk truth",
+      "Add 2026-12-19 closeout addenda to historical BASE-00 assessments and regenerate TASK_INDEX"
+    ],
+    "out": [
+      "Product source, API, database migration, permission, menu, audit, i18n, dependency or workflow changes",
+      "Rewriting historical release tags, immutable assets, release notes or past evidence claims",
+      "Declaring AWS S3/MinIO/OSS verified or resolving maintainer final freeze sign-off"
+    ]
+  },
+  "expectedFiles": {
+    "create": [
+      ".harness/tasks/2026-12-19-base-task-closeout/manifest.json",
+      "docs/harness/tasks/2026-12-19-base-task-closeout.task.md",
+      ".harness/evidence/2026-12-19-base-task-closeout/summary.md",
+      ".harness/evidence/2026-12-19-base-task-closeout/commands.json",
+      ".harness/evidence/2026-12-19-base-task-closeout/review.md"
+    ],
+    "modify": [
+      ".harness/STATUS.md",
+      ".harness/TASK_INDEX.md",
+      "README.md",
+      "README.en.md",
+      "docs/README.md",
+      "docs/README.en.md",
+      "docs/reviews/BASE-00_IMPLEMENTATION_REPORT.md",
+      "docs/reviews/BASE_FINAL_GAP_ASSESSMENT.md",
+      ".harness/tasks/2026-12-08-base-sidebar-submenu-expansion-and-focus/manifest.json",
+      ".harness/tasks/2026-12-09-base-auditpolicy-codeql-and-v0212/manifest.json",
+      ".harness/tasks/2026-12-11-base-iam-ui-foundation/manifest.json",
+      ".harness/tasks/2026-12-14-base-graphstage/manifest.json",
+      ".harness/tasks/2026-12-14-base-shell-workspace-switcher/manifest.json",
+      ".harness/tasks/2026-12-15-base-graphstage-fit-view/manifest.json",
+      ".harness/tasks/2026-12-15-base-sonar-zero-dependabot-docs/manifest.json",
+      ".harness/tasks/2026-12-15-base-ui-polish/manifest.json",
+      "docs/harness/tasks/2026-12-08-base-sidebar-submenu-expansion-and-focus.task.md",
+      "docs/harness/tasks/2026-12-09-base-auditpolicy-codeql-and-v0212.task.md",
+      "docs/harness/tasks/2026-12-11-base-iam-ui-foundation.task.md",
+      "docs/harness/tasks/2026-12-14-base-graphstage.task.md",
+      "docs/harness/tasks/2026-12-14-base-shell-workspace-switcher.task.md",
+      "docs/harness/tasks/2026-12-15-base-graphstage-fit-view.task.md",
+      "docs/harness/tasks/2026-12-15-base-sonar-zero-dependabot-docs.task.md",
+      "docs/harness/tasks/2026-12-15-base-ui-polish.task.md",
+      ".harness/evidence/2026-12-08-base-sidebar-submenu-expansion-and-focus/summary.md",
+      ".harness/evidence/2026-12-09-base-auditpolicy-codeql-and-v0212/summary.md",
+      ".harness/evidence/2026-12-11-base-iam-ui-foundation/summary.md",
+      ".harness/evidence/2026-12-14-base-graphstage/summary.md",
+      ".harness/evidence/2026-12-14-base-graphstage/review.md",
+      ".harness/evidence/2026-12-14-base-shell-workspace-switcher/summary.md",
+      ".harness/evidence/2026-12-14-base-shell-workspace-switcher/review.md",
+      ".harness/evidence/2026-12-15-base-graphstage-fit-view/summary.md",
+      ".harness/evidence/2026-12-15-base-sonar-zero-dependabot-docs/summary.md",
+      ".harness/evidence/2026-12-15-base-ui-polish/summary.md",
+      ".harness/evidence/2026-12-16-base-design-system-phase8/commands.json",
+      ".harness/evidence/2026-12-16-base-design-system-phase8/review.md"
+    ],
+    "doNotTouch": [
+      "frontend/**",
+      "backend/**",
+      "pantheon-ops product source and lock files",
+      "Published tags, GitHub Release assets, historical release notes"
+    ]
+  },
+  "harnessProfile": {
+    "template": "admin-platform",
+    "overlay": "pantheon-base",
+    "ownerLayer": "platform",
+    "coverageDimensions": [
+      "behaviour",
+      "maintainability",
+      "method-health"
+    ]
+  },
+  "acceptanceCriteria": [
+    "A1 All 8 historical in-progress Base manifests are completed with closedAt/disposition/closeout basis; planned=0 and in-progress=0 in TASK_INDEX.",
+    "A2 Closed task packets are Archived with completed checklists and evidence summaries carry a preserved-history Closeout (2026-12-19) section.",
+    "A3 Strict task-packet, evidence, review and runtime-evidence checks pass; phase8 schema/verdict and GraphStage/workspace-switcher review gaps are repaired truthfully.",
+    "A4 README/docs/STATUS current facts match VERSION 0.26.4, release v0.26.4 and Foundation accepted-risk/sign-off boundaries; historical BASE-00 assessments carry explicit closeout addenda.",
+    "A5 Changes are limited to task lifecycle, evidence/docs and indexes; no product source, contract or Ops changes; independent read-only review approves the closeout."
+  ],
+  "verificationPlan": {
+    "commands": [
+      "npm run check:docs-frontmatter",
+      "npm run check:task-packet",
+      "npm run check:harness-evidence",
+      "npm run check:harness-review",
+      "npm run check:harness-runtime-evidence",
+      "npm run check:ui-quality-gate",
+      "node ../pantheon-harness/scripts/harness/render-task-index.mjs --root . --write",
+      "node ../pantheon-harness/scripts/harness/render-task-index.mjs --root . --check",
+      "npm run check:structure",
+      "git diff --check"
+    ],
+    "runtimeEvidence": []
+  },
+  "executionRoles": {
+    "implementerPosture": "Maintainer-authorized historical task lifecycle closeout and current-truth documentation reconciliation without product source changes.",
+    "reviewerPosture": [
+      "verify task lifecycle status vs release/consumption evidence",
+      "verify historical review/schema repairs do not fabricate findings or acceptance",
+      "verify README/STATUS/freeze-risk truth and no product or Ops changes"
+    ]
+  },
+  "humanGates": [
+    "Maintainer instruction 2026-12-19: continue and close remaining planned unfinished pantheon-base tasks.",
+    "Maintainer final freeze sign-off on accepted risks remains separate and pending."
+  ],
+  "linkage": {
+    "taskManifest": ".harness/tasks/2026-12-19-base-task-closeout/manifest.json",
+    "taskDoc": "docs/harness/tasks/2026-12-19-base-task-closeout.task.md",
+    "evidenceDir": ".harness/evidence/2026-12-19-base-task-closeout/",
+    "summaryFile": ".harness/evidence/2026-12-19-base-task-closeout/summary.md",
+    "reviewFile": ".harness/evidence/2026-12-19-base-task-closeout/review.md",
+    "changeRef": "none",
+    "planRefs": [
+      "docs/designs/FOUNDATION_RELEASE_MODEL.md",
+      "docs/harness/REVIEW_LOOP_SPEC.md"
+    ]
+  },
+  "workspaceContext": {
+    "targetRepository": "pantheon-base",
+    "repositoryRole": "foundation-source",
+    "contextSyncExpectation": "not-required",
+    "releaseRequirement": "none"
+  }
+}
