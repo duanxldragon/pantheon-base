@@ -5,7 +5,7 @@ layer: platform
 status: Active
 linked_contracts:
   - docs/contracts/PLATFORM_CONTRACT.md
-updated_at: 2026-11-04
+updated_at: 2026-12-19
 ---
 
 # 前端架构设计与 UI 规范
@@ -149,7 +149,7 @@ export const OrderModule = {
 - **用户扩展档案契约**: 用户相关 API 类型已预留 `profileExt`，用于 C 端或混合模式下的扩展档案展示与编辑。后台管理页默认不渲染任意 JSON 字段，后续应由具体业务页面或受控表单定义字段语义，避免把未知 PII 直接散落到通用用户列表。
 - **平台壳层语言解析**: 当前运行时语言优先级固定为 `本次登录选择 > 用户偏好 > 系统默认`。登录页语言下拉属于当前登录会话的显式壳层选择，进入系统后不得再被账号历史偏好或默认语言反向覆盖；登出时必须清理该会话级语言覆盖，避免污染下一位登录主体。
 - **平台壳层偏好持久化**: 当前登录用户的 `theme / language / layoutMode / densityMode` 已通过 `GET/PUT /api/v1/auth/me/preferences` 收口到 `platform` 壳层偏好链路；`system/config` 的公开设置继续只负责默认值。系统内语言切换当前默认只作用于本次会话，不自动写入 `preference_json.language`；用户偏好仅在“当前会话没有显式语言覆盖”时参与解析。
-- **上传配置消费**: 个人中心与用户管理头像上传都已接入 `/system/upload`，会实时遵守 `upload.max_file_size / upload.allowed_types / upload.public_base_url / upload.s3_*`；本地驱动下返回平台文件 URL，S3 驱动下返回对象访问 URL。
+- **上传配置消费**: 个人中心与用户管理头像上传都已接入 `/system/upload`，会实时遵守 `upload.max_file_size / upload.allowed_types / upload.public_base_url / upload.s3_*`；本地驱动下返回平台文件 URL，S3 驱动下默认返回平台受保护下载代理 URL（仅显式配置 `upload.public_base_url` 时返回公开 URL）。
 - **设置审计详情**: 系统设置页底部已补最近配置变更审计表，支持查看操作人、操作 IP、变更字段、状态与操作时间，敏感字段只展示“已变更”而不回显明文。
 - **设置缓存刷新**: 系统设置页已补“刷新设置缓存”入口，允许管理员按当前分组手动预热缓存。
 - **字典管理页**: 已新增 `src/modules/system/dict/DictPage.tsx`，采用左侧字典类型 + 右侧字典项的主从布局，支持类型筛选、字典项排序、状态和颜色维护；类型与字典项都支持各自的 CSV 模板下载、导出与导入。

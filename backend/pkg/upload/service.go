@@ -320,10 +320,10 @@ func (s *Service) StoreWithContext(ctx context.Context, fileHeader *multipart.Fi
 		s.now().Format("20060102"),
 		fmt.Sprintf("%s.%s", uuid.NewString(), extension),
 	))
-	contentType := strings.TrimSpace(fileHeader.Header.Get("Content-Type"))
-	if contentType == "" {
-		contentType = mime.TypeByExtension("." + extension)
-	}
+	// Content-Type is derived only from the already-verified extension; a
+	// client-supplied multipart Content-Type must never be persisted or
+	// replayed by the download proxy.
+	contentType := ContentTypeForExtension(extension)
 
 	switch cfg.StorageDriver {
 	case "local":
@@ -471,6 +471,10 @@ const s3ObjectChunkSize = 256 * 1024
 // EnforceTenantObjectScope — the caller (protected route with tenant context
 // middleware) owns resolution, never request fields. Compat mode keeps legacy keys.
 // The reader is context-bound: cancellation aborts the underlying stream.
+// The returned content type is object-store metadata and must not be trusted
+// for response headers; callers derive it from the verified extension via
+// ContentTypeForExtension. Tenancy must be checked by the caller via
+// EnforceTenantObjectScope before calling this function.
 func (s *Service) OpenS3Object(ctx context.Context, objectKey string) (io.ReadCloser, int64, string, error) {
 	cfg, err := s.LoadConfig()
 	if err != nil {
@@ -769,6 +773,40 @@ const (
 	mimeApplicationZipCompressed = "application/x-zip-compressed"
 	mimeTextPlain                = "text/plain"
 )
+
+var canonicalContentTypes = map[string]string{
+	"jpg":  "image/jpeg",
+	"jpeg": "image/jpeg",
+	"png":  "image/png",
+	"webp": "image/webp",
+	"gif":  "image/gif",
+	"pdf":  "application/pdf",
+	"doc":  "application/msword",
+	"docx": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+	"xls":  "application/vnd.ms-excel",
+	"xlsx": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+	"zip":  "application/zip",
+	"gz":   "application/gzip",
+	"tgz":  "application/gzip",
+	"tar":  "application/x-tar",
+	"txt":  "text/plain; charset=utf-8",
+	"csv":  "text/csv; charset=utf-8",
+	"json": "application/json",
+}
+
+// ContentTypeForExtension returns the canonical response content type for an
+// allowed upload extension. It never trusts client- or object-store-supplied
+// metadata, so an uploaded .png cannot be replayed as text/html.
+func ContentTypeForExtension(extension string) string {
+	ext := strings.TrimPrefix(strings.ToLower(strings.TrimSpace(extension)), ".")
+	if contentType, ok := canonicalContentTypes[ext]; ok {
+		return contentType
+	}
+	if contentType := mime.TypeByExtension("." + ext); contentType != "" {
+		return contentType
+	}
+	return "application/octet-stream"
+}
 
 // fileSniffTypes maps an allowed extension to the content-type prefixes that
 // http.DetectContentType (or the custom signature checks below) must report.

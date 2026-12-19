@@ -2,8 +2,8 @@
 title: Pantheon Base Foundation 冻结报告（FREEZE-01）
 doc_type: Acceptance
 layer: platform
-status: Draft
-updated_at: 2026-12-18
+status: Active
+updated_at: 2026-12-19
 linked_contracts:
   - docs/contracts/PLATFORM_CONTRACT.md
   - docs/contracts/TENANT_CONTRACT_V1.md
@@ -15,61 +15,71 @@ linked_contracts:
 
 ```text
 Foundation Status:
-- BLOCKED
+- PASS WITH ACCEPTED RISKS（技术收口已完成；维护者最终签署待确认）
 
-Base Version:
-0.26.2
+Released Foundation Baseline:
+- pantheon-base-v0.26.3
+- Base Commit: f6ed744cf7ea2a067e894e6f1c6a5f0a96229498
+- Release Date: 2026-12-18（publishedAt 2026-12-18T15:25:46Z）
+- Annotated tag object: aac0bc52a8887a5e8b9aa9df2986c6ba2c6ac30d
+- Bundle SHA-256: 90a1c6cc0bb8088c926fa5fe5fa57021ce65b6109b658ada1ee195e970c920f7
+- Repo snapshot (repo.tar) SHA-256: cb68da01f5693a4223113e9d72c952dfcbd7db34eb4db720ee4bf010fc986b4e
 
-Base Commit SHA:
-dc10e7002a762ff13cae4a0c2f0f65f076b3747a
-
-Release Date:
-UNKNOWN（尚未切版/发布）
+Post-release Closure (this task, 2026-12-19):
+- Documentation status closure, review record, test correction/coverage, and upload Content-Type hardening are on main after v0.26.3.
+- They are not contained in the immutable v0.26.3 assets or the Ops v0.26.3 lock. A later patch release is needed before Ops consumes these hardening/test changes.
 
 Tenant:
-- PASS（真实 MySQL + Redis 定向测试通过；冻结前最终独立 CODE/ARCH 复审仍未收口）
+- PASS（公共多租户核心实现与真实 MySQL + Redis 验证通过；独立 CODE/ARCH 审查已归档，发现项已处置，见下方证据）
 
 Upload:
-- FAIL（本轮已修复 6 项安全/可靠性缺陷并通过单测/集成测试，但真实 S3 集成与前端消费者验收未执行，不能标记 PASS）
+- PASS（上传安全修复已发布；真实 RustFS 1.1.0 上传 + 平台代理下载 + 跨租户拒绝通过；本任务补充 Content-Type 加固）
+- 真实 AWS S3 / MinIO / OSS 兼容网关：NOT VERIFIED（仅设计兼容）
 
 Low-code:
-- PASS（真实 MySQL + Redis 生成、gofmt、race、vet、build 与真实 HTTP CRUD 全部通过，无 SKIP；前端生成器构建/向导交互本轮未重跑）
+- PASS（真实 MySQL + Redis 生成、gofmt、race、vet、build、真实 HTTP CRUD 与 V1 回归通过；Base 前端 type-check/lint/build 与 generator smoke 通过；向导真实浏览器交互未执行）
 
 Quality Gates:
-- UNKNOWN（本轮未全量运行 Security Gates、CodeQL、依赖扫描、SonarCloud、Smoke）
+- PASS（v0.26.3 release commit 的 CI、Release Gate、Security Gates、SonarCloud、Full Smoke Suite、Core Smoke Tests 等均为 success）
 
 Ops Compatibility:
-- UNKNOWN（未执行 Ops 锁定 Foundation Release 与最小兼容构建）
+- PASS（pantheon-ops 已锁定 pantheon-base-v0.26.3，PR #294 合并为 440ea0c099c8966cd0fac3e63bd36a79cafeae31）
 ```
 
 ## 验收矩阵与证据
 
 | 验收项 | 状态 | 证据 |
 |---|---|---|
-| 多租户真实代码与测试 | PASS | `go test -count=1 ./pkg/tenant ./pkg/contracts/... ./internal/middleware ./modules/auth/...` 全部 `ok`（真实 MySQL + Redis） |
-| 多租户最终独立 CODE/ARCH 复审 | UNKNOWN | 本次未生成新的冻结前独立审查签字记录 |
-| 上传安全缺陷修复 | PASS（范围内） | 见 `docs/reviews/UPLOAD-01_IMPLEMENTATION_REPORT.md`；`go test -count=1 ./pkg/upload ./modules/system/config/setting ./internal/middleware` 全部 `ok` |
-| 真实 S3-compatible 集成 | UNKNOWN | 未提供/未运行隔离 MinIO/RustFS 环境 |
-| 上传前端消费者与配置页 | UNKNOWN | 本轮未做浏览器验收与前端构建 |
-| 低代码生成物真实运行 | PASS | `receipt.json`（runID `3c31c0b1-4f5f-4825-8920-590ecb6a02f7`）`success: true`，exit 0；`generated-race/vet/build` 全 0，无 SKIP |
-| 低代码前端构建与向导交互 | UNKNOWN | 本轮未重跑前端 lint/type-check/build 与人工向导验收 |
-| 质量门禁全量 | UNKNOWN | 未执行 |
-| Foundation Release 切版与不可变资产 | UNKNOWN | 未执行 |
-| Ops 消费锁定与兼容构建 | UNKNOWN | 未执行 |
+| 多租户真实代码与测试 | PASS | `go test -count=1 ./pkg/tenant ./pkg/contracts/... ./internal/middleware ./modules/auth/...`（真实 MySQL + Redis）历史记录；`docs/reviews/TENANT-01_IMPLEMENTATION_REPORT.md` |
+| 多租户最终独立 CODE/ARCH 复审 | PASS（含已处置发现项） | `docs/reviews/TENANT-CODE-ARCH-REVIEW_2026-12-19.md`；独立只读 CLI 两轮审查，复审结论 `APPROVED WITH FINDINGS`；上传 Content-Type 与设置审计租户绑定问题已修复并测试 |
+| 上传安全缺陷修复 | PASS | `docs/reviews/UPLOAD-01_IMPLEMENTATION_REPORT.md`；`go test -count=1 ./pkg/upload ./modules/system/config/setting ./internal/middleware` 通过 |
+| 真实 S3-compatible 集成（RustFS 1.1.0） | PASS | 本机隔离 RustFS 1.1.0：`TestServiceStoreUsesRealS3WhenConfigured`、`TestServeUploadedFileS3_RealStorageUploadAndDownload` 通过（真实上传、平台代理下载、跨租户拒绝）；证据见 `.harness/evidence/2026-12-19-base-foundation-final-closure/summary.md` |
+| 其他 S3-compatible 实现（AWS S3、MinIO、OSS 网关） | NOT VERIFIED | 仅设计兼容；未执行端到端验收，不得写成已验证 |
+| 上传前端消费者与配置页 | PASS（自动化）/ NOT EXECUTED（浏览器交互） | Base `frontend` type-check、lint、build 通过；`ProfileCenter.test.tsx` + `useUserList.joinTenant.test.tsx` 11/11；现有 Playwright 上传 smoke 用例存在于 `frontend/tests/smoke/system/system-config.spec.ts`，本任务未启动隔离浏览器环境执行 |
+| 低代码生成物真实运行 | PASS | `docs/reviews/LOWCODE-02_IMPLEMENTATION_REPORT.md`；回执 `.harness/evidence/2026-11-07-ops-formal-queue-foundation-gaps/resume-o4-generator-exports/3c31c0b1-4f5f-4825-8920-590ecb6a02f7/receipt.json`，`success: true`，无 SKIP |
+| 低代码前端构建与专项验收 | PASS（自动化）/ NOT EXECUTED（向导真实交互） | Base `frontend` type-check/lint/build 通过；`test:generator:smoke` 通过（generator quality 20 tests、dashboard widget 1 test、lowcode smoke basic/enterprise/many-to-many 均 gofmt/tsc 通过）；Playwright 向导交互未执行 |
+| 质量门禁全量 | PASS | release commit `f6ed744c...` 上 GitHub workflows：CI、Release Gate、Code Quality Gates、Security Gates、Core Smoke Tests、Full Smoke Suite、SonarCloud、Lint Workflows 均 `success` |
+| Foundation Release 切版与不可变资产 | PASS | GitHub Release `pantheon-base-v0.26.3`，annotated tag 指向 `f6ed744c...`，4 个资产校验值匹配（见上方摘要） |
+| Ops 消费锁定与兼容构建 | PASS | `pantheon-ops` `foundation-release.lock.json` 锁定 v0.26.3（baseCommit `f6ed744c...`，bundle/repoSnapshot SHA-256 匹配），PR #294 已合并为 `440ea0c0...` |
+| 合同与冻结文档收口 | PASS | `docs/contracts/TENANT_CONTRACT_V1.md` §2.7 区分 Base 公共能力与 Ops O4 采用验收；`docs/designs/UPLOAD_AND_STORAGE_DESIGN.{md,en.md}` 分离设计兼容与验证状态；本报告更新 |
 
-## Accepted Risks
+## Accepted Risks / 待维护者确认项
 
-暂无冻结后可接受风险清单；以下问题在正式冻结前应关闭或由维护者书面接受：
+以下为冻结基线仍需维护者最终书面确认或安排后续工作的风险；未确认前不得将对应未验证范围写成已验收：
 
-1. 兼容模式下已认证用户可凭 objectKey 通过下载代理读取文件（既有“认证即能力”合同）；本轮未引入按所有者权限的二次授权。
-2. 租户级 `upload.*` 覆盖配置的权限边界未做专项验证。
-3. `TENANT_CONTRACT_V1.md` §2.7 的“实施中/尚未验收”状态尚未与当前实现证据同步。
+1. **兼容模式下载授权**：已认证用户凭 `objectKey` 可通过平台下载代理读取文件（既有“认证即能力”合同）；multi 模式仅校验 `t{tenantID}/` 前缀，不做文件所有者 ACL 二次授权。本轮未改变该合同。
+2. **租户级 `upload.*` 配置权限边界**：`upload.Service` 以未绑定租户的 `SettingService` 读取全局配置（`tenantScope` 仅 `tenant_id=0`）；租户写操作通过 `boundService(c).UpdateGroup` 只创建/更新该租户自己的覆盖行，不能修改全局行或改变上传运行时策略。设置更新路由受 `system:setting:update` 权限与审计约束。该“租户覆盖不影响上传运行时”的行为已按代码确认；如未来需要租户级上传策略，应单独合同变更与专项测试。
+3. **遗留 `ModeLoader` fail-safe compat**：业务严格路由使用 `NewStrictSettingModeReader`，模式读取失败/非法时拒绝；遗留系统/租户路由的缓存 `ModeLoader` 在配置读取异常时仍回退 compat。该行为为既有 fail-safe 语义，需维护者确认是否在后续安全修复中收紧。
+4. **S3 兼容范围**：本轮真实验证 RustFS 1.1.0；AWS S3、MinIO、OSS 兼容网关未实测，等待补测或维护者明确接受设计兼容范围。
+5. **浏览器级 UI 验收**：上传前端消费者/配置页与低代码向导自动构建、单测、生成器 smoke 已通过，但真实浏览器交互回归未在本任务隔离执行；建议后续在 Ops 或 Base 隔离环境补跑现有 Playwright 用例。
+6. **发布边界**：本收尾任务在主分支补充的 Content-Type 安全加固、测试与文档未包含在已发布的 v0.26.3 不可变资产中；需要维护者决定是否切 v0.26.4 补丁发布并由 Ops 消费。
 
 ## Known Limitations
 
 - 业务租户 V2 仅支持明确声明的平面 CRUD 模型，不支持主从、一对多、多对多、复杂关联查询与跨租户关系。
 - 文件上传仅提供基础上传/下载与租户隔离，不包含审批、全文检索、Office 在线预览、版本管理、杀毒平台集成。
 - 开发模式 AutoMigrate 不等于正式环境版本化迁移方案。
+- Ops O4 业务资源采用验收（首批 `obs_*` 资源、真实 Prometheus/VM/Loki/Tempo、迁移 37、恢复与桌面/移动端）按 Ops 仓库逐项记录；Base 发布不自动使 Ops O4 全部完成。
 
 ## Deferred Features
 
@@ -80,11 +90,4 @@ Ops Compatibility:
 
 ## 是否需要重新评审冻结
 
-需要。只有在以下条件全部满足后才能将 `Foundation Status` 改为 `PASS` 或 `PASS WITH ACCEPTED RISKS`：
-
-1. 真实 S3-compatible 上传/下载集成测试通过，或维护者对未验证项书面接受。
-2. 上传前端消费者回归与前端 lint/type-check/build 通过。
-3. 多租户最终独立 CODE/ARCH 复审记录归档。
-4. 最新配置的质量门禁全绿。
-5. 生成不可变 Foundation Release 资产并完成 Ops 锁定消费构建与兼容验证。
-6. 更新 `docs/contracts/TENANT_CONTRACT_V1.md` 等文档状态与发布信息一致。
+技术收口已完成，满足进入最终冻结签署的条件。维护者签署前需确认上述 Accepted Risks / 待确认项（尤其发布边界与浏览器/未实测 S3 范围）；如需将主分支 Content-Type 加固交付 Ops，则应执行后续补丁发布流程，不能以 v0.26.3 资产宣称已包含该加固。

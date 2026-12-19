@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "taskId": "2026-12-19-base-foundation-final-closure",
+  "title": "Pantheon Base Foundation final closure (FINAL-01..07)",
+  "goal": "Close the pantheon-base Foundation finalization items on top of v0.26.3: update freeze and tenant/upload docs, archive the independent tenant code/arch review with dispositions, harden upload Content-Type handling, verify real S3-compatible storage with RustFS 1.1.0, and record the remaining accepted-risk/deferred verification items without overstating unverified scope.",
+  "status": "completed",
+  "priority": "P1",
+  "deliveryTier": "L2",
+  "primaryLayer": "platform",
+  "dependencyLayers": ["platform", "business/*"],
+  "runtimeSensitive": true,
+  "activation": "core",
+  "dependencies": ["2026-12-17-base-v0261-exception-closure"],
+  "taskDoc": "docs/harness/tasks/2026-12-19-base-foundation-final-closure.task.md",
+  "qualityProfiles": ["ci-workflow", "ui-runtime"],
+  "baseline": {
+    "mainCommit": "f6ed744cf7ea2a067e894e6f1c6a5f0a96229498",
+    "publishedFoundationVersion": "pantheon-base-v0.26.3",
+    "publishedFoundationCommit": "f6ed744cf7ea2a067e894e6f1c6a5f0a96229498",
+    "opsLockCommit": "440ea0c099c8966cd0fac3e63bd36a79cafeae31"
+  },
+  "scope": {
+    "in": [
+      "FINAL-01: update docs/releases/FOUNDATION_FREEZE_REPORT.md to the real v0.26.3 release/tag/asset and Ops lock facts",
+      "FINAL-02: split TENANT_CONTRACT_V1 §2.7 into Base public capability delivered vs Ops O4 resource-by-resource acceptance",
+      "FINAL-03: archive the independent tenant code/arch review record, dispositions and upload Content-Type hardening evidence",
+      "FINAL-04: document verified tenant upload.* override/global runtime setting boundary and residual risks",
+      "FINAL-05: run real RustFS 1.1.0 upload, platform proxied download and cross-tenant denial integration tests",
+      "FINAL-06: run Base frontend type-check/lint/build, targeted unit tests and generator smoke; record browser interaction as not executed",
+      "FINAL-07: create task packet/evidence and record accepted-risk candidates/deferred items for maintainer sign-off"
+    ],
+    "out": [
+      "Publishing a new Foundation release or rewriting immutable v0.26.3 tag/assets",
+      "New Base product features beyond closure, review fixes and test coverage",
+      "Browser Playwright execution or declaring unverified S3 providers/browser UI as PASS",
+      "Modifying pantheon-ops product source"
+    ]
+  },
+  "expectedFiles": {
+    "create": [
+      "docs/reviews/TENANT-CODE-ARCH-REVIEW_2026-12-19.md",
+      "backend/modules/system/config/setting/upload_s3_real_integration_test.go",
+      ".harness/tasks/2026-12-19-base-foundation-final-closure/manifest.json",
+      "docs/harness/tasks/2026-12-19-base-foundation-final-closure.task.md",
+      ".harness/evidence/2026-12-19-base-foundation-final-closure/{summary.md,commands.json,review.md}"
+    ],
+    "modify": [
+      "docs/releases/FOUNDATION_FREEZE_REPORT.md",
+      "docs/contracts/TENANT_CONTRACT_V1.md",
+      "docs/contracts/TENANT_CONTRACT_V1.en.md",
+      "docs/designs/UPLOAD_AND_STORAGE_DESIGN.md",
+      "docs/designs/UPLOAD_AND_STORAGE_DESIGN.en.md",
+      "docs/designs/BACKEND.md",
+      "docs/designs/FRONTEND.md",
+      "backend/pkg/upload/service.go",
+      "backend/pkg/upload/service_test.go",
+      "backend/modules/system/config/setting/setting_handler.go",
+      "backend/modules/system/config/setting/upload_s3_download_authorization_test.go"
+    ],
+    "doNotTouch": [
+      "Published pantheon-base-v0.26.3 tag, checksums and release assets",
+      "Existing tenant/upload security tests (must not be deleted or weakened)",
+      "pantheon-ops source and Ops O4 acceptance records"
+    ]
+  },
+  "harnessProfile": {
+    "template": "admin-platform",
+    "overlay": "pantheon-base",
+    "ownerLayer": "platform",
+    "coverageDimensions": ["behaviour", "maintainability", "runtime-quality", "method-health"]
+  },
+  "acceptanceCriteria": [
+    "FINAL-01 freeze report reflects v0.26.3 release/tag/asset, Ops lock, real verification and honest status.",
+    "FINAL-02 tenant contract §2.7 distinguishes Base public delivery from Ops O4 per-resource acceptance.",
+    "FINAL-03 independent tenant code/arch review record exists with false-positive dispositions and real residual findings resolved.",
+    "FINAL-04 upload design and freeze report record the verified tenant upload.* override/global runtime boundary and objectKey download authorization risk.",
+    "FINAL-05 real RustFS 1.1.0 upload, platform proxied download and cross-tenant denial tests pass; Content-Type hardening tested.",
+    "FINAL-06 frontend type-check/lint/build, targeted unit tests and generator smoke pass; unexecuted browser interaction is explicitly recorded.",
+    "FINAL-07 task packet, evidence and review artifacts are present and harness checks pass; unverified items are not marked PASS."
+  ],
+  "verificationPlan": {
+    "commands": [
+      "cd backend && go test -count=1 ./pkg/upload ./modules/system/config/setting ./internal/middleware",
+      "cd backend && PANTHEON_TEST_S3_ENDPOINT=http://127.0.0.1:19000 PANTHEON_TEST_S3_ACCESS_KEY=... PANTHEON_TEST_S3_SECRET_KEY=... PANTHEON_TEST_S3_REGION=us-east-1 go test -count=1 -run 'TestServiceStoreUsesRealS3WhenConfigured|TestServeUploadedFileS3_RealStorageUploadAndDownload|TestServeUploadedFileS3_IgnoresHostileObjectContentType|TestServiceStoreIgnoresClientSuppliedContentType|TestEnforceTenantObjectScope' -v ./pkg/upload ./modules/system/config/setting",
+      "cd backend && go build ./... && go vet ./pkg/upload ./modules/system/config/setting ./internal/middleware",
+      "cd frontend && npm run type-check && npm run lint && npm run build && npm run test:generator:smoke && npx vitest run tests/unit/modules/system/profile/ProfileCenter.test.tsx tests/unit/modules/system/iam/user/useUserList.joinTenant.test.tsx",
+      "node scripts/frontmatter-check.mjs && node scripts/harness/check-encoding.mjs --root . --strict && npm run check:structure && npm run check:task-packet && node scripts/harness/check-evidence.mjs --root . .harness/evidence/2026-12-19-base-foundation-final-closure/commands.json && node scripts/harness/check-review.mjs --root . --strict .harness/evidence/2026-12-19-base-foundation-final-closure/review.md"
+    ],
+    "runtimeEvidence": [
+      "Real RustFS 1.1.0 instance on 127.0.0.1:19000 used for upload/proxy download/cross-tenant denial; stopped after tests.",
+      "Independent read-only Claude Code CLI review first pass (8 files) and second pass (9 files, APPROVED WITH FINDINGS); primary agent verified findings against full files and fixes.",
+      "Frontend automated verification passed; no Playwright browser execution in this closure."
+    ]
+  },
+  "executionRoles": {
+    "implementerPosture": "close documentation/evidence/review items and fix real upload review findings without expanding Base scope",
+    "reviewerPosture": [
+      "verify individual findings against complete files not isolated excerpts",
+      "verify real S3 tests actually hit storage and tenant denial",
+      "verify unverified browser/S3-provider scope is not marked PASS"
+    ]
+  },
+  "humanGates": [
+    "Maintainer final sign-off on accepted risks/deferred items and post-release Content-Type hardening patch release decision."
+  ],
+  "linkage": {
+    "taskManifest": ".harness/tasks/2026-12-19-base-foundation-final-closure/manifest.json",
+    "taskDoc": "docs/harness/tasks/2026-12-19-base-foundation-final-closure.task.md",
+    "evidenceDir": ".harness/evidence/2026-12-19-base-foundation-final-closure/",
+    "summaryFile": ".harness/evidence/2026-12-19-base-foundation-final-closure/summary.md",
+    "reviewFile": ".harness/evidence/2026-12-19-base-foundation-final-closure/review.md",
+    "changeRef": "none",
+    "planRefs": [
+      "docs/contracts/TENANT_CONTRACT_V1.md",
+      "docs/designs/UPLOAD_AND_STORAGE_DESIGN.md",
+      "docs/releases/FOUNDATION_FREEZE_REPORT.md"
+    ]
+  },
+  "workspaceContext": {
+    "targetRepository": "pantheon-base",
+    "repositoryRole": "foundation-source",
+    "upstreamDependencies": ["pantheon-harness"],
+    "downstreamConsumers": ["pantheon-ops"],
+    "contextSyncExpectation": "required",
+    "releaseRequirement": "foundation-release"
+  }
+}
