@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "taskId": "2026-12-19-base-foundation-final-closure",
+  "repo": "pantheon-base",
+  "evidenceState": "exercised",
+  "runtimeSensitive": true,
+  "agent": {"tool": "other", "adapter": "windows"},
+  "candidate": {
+    "workingTreeDirty": true,
+    "baseVersion": "pantheon-base-v0.26.3",
+    "baseCommit": "f6ed744cf7ea2a067e894e6f1c6a5f0a96229498",
+    "branch": "main",
+    "targetVersion": "post-v0.26.3 closure (no release cut in this task)"
+  },
+  "commands": [
+    {
+      "command": "cd backend && go test -count=1 ./pkg/upload ./modules/system/config/setting ./internal/middleware",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "PASS: pkg/upload 1.713s, modules/system/config/setting 1.947s, internal/middleware 0.939s (no PANTHEON_TEST_DSN, DB-backed tests skip per existing guard)."
+    },
+    {
+      "command": "cd backend && PANTHEON_TEST_S3_ENDPOINT=http://127.0.0.1:19000 PANTHEON_TEST_S3_ACCESS_KEY=... PANTHEON_TEST_S3_SECRET_KEY=... PANTHEON_TEST_S3_REGION=us-east-1 go test -count=1 -run 'TestServiceStoreUsesRealS3WhenConfigured|TestServeUploadedFileS3_RealStorageUploadAndDownload|TestServeUploadedFileS3_IgnoresHostileObjectContentType|TestServiceStoreIgnoresClientSuppliedContentType|TestEnforceTenantObjectScope' -v ./pkg/upload ./modules/system/config/setting",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "PASS against real RustFS 1.1.0 on 127.0.0.1:19000: TestServiceStoreUsesRealS3WhenConfigured, TestServeUploadedFileS3_RealStorageUploadAndDownload (upload + platform proxy download + cross-tenant denial), hostile/client Content-Type tests and tenant scope guard."
+    },
+    {
+      "command": "cd backend && go build ./... && go vet ./pkg/upload ./modules/system/config/setting ./internal/middleware",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "Build and vet clean."
+    },
+    {
+      "command": "cd frontend && npm.cmd run type-check && npm.cmd run lint && npm.cmd run test:generator:smoke",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "type-check/lint PASS; generator smoke PASS (dashboard widget 1/1, generator quality 20/20, lowcode basic/enterprise/many-to-many gofmt+tsc)."
+    },
+    {
+      "command": "cd frontend && npx.cmd vitest run tests/unit/modules/system/profile/ProfileCenter.test.tsx tests/unit/modules/system/iam/user/useUserList.joinTenant.test.tsx",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "2 files / 11 tests PASS."
+    },
+    {
+      "command": "cd frontend && npm.cmd run build",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "Production build PASS (built in 20.26s)."
+    },
+    {
+      "command": "Independent read-only Claude Code CLI tenant review (pass 1: 8 files; pass 2: 9 full files) and primary-agent full-code verification",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "Pass 1 produced false positives due limited file set; pass 2 verdict APPROVED WITH FINDINGS. Real findings fixed: Content-Type replay hardening and setting audit payload bound service. Review record docs/reviews/TENANT-CODE-ARCH-REVIEW_2026-12-19.md."
+    },
+    {
+      "command": "node scripts/frontmatter-check.mjs; node scripts/harness/check-encoding.mjs --root . --strict; npm run check:structure; npm run check:task-packet; check-evidence; check-review --strict; git diff --check",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "Executed on final closure tree; see summary.md for results."
+    }
+  ],
+  "knownGaps": [
+    "Real browser/Playwright execution for upload consumers/config page and lowcode wizard was not run (base frontend automated checks passed only); isolation environment not available in this closure.",
+    "AWS S3, MinIO and OSS compatible gateways were not tested end-to-end; only RustFS 1.1.0 was verified against the S3-compatible path.",
+    "Post-release Content-Type hardening and test/docs changes are on main after v0.26.3 and are not in the immutable v0.26.3 release assets; patch release decision pending maintainer.",
+    "Maintainer final sign-off on accepted risks/deferred items is pending.",
+    "DB-backed tenant/setting integration tests requiring PANTHEON_TEST_DSN skipped in the plain run; real MySQL+Redis tenant evidence is the previously recorded TENANT-01 closure."
+  ],
+  "linkage": {
+    "taskManifest": ".harness/tasks/2026-12-19-base-foundation-final-closure/manifest.json",
+    "evidenceDir": ".harness/evidence/2026-12-19-base-foundation-final-closure/",
+    "summaryFile": ".harness/evidence/2026-12-19-base-foundation-final-closure/summary.md",
+    "reviewFile": ".harness/evidence/2026-12-19-base-foundation-final-closure/review.md",
+    "changeRef": "none",
+    "planRefs": [
+      "docs/contracts/TENANT_CONTRACT_V1.md",
+      "docs/designs/UPLOAD_AND_STORAGE_DESIGN.md",
+      "docs/releases/FOUNDATION_FREEZE_REPORT.md"
+    ]
+  },
+  "completedAt": "2026-12-19"
+}

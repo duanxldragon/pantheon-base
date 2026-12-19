@@ -13,7 +13,7 @@ linked_contracts:
   - docs/contracts/SYSTEM_IAM_CONTRACT.md
   - docs/contracts/SYSTEM_ORG_CONTRACT.md
   - docs/contracts/SYSTEM_CONFIG_CONTRACT.md
-updated_at: 2026-11-09
+updated_at: 2026-12-19
 ---
 
 # 租户合同 V1（共享 schema MVP）
@@ -331,7 +331,13 @@ DDL 与种子：编号迁移 `000030_tenant_plan_definitions`；AutoMigrate 部�
 
 ---
 
-### 2.7 V2.0-O4 业务租户增量合同（实施中，2026-11-09）
+### 2.7 V2.0-O4 业务租户增量合同（Base 公共能力已交付；Ops O4 采用验收进行中，2026-12-19 状态收口）
+
+**状态分层（2026-12-19 收口，不改变原合同要求）**：
+
+1. **Base 公共能力（已交付）**：v0.26.3（commit `f6ed744cf7ea2a067e894e6f1c6a5f0a96229498`）已正式发布并包含显式 `TenantScopedBusinessGroup`、只读当前身份/权限端口、严格 Fail Closed 路由链、`TenantScope`/`DataScope` 组合、业务租户 V2 平面 CRUD 生成器与 V1 兼容入口；真实 MySQL + Redis 验证与独立 CODE/ARCH 审查见 [TENANT-CODE-ARCH-REVIEW_2026-12-19.md](../reviews/TENANT-CODE-ARCH-REVIEW_2026-12-19.md)。Base 负责提供公共合同与生成器能力。
+2. **Ops O4 业务采用（仍按资源逐项验收）**：Base 发布不等于 Ops O4 全部业务租户化完成。首批 `obs_prometheus_datasource`、`obs_query_history`、`obs_saved_view`、`obs_query_owner_budget`、`obs_schema_capability` 等资源，以及真实 Prometheus/VM/Loki/Tempo、迁移 37、dirty 恢复、保留式 down、旧进程停止/受支持启动切换和 desktop/mobile light/dark 等验收集合，必须由 `pantheon-ops` 对具体资源和合同要求单独登记/验收；证据补齐前保持“验收中”，不得将 Base 生成器或公共租户测试通过写成“O4 全部完成”。
+3. 本段为状态边界澄清；下文原实现与验收要求、旧 V1 保留策略及四项配对发行前置条件均不变，不删除历史 O4 验收项。
 
 维护者已明确批准“扩展 Base 业务租户合同，同批实现并验收租户隔离”。独立 CODE/ARCH 已批准实施方案；本条定义同批交付目标，**尚未表示实现验收或正式发行完成**。当前已发行 V1.10 与旧助手继续按 §2.6 工作；只有四项前置条件和正式配对消费均通过后，采用模块才可声明 V2 隔离。唯一实施与证据入口是 [O4 计划](../../.harness/archive/2026-11/tasks/2026-11-07-ops-formal-queue-foundation-gaps/o4-tenant-implementation-plan.md)及其父任务。
 
@@ -460,7 +466,7 @@ DDL 与种子：编号迁移 `000030_tenant_plan_definitions`；AutoMigrate 部�
 | V1.8              | 2026-10-27 | 纯追加修订（W5 对齐，不改变任何不变量）：① §2.2 owner 转移表述对齐实现——**无单一转移端点**，落地路径为两步显式动作（加入新 owner → 移除旧 owner，`ensureNotLastOwner` 兜底，中间双 owner 是合法中间态），原文「转移 owner 是显式 API 动作」未对应任何端点；② §5 补登记 W2 成员完整性守卫（已实现于 PR #434）的两个错误码：`user.not_found`（404——`tenant_memberships` 对 `system_user` 无外键，无此守卫会写入指名不存在用户的幽灵行）与 `tenant.member_exists`（400——owner 降级拒绝，非 owner 行重加幂等），并注明墓碑检查先于用户存在性检查。In/Out 边界、生命周期与授权不变量均不变 | 澄清（Clarification）                    |
 | V1.9              | 2026-10-28 | §2.4 新增「前端能力矩阵边界」段（澄清，Clarification）：前端能力矩阵只覆盖内建四档、`normalizeTenantPlan` 对未知 code fail-closed 归 `free`、自定义 code = 配额桶 + `free` 能力档、门控 UX-only（隐藏不授予也不撤销权限）；`outsideLadder` 警告文案五语言同步补「lowcode 门控面不可见」后果句。服务端 entitlements（自定义 code 完整参与能力门控）登记为 V2 商业化工作流，不在 V1；决策与选项裁剪见 [套餐能力阶梯语义决策](../reviews/TENANT_PLAN_LADDER_DECISION_2026-10-28.md)（W7 决策 A，maintainer-delegated）。不变量、错误码与写侧行为均不变                                   | 澄清（Clarification）                    |
 | V1.10             | 2026-10-31 | 新增 §2.6「业务域租户语义」（方案 C，维护者 2026-10-31 拍板）：业务域在 V1 内不参与租户隔离，四条事实与 V2 四项前置条件入文；§1 Out 登记该边界；§7「业务资源租户归属」由「按矩阵登记」改为「V1 内不适用」，并说明 `TENANT_RESOURCE_SCOPE_MATRIX` §3 的 `biz_*` 行是 V2 预留入口而非现状登记；同批改写 `backend/pkg/contracts/route_groups.go` 三个导出的助手注释，新增 `backend/pkg/contracts/route_groups_test.go` 结构断言（已负向验证）；`docs/designs/MODULE_CONTRACT.md` §10 与 `README.md:31` 口径对齐                                                                          | 澄清（Clarification）                    |
-| V2.0-O4（实施中） | 2026-11-09 | §2.7 显式业务租户增量、当前授权/审计、私人历史视图、真实生成器/迁移与四项配对发行前置条件；旧 V1 保留，正式消费与验收尚开放                                                                                                                                                                                                                                                                                                                                                                                                                                                           | 同批合同演进目标                         |
+| V2.0-O4（Base 公共能力已交付 / Ops O4 采用验收中） | 2026-11-09（2026-12-19 状态收口） | §2.7 显式业务租户增量、当前授权/审计、私人历史视图、真实生成器/迁移与四项配对发行前置条件；Base v0.26.3 公共能力已交付，旧 V1 保留；Ops 具体业务资源的采用与验收集合仍开放，不自动随 Base 发布标为完成                                                                                                                                                                                                                                                                                                                                                                                                                                                           | 同批合同演进目标                         |
 
 **V1.5 的触发与范围**
 
