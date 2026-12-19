@@ -117,4 +117,4 @@ platform
 - [x] Evidence saved or summarized
 - [x] Review completed
 - [x] Browser verification run and recorded
-- [ ] Tag and four official assets published
+- [x] Tag and four official assets published

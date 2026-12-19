@@ -33,6 +33,24 @@
       "cwd": ".",
       "status": "passed",
       "notes": "Executed 2026-12-19 on the release candidate tree: frontmatter passed (585 docs, 438 with frontmatter), encoding strict 0 findings / 3954 files, structure strict 0 findings / 5274 tracked files, task-packet PASS for both closure and release task packets, evidence check PASS, ui-quality-gate strict 0 findings, git diff --check clean."
+    },
+    {
+      "command": "gh pr checks 594 / gh pr merge 594 --squash",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "PR #594 checks: 31 pass, 0 fail/pending; squash merged to main as f665212343bf95f3d3b72666f327406f05eecf04."
+    },
+    {
+      "command": "node scripts/foundation-release/cut-foundation-release.mjs ... && node scripts/foundation-release/check-release-assets.mjs --release-version pantheon-base-v0.26.4 --dist dist/foundation-releases --local-only && npm.cmd run release:foundation:publish -- ... (dry-run then real)",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "Release Gate run 50449761322 success (Release Gate Summary on f6652123); annotated tag pantheon-base-v0.26.4 (tag object 7124b9d5c34e76a855c50cfcf352fb07f80a4641) peeled to f6652123; GitHub Release published 2026-12-19T06:00:21Z with 4 assets; bundle SHA-256 c901011a... and repo.tar SHA-256 4f39cbde... match local sha256sum and sidecars."
+    },
+    {
+      "command": "gh api repos/duanxldragon/pantheon-base/releases/tags/pantheon-base-v0.26.4 && gh api repos/duanxldragon/pantheon-base/releases/latest && git ls-remote origin refs/tags/pantheon-base-v0.26.4^{}",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "Verified tag target, release fields, 4 asset names/sizes/digests, Latest = pantheon-base-v0.26.4."
     }
   ],
   "knownGaps": [
