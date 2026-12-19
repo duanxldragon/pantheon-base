@@ -772,6 +772,8 @@ const (
 	mimeApplicationZip           = "application/zip"
 	mimeApplicationZipCompressed = "application/x-zip-compressed"
 	mimeTextPlain                = "text/plain"
+	mimeImageJPEG                = "image/jpeg"
+	mimeApplicationGzip          = "application/gzip"
 )
 
 // ContentTypeForExtension returns the canonical response content type for an
@@ -781,7 +783,7 @@ func ContentTypeForExtension(extension string) string {
 	ext := strings.TrimPrefix(strings.ToLower(strings.TrimSpace(extension)), ".")
 	switch ext {
 	case "jpg", "jpeg":
-		return "image/jpeg"
+		return mimeImageJPEG
 	case "png":
 		return "image/png"
 	case "webp":
@@ -801,7 +803,7 @@ func ContentTypeForExtension(extension string) string {
 	case "zip":
 		return mimeApplicationZip
 	case "gz", "tgz":
-		return "application/gzip"
+		return mimeApplicationGzip
 	case "tar":
 		return "application/x-tar"
 	case "txt":
@@ -820,8 +822,8 @@ func ContentTypeForExtension(extension string) string {
 // fileSniffTypes maps an allowed extension to the content-type prefixes that
 // http.DetectContentType (or the custom signature checks below) must report.
 var fileSniffTypes = map[string][]string{
-	"jpg":  {"image/jpeg"},
-	"jpeg": {"image/jpeg"},
+	"jpg":  {mimeImageJPEG},
+	"jpeg": {mimeImageJPEG},
 	"png":  {"image/png"},
 	"gif":  {"image/gif"},
 	"webp": {"image/webp"},
@@ -829,8 +831,8 @@ var fileSniffTypes = map[string][]string{
 	"zip":  {mimeApplicationZip, mimeApplicationZipCompressed},
 	"docx": {mimeApplicationZip, mimeApplicationZipCompressed},
 	"xlsx": {mimeApplicationZip, mimeApplicationZipCompressed},
-	"gz":   {"application/x-gzip", "application/gzip"},
-	"tgz":  {"application/x-gzip", "application/gzip"},
+	"gz":   {"application/x-gzip", mimeApplicationGzip},
+	"tgz":  {"application/x-gzip", mimeApplicationGzip},
 	"txt":  {mimeTextPlain},
 	"csv":  {mimeTextPlain},
 	"json": {mimeTextPlain},

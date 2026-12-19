@@ -5,7 +5,6 @@ import (
 	"context"
 	"mime/multipart"
 	"net/http"
-	"net/textproto"
 	"net/url"
 	"os"
 	"strings"
@@ -85,22 +84,12 @@ func TestServeUploadedFileS3_RealStorageUploadAndDownload(t *testing.T) {
 
 func buildRealS3FileHeader(t *testing.T, filename, contentType string, content []byte) *multipart.FileHeader {
 	t.Helper()
-	var body bytes.Buffer
-	writer := multipart.NewWriter(&body)
-	header := make(textproto.MIMEHeader)
-	header.Set("Content-Disposition", `form-data; name="file"; filename="`+filename+`"`)
-	header.Set("Content-Type", contentType)
-	part, err := writer.CreatePart(header)
-	if err != nil {
-		t.Fatalf("create multipart part: %v", err)
-	}
-	if _, err := part.Write(content); err != nil {
-		t.Fatalf("write multipart part: %v", err)
-	}
-	if err := writer.Close(); err != nil {
-		t.Fatalf("close multipart writer: %v", err)
-	}
-	form, err := multipart.NewReader(&body, writer.Boundary()).ReadForm(int64(len(content) + 1024))
+	const boundary = "pantheon-real-s3-boundary"
+	body := "--" + boundary + "\r\n" +
+		"Content-Disposition: form-data; name=\"file\"; filename=\"" + filename + "\"\r\n" +
+		"Content-Type: " + contentType + "\r\n\r\n" +
+		string(content) + "\r\n--" + boundary + "--\r\n"
+	form, err := multipart.NewReader(strings.NewReader(body), boundary).ReadForm(int64(len(body)))
 	if err != nil {
 		t.Fatalf("read multipart form: %v", err)
 	}
