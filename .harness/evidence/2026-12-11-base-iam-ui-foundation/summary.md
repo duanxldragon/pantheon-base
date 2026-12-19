@@ -17,3 +17,9 @@ PR #553 merged as `70d124e7`. The hosted Full Smoke run stopped when the control
 The original assertion passed on a focused Windows rerun. The follow-up test waits for the textbox in the current search region before measuring the existing control styles. All 44 cases in `backoffice-ui-visual.spec.ts` passed against an isolated backend with Chromium after the change. Hosted verification of the follow-up and publication of Foundation v0.22.0 are pending.
 
 The scoped verifier passed all 11 steps, including 271 frontend unit tests, the production build and 18 real-backend route smoke cases. The smoke-script suite passed all 32 cases on a serial rerun after a port occupation test timed out waiting for readiness during parallel execution. Independent review found no P0 or P1 issue in the follow-up.
+
+## Closeout (2026-12-19)
+
+- Disposition: `completed`.
+- Basis: 角色/用户列表与隔离验证器改进已通过独立评审、真实浏览器与运行证据，随 pantheon-base-v0.22.0 发布，pantheon-ops 通过 PR #260（c94d7e97）采用该 Foundation；最终验收随 2026-12-19 维护者收口指令完成。
+- Evidence: historical implementation, verification and review artifacts above remain preserved; this closeout updates task lifecycle disposition only.

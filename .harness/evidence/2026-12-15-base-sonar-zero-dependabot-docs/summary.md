@@ -58,3 +58,9 @@
 - 维护者最终验收（Human Gate）待确认。
 - 既有独立差异：`check-method-consumption` 的 `sourceCommit` pin 与 sibling `pantheon-harness` HEAD 不一致，本轮未修改 receipt/pin。
 - `pantheon-ops` 侧存在历史 in-progress 任务与既有 Dependabot PR，不在本任务范围内。
+
+## Closeout (2026-12-19)
+
+- Disposition: `completed`.
+- Basis: SonarCloud main 7 项清零、Release Gate 零 issue 收紧、Dependabot 凭证与依赖更新及文档同步已通过独立评审（approved with documented P2 follow-up），随 pantheon-base-v0.24.2 发布，pantheon-ops 通过 PR #270（1af44e6e）消费；最终验收随 2026-12-19 维护者收口指令完成。
+- Evidence: historical implementation, verification and review artifacts above remain preserved; this closeout updates task lifecycle disposition only.

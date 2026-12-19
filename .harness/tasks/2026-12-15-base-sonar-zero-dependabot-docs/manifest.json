@@ -3,7 +3,17 @@
   "taskId": "2026-12-15-base-sonar-zero-dependabot-docs",
   "title": "Base SonarCloud zero issues, PR gate alignment, Dependabot PRs and README truth sync",
   "goal": "Resolve all 7 open SonarCloud issues on pantheon-base main, enforce zero Sonar issues in Release Gate, configure Dependabot Sonar secrets and handle open Dependabot PRs, and update README/status/quality docs to reflect the real project state.",
-  "status": "in-progress",
+  "status": "completed",
+  "closedAt": "2026-12-19",
+  "disposition": "completed",
+  "closeout": {
+    "date": "2026-12-19",
+    "outcome": "completed",
+    "disposition": "completed",
+    "basis": "SonarCloud main 7 项清零、Release Gate 零 issue 收紧、Dependabot 凭证与依赖更新及文档同步已通过独立评审（approved with documented P2 follow-up），随 pantheon-base-v0.24.2 发布，pantheon-ops 通过 PR #270（1af44e6e）消费；最终验收随 2026-12-19 维护者收口指令完成。",
+    "supersededBy": [],
+    "authorizedBy": "maintainer instruction 2026-12-19: continue and close remaining planned unfinished pantheon-base tasks"
+  },
   "priority": "P1",
   "deliveryTier": "L2",
   "primaryLayer": "platform",

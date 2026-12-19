@@ -19,3 +19,9 @@ Downstream `pantheon-ops` inherited an open CodeQL `go/log-injection` alert (`#6
 - `go test -v -count=1 ./pkg/auditpolicy/... ./pkg/logging/... ./internal/middleware/...`: PASS.
 - `golangci-lint run --timeout=5m --new-from-rev=main ./pkg/auditpolicy/... ./pkg/logging/... ./internal/middleware/...`: `0 issues`.
 - All L2 Harness governance gates (`check:docs-frontmatter`, `check:task-packet`, `check:harness-evidence`, `check:harness-review`, `check:harness-adoption`) and independent L2 review passed.
+
+## Closeout (2026-12-19)
+
+- Disposition: `completed`.
+- Basis: auditpolicy/logging CodeQL 污点消除已通过独立评审与定向测试，随 pantheon-base-v0.21.2 发布，pantheon-ops 通过 PR #259（9ccba40c）消费并清零相关 CodeQL/SonarCloud 问题；最终验收随 2026-12-19 维护者收口指令完成。
+- Evidence: historical implementation, verification and review artifacts above remain preserved; this closeout updates task lifecycle disposition only.

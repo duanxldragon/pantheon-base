@@ -3,7 +3,17 @@
   "taskId": "2026-12-09-base-auditpolicy-codeql-and-v0212",
   "title": "Eliminate platform auditpolicy/logging CodeQL log-injection taint and prepare v0.21.2 release",
   "goal": "Break CodeQL go/log-injection static taint flow in pkg/auditpolicy.Match and pkg/logging.SanitizeLogValue following Base-first rules, and synchronize VERSION + release notes for pantheon-base-v0.21.2.",
-  "status": "in-progress",
+  "status": "completed",
+  "closedAt": "2026-12-19",
+  "disposition": "completed",
+  "closeout": {
+    "date": "2026-12-19",
+    "outcome": "completed",
+    "disposition": "completed",
+    "basis": "auditpolicy/logging CodeQL 污点消除已通过独立评审与定向测试，随 pantheon-base-v0.21.2 发布，pantheon-ops 通过 PR #259（9ccba40c）消费并清零相关 CodeQL/SonarCloud 问题；最终验收随 2026-12-19 维护者收口指令完成。",
+    "supersededBy": [],
+    "authorizedBy": "maintainer instruction 2026-12-19: continue and close remaining planned unfinished pantheon-base tasks"
+  },
   "priority": "P1",
   "deliveryTier": "L2",
   "primaryLayer": "platform",

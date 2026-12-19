@@ -32,3 +32,9 @@
 
 1. Foundation patch release `pantheon-base-v0.24.1` 发布与 Ops 消费尚未执行（依赖本 PR 合入与 Release Gate）。
 2. `check-method-consumption` 的 sourceCommit 差异为既有方法 pin 问题，未在本次补丁范围内更新。
+
+## Closeout (2026-12-19)
+
+- Disposition: `completed`.
+- Basis: GraphStage fitView 百分比 padding 与布局变化自动适配已通过独立评审（approved with documented P2 follow-up）、单测与渲染证据，随 pantheon-base-v0.24.1 发布，pantheon-ops 通过 PR #268（732747b6）消费并移除临时 workaround；最终验收随 2026-12-19 维护者收口指令完成。
+- Evidence: historical implementation, verification and review artifacts above remain preserved; this closeout updates task lifecycle disposition only.

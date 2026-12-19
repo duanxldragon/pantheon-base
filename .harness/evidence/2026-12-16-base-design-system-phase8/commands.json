@@ -82,5 +82,20 @@
       "status": "passed",
       "notes": "48/48 PNG files present/non-empty; 0 horizontal overflow; 0 console errors; no duplicate page/mode/width entries."
     }
-  ]
+  ],
+  "knownGaps": [
+    "Historical Phase 8 snapshot: Base token/contrast checks ran in report/advisory mode at v0.25.0; the documented advisories were later closed by v0.26.1.",
+    "Ops docs-frontmatter warning was limited to pre-existing ignored WIP files and was outside this docs-only Base task; preserved as historical evidence."
+  ],
+  "linkage": {
+    "taskManifest": ".harness/tasks/2026-12-16-base-design-system-phase8/manifest.json",
+    "taskDoc": "docs/harness/tasks/2026-12-16-base-design-system-phase8.task.md",
+    "evidenceDir": ".harness/evidence/2026-12-16-base-design-system-phase8/",
+    "summaryFile": ".harness/evidence/2026-12-16-base-design-system-phase8/summary.md",
+    "reviewFile": ".harness/evidence/2026-12-16-base-design-system-phase8/review.md",
+    "changeRef": "none",
+    "planRefs": [
+      "docs/design-system/audit/TASK_PLAN_REVISION.md"
+    ]
+  }
 }

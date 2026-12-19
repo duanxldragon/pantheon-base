@@ -2,8 +2,8 @@
 title: Pantheon Base 最终能力补齐与冻结缺口评估（BASE-00）
 doc_type: Assessment
 layer: platform
-status: Active
-updated_at: 2026-12-18
+status: Archived
+updated_at: 2026-12-19
 linked_contracts:
   - docs/contracts/TENANT_CONTRACT_V1.md
   - docs/contracts/SYSTEM_CONFIG_CONTRACT.md
@@ -70,3 +70,13 @@ BASE-00 结论：多租户与低代码生成主链路已具备真实代码和真
 3. 多租户最终独立 CODE Review / ARCH Review、A/B/Platform 安全矩阵独立验收记录未在本次收口。
 4. 现有质量门禁（Security Gates、CodeQL、依赖扫描、SonarCloud、Smoke）未在本轮全量重跑。
 5. Foundation Release 切版/发布产物与 Ops 锁定消费构建未执行。
+
+## 6. 收口补注（2026-12-19）
+
+本节保留 2026-12-18 BASE-00 评估时点的原始缺口矩阵与 `BLOCKED` 结论，不改写当时事实；后续交付如下，当前权威状态以 [Releases Foundation 冻结报告](../releases/FOUNDATION_FREEZE_REPORT.md) 为准：
+
+1. **真实 S3-compatible**：RustFS 1.1.0 真实上传、平台代理下载与跨租户拒绝测试 PASS（`docs/reviews/TENANT-CODE-ARCH-REVIEW_2026-12-19.md`）；AWS S3 / MinIO / OSS 兼容网关仍未实测，明确标记 NOT VERIFIED（本机 MinIO 下载端点 HTTP 410、Docker daemon 未运行、无 AWS/OSS 凭据）。
+2. **前端消费者与配置页**：Base frontend type-check / lint / build 与定向单测通过；2026-12-19 Playwright 浏览器验证上传配置/运行时 2/2、低代码生成器向导 5/5（生成器 API 为 `page.route` mock），见 `.harness/evidence/2026-12-19-base-v0264-patch-release/summary.md`。
+3. **独立审查**：`docs/reviews/TENANT-CODE-ARCH-REVIEW_2026-12-19.md` 归档独立 CODE/ARCH 两轮只读审查，真实发现（上传 Content-Type 回放、设置审计未绑定租户 service）已修复并回归；残余风险列入冻结报告 Accepted Risks。
+4. **质量门禁**：v0.26.3 / v0.26.4 的 CI、Release Gate、Security Gates、SonarCloud、Full Smoke 全绿；v0.26.4 Release Gate run `50449761322` success，GitHub Release 发布 4 个校验资产。
+5. **Foundation 与消费**：v0.26.3 已由 Ops PR #294 消费；v0.26.4 已正式发布，Ops 需按官方资产重新锁定/重建；维护者最终书面签署与上述未验证范围仍开放。

@@ -3,7 +3,17 @@
   "taskId": "2026-12-11-base-iam-ui-foundation",
   "title": "Base IAM list improvements and Foundation v0.22.0",
   "goal": "Bring role metadata and responsive batch selection to the existing Base lists and publish the verified Foundation for Ops.",
-  "status": "in-progress",
+  "status": "completed",
+  "closedAt": "2026-12-19",
+  "disposition": "completed",
+  "closeout": {
+    "date": "2026-12-19",
+    "outcome": "completed",
+    "disposition": "completed",
+    "basis": "角色/用户列表与隔离验证器改进已通过独立评审、真实浏览器与运行证据，随 pantheon-base-v0.22.0 发布，pantheon-ops 通过 PR #260（c94d7e97）采用该 Foundation；最终验收随 2026-12-19 维护者收口指令完成。",
+    "supersededBy": [],
+    "authorizedBy": "maintainer instruction 2026-12-19: continue and close remaining planned unfinished pantheon-base tasks"
+  },
   "priority": "P1",
   "deliveryTier": "L2",
   "primaryLayer": "system/iam",

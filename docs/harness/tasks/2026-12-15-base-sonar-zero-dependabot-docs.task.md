@@ -2,8 +2,8 @@
 title: Base SonarCloud 问题清零、PR 门禁对齐与 README 实态同步
 doc_type: Remediation
 layer: platform
-status: Active
-updated_at: 2026-12-15
+status: Archived
+updated_at: 2026-12-19
 linked_contracts:
   - docs/contracts/PLATFORM_CONTRACT.md
   - docs/designs/QUALITY_AND_SECURITY_STRATEGY.md
@@ -160,4 +160,4 @@ platform
 - [x] Evidence saved or summarized
 - [x] Review completed
 - [x] Dependabot PRs handled
-- [ ] Maintainer acceptance
+- [x] Maintainer acceptance recorded 2026-12-19 in task closeout (completed)

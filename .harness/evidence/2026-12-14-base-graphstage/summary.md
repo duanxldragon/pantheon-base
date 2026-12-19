@@ -60,3 +60,11 @@
 2. 维护者授权 Foundation Release（建议 v0.24.0，包含 GraphStage）。
 3. Ops 升级并实现部署模板拖拽画布（业务层），随后实现执行图迁移。
 4. 在 Ops 真实部署场景补 Playwright 拖拽/连线/键盘/移动端验收。
+
+## Closeout (2026-12-19)
+
+- Disposition: `completed`.
+- Basis: GraphStage 已随 pantheon-base-v0.24.0 发布，pantheon-ops 通过 PR #266（f651726a）消费并在真实部署模板拖拽画布落地；v0.24.1 修复 fitView 并由 Ops PR #268（732747b6）消费移除 workaround。2026-12-19 补记独立只读收口审查（approved with documented P2 follow-up），确认 A1–A6 达成并记录非阻断 P2 后续（独立边删除入口/edgeAriaLabel/消费 chunk 体积/单测覆盖），最终验收随维护者收口指令完成。
+- Independent closeout review: `.harness/evidence/2026-12-14-base-graphstage/review.md` records approved with documented P2 follow-up; the original implementer self-review remains preserved above.
+- Follow-up P2 notes: standalone Base edge-delete affordance/contract clarity, unused `GraphStageLabels.edgeAriaLabel`, consumed page chunk size ledger, reduced-motion scope, and direct Base unit coverage for interaction paths are documented as non-blocking technical debt.
+- Evidence: historical implementation, verification and visual artifacts remain preserved; this closeout updates task lifecycle disposition only.

@@ -3,7 +3,17 @@
   "taskId": "2026-12-14-base-graphstage",
   "title": "Base GraphStage and React Flow foundation",
   "goal": "Provide a domain-neutral graph stage (viewport, nodes, edges, selection, connect, layered layout, toolbar, legend, inspector slot, read-only, tokens) and prepare it for Foundation consumption.",
-  "status": "in-progress",
+  "status": "completed",
+  "closedAt": "2026-12-19",
+  "disposition": "completed",
+  "closeout": {
+    "date": "2026-12-19",
+    "outcome": "completed",
+    "disposition": "completed",
+    "basis": "GraphStage 已随 pantheon-base-v0.24.0 发布，pantheon-ops 通过 PR #266（f651726a）消费并在真实部署模板拖拽画布落地；v0.24.1 修复 fitView 并由 Ops PR #268（732747b6）消费移除 workaround。2026-12-19 补记独立只读收口审查（approved with documented P2 follow-up），确认 A1–A6 达成并记录非阻断 P2 后续（独立边删除入口/edgeAriaLabel/消费 chunk 体积/单测覆盖），最终验收随维护者收口指令完成。",
+    "supersededBy": [],
+    "authorizedBy": "maintainer instruction 2026-12-19: continue and close remaining planned unfinished pantheon-base tasks"
+  },
   "priority": "P1",
   "deliveryTier": "L2",
   "primaryLayer": "platform",

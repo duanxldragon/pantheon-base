@@ -3,7 +3,7 @@ title: Shared sidebar submenu expansion, keyboard activation, direct-landing hig
 doc_type: Remediation
 layer: platform
 status: Archived
-updated_at: 2026-12-08
+updated_at: 2026-12-19
 linked_contracts:
   - docs/contracts/PLATFORM_CONTRACT.md
   - docs/designs/FOUNDATION_RELEASE_MODEL.md

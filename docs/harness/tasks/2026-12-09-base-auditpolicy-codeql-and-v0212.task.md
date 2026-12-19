@@ -2,8 +2,8 @@
 title: Eliminate platform auditpolicy/logging CodeQL log-injection taint and prepare v0.21.2 release
 doc_type: Remediation
 layer: platform
-status: Active
-updated_at: 2026-12-09
+status: Archived
+updated_at: 2026-12-19
 linked_contracts:
   - docs/contracts/PLATFORM_CONTRACT.md
   - docs/designs/FOUNDATION_RELEASE_MODEL.md

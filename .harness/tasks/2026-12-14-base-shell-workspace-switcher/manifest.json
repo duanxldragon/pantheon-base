@@ -3,7 +3,17 @@
   "taskId": "2026-12-14-base-shell-workspace-switcher",
   "title": "Base shell workspace switcher and Foundation v0.23.0",
   "goal": "Let the shared shell switch between the authorized workspaces, keep the workspace in the URL, and publish the change as Foundation v0.23.0.",
-  "status": "in-progress",
+  "status": "completed",
+  "closedAt": "2026-12-19",
+  "disposition": "completed",
+  "closeout": {
+    "date": "2026-12-19",
+    "outcome": "completed",
+    "disposition": "completed",
+    "basis": "工作区注册表、按 URL 激活、授权可见性与登录落点已随 pantheon-base-v0.23.0 发布（tag 指向 b9158fd5），并由 pantheon-ops 在 v0.24.0 消费链（PR #266 / f651726a，v0.22.0→v0.24.0 继承）继承；后续 v0.24.2/v0.26.3 的尾斜杠归一化、Radio.Group 无障碍与菜单按工作区过滤修复已验证。2026-12-19 补记独立只读收口审查（approved with documented P2 follow-up），记录非阻断 P2 后续（历史 hosted Release Gate Summary 未归档、登录落点 plan entitlement 过滤防御性改进），A1–A5 达成，最终验收随维护者收口指令完成。",
+    "supersededBy": [],
+    "authorizedBy": "maintainer instruction 2026-12-19: continue and close remaining planned unfinished pantheon-base tasks"
+  },
   "priority": "P1",
   "deliveryTier": "L2",
   "primaryLayer": "platform",

@@ -3,7 +3,17 @@
   "taskId": "2026-12-15-base-ui-polish",
   "title": "Base shell surface hierarchy, inline table settings, search width and mobile density polish",
   "goal": "Apply a restrained visual quality pass to the shared Pantheon Base shell and list pages: restore light-theme sidebar/login brand tint, integrate table view settings into the action bar, fix clipped header search placeholder, improve mobile dashboard KPI and list action density, and calm dashboard attention semantics without changing contracts or behavior.",
-  "status": "in-progress",
+  "status": "completed",
+  "closedAt": "2026-12-19",
+  "disposition": "completed",
+  "closeout": {
+    "date": "2026-12-19",
+    "outcome": "completed",
+    "disposition": "completed",
+    "basis": "共享壳层/列表/仪表盘视觉精修已通过独立评审（approved with documented P2 follow-up）与 26 张渲染证据，随 pantheon-base-v0.24.2 发布，pantheon-ops 通过 PR #270（1af44e6e）消费；最终验收随 2026-12-19 维护者收口指令完成。",
+    "supersededBy": [],
+    "authorizedBy": "maintainer instruction 2026-12-19: continue and close remaining planned unfinished pantheon-base tasks"
+  },
   "priority": "P1",
   "deliveryTier": "L2",
   "primaryLayer": "platform",
