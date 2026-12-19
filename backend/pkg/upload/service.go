@@ -774,33 +774,42 @@ const (
 	mimeTextPlain                = "text/plain"
 )
 
-var canonicalContentTypes = map[string]string{
-	"jpg":  "image/jpeg",
-	"jpeg": "image/jpeg",
-	"png":  "image/png",
-	"webp": "image/webp",
-	"gif":  "image/gif",
-	"pdf":  "application/pdf",
-	"doc":  "application/msword",
-	"docx": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-	"xls":  "application/vnd.ms-excel",
-	"xlsx": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-	"zip":  "application/zip",
-	"gz":   "application/gzip",
-	"tgz":  "application/gzip",
-	"tar":  "application/x-tar",
-	"txt":  "text/plain; charset=utf-8",
-	"csv":  "text/csv; charset=utf-8",
-	"json": "application/json",
-}
-
 // ContentTypeForExtension returns the canonical response content type for an
 // allowed upload extension. It never trusts client- or object-store-supplied
 // metadata, so an uploaded .png cannot be replayed as text/html.
 func ContentTypeForExtension(extension string) string {
 	ext := strings.TrimPrefix(strings.ToLower(strings.TrimSpace(extension)), ".")
-	if contentType, ok := canonicalContentTypes[ext]; ok {
-		return contentType
+	switch ext {
+	case "jpg", "jpeg":
+		return "image/jpeg"
+	case "png":
+		return "image/png"
+	case "webp":
+		return "image/webp"
+	case "gif":
+		return "image/gif"
+	case "pdf":
+		return "application/pdf"
+	case "doc":
+		return "application/msword"
+	case "docx":
+		return "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+	case "xls":
+		return "application/vnd.ms-excel"
+	case "xlsx":
+		return "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+	case "zip":
+		return mimeApplicationZip
+	case "gz", "tgz":
+		return "application/gzip"
+	case "tar":
+		return "application/x-tar"
+	case "txt":
+		return "text/plain; charset=utf-8"
+	case "csv":
+		return "text/csv; charset=utf-8"
+	case "json":
+		return "application/json"
 	}
 	if contentType := mime.TypeByExtension("." + ext); contentType != "" {
 		return contentType

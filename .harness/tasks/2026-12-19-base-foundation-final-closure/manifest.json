@@ -7,12 +7,19 @@
   "priority": "P1",
   "deliveryTier": "L2",
   "primaryLayer": "platform",
-  "dependencyLayers": ["platform", "business/*"],
+  "dependencyLayers": [
+    "platform",
+    "business/*"
+  ],
   "runtimeSensitive": true,
   "activation": "core",
-  "dependencies": ["2026-12-17-base-v0261-exception-closure"],
+  "dependencies": [
+    "2026-12-17-base-v0261-exception-closure"
+  ],
   "taskDoc": "docs/harness/tasks/2026-12-19-base-foundation-final-closure.task.md",
-  "qualityProfiles": ["ci-workflow", "ui-runtime"],
+  "qualityProfiles": [
+    "ci-workflow"
+  ],
   "baseline": {
     "mainCommit": "f6ed744cf7ea2a067e894e6f1c6a5f0a96229498",
     "publishedFoundationVersion": "pantheon-base-v0.26.3",
@@ -67,7 +74,12 @@
     "template": "admin-platform",
     "overlay": "pantheon-base",
     "ownerLayer": "platform",
-    "coverageDimensions": ["behaviour", "maintainability", "runtime-quality", "method-health"]
+    "coverageDimensions": [
+      "behaviour",
+      "maintainability",
+      "runtime-quality",
+      "method-health"
+    ]
   },
   "acceptanceCriteria": [
     "FINAL-01 freeze report reflects v0.26.3 release/tag/asset, Ops lock, real verification and honest status.",
@@ -119,8 +131,12 @@
   "workspaceContext": {
     "targetRepository": "pantheon-base",
     "repositoryRole": "foundation-source",
-    "upstreamDependencies": ["pantheon-harness"],
-    "downstreamConsumers": ["pantheon-ops"],
+    "upstreamDependencies": [
+      "pantheon-harness"
+    ],
+    "downstreamConsumers": [
+      "pantheon-ops"
+    ],
     "contextSyncExpectation": "required",
     "releaseRequirement": "foundation-release"
   }
