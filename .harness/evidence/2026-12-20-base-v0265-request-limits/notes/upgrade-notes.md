@@ -1,0 +1,5 @@
+- Consume official `pantheon-base-v0.26.5` with `npm run fetch:base-release -- --release pantheon-base-v0.26.5` and rebuild via `npm run rebuild:from-base`.
+- Providers that need large-body or long-running HTTP routes must register a bounded `requestlimits.Route` declaration during startup before the server starts; unregistered routes retain the previous global 10 MiB body cap and 30-second request timeout. Declaring `MaxBodyBytes` does not widen connection deadlines: declare `Timeout` as well for uploads/long connections.
+- Verify the route declaration matches an actual Gin method/template pair and that oversized bodies on unregistered routes still return HTTP 413.
+- No database migration is required by this release.
+- Keep consumer-owned business overlay, permissions, menus, audit and i18n entries unchanged; update `foundation-release.lock.json` to the published v0.26.5 release artifact and run consumer compatibility checks.

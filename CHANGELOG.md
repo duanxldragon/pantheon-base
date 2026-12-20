@@ -6,6 +6,11 @@ Pantheon Base 方法追踪记录。方法论本体位于 `pantheon-harness`。
 
 ---
 
+## [pantheon-base-v0.26.5] — 2026-12-20
+
+- Add generic route-scoped request limits (`backend/pkg/requestlimits`) for provider-declared bounded large-body or long-running routes; `BodySizeLimit` and `RequestContextMiddleware` honor registered policies and Base startup validates and seals declarations.
+- Keep the existing 10 MiB request-body cap and 30-second context timeout for every unregistered route; no business API, database migration, permission, menu, audit or i18n contract changes.
+
 ## [pantheon-base-v0.26.4] — 2026-12-19
 
 - Harden shared file upload Content-Type handling: upload object metadata and local/S3 download Content-Type headers use canonical server-side MIME types from the validated extension; non-image downloads force attachment; hostile client multipart Content-Type and stored object metadata are ignored.
