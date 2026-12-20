@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "taskId": "2026-12-20-base-v0265-request-limits",
+  "repo": "pantheon-base",
+  "evidenceState": "exercised",
+  "runtimeSensitive": false,
+  "agent": { "tool": "other", "adapter": "opencode" },
+  "candidate": {
+    "workingTreeDirty": true,
+    "branch": "feat/base-request-stream-limits",
+    "consumerMainCommit": "9d6d58ea7a4cc413e3e63727dc785667a2135180",
+    "baseVersion": "pantheon-base-v0.26.5",
+    "baseCommit": "9d6d58ea7a4cc413e3e63727dc785667a2135180",
+    "productVersion": "0.26.5"
+  },
+  "commands": [
+    {
+      "command": "git rev-parse HEAD && git branch --show-current",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "Baseline main 9d6d58ea7a4cc413e3e63727dc785667a2135180; branch feat/base-request-stream-limits."
+    },
+    {
+      "command": "$env:PATH='D:\\msys64\\mingw64\\bin;' + $env:PATH; $env:CGO_ENABLED='1'; go test -race -count=1 ./pkg/requestlimits ./internal/middleware ./cmd/server",
+      "cwd": "backend",
+      "status": "passed",
+      "notes": "requestlimits, middleware and server startup tests pass under MinGW64 CGO -race."
+    },
+    {
+      "command": "go test -count=1 ./pkg/requestlimits ./internal/middleware ./cmd/server",
+      "cwd": "backend",
+      "status": "passed",
+      "notes": "Targeted tests pass."
+    },
+    {
+      "command": "golangci-lint run --new-from-rev=origin/main ./...",
+      "cwd": "backend",
+      "status": "passed",
+      "notes": "0 issues on changed code."
+    },
+    {
+      "command": "node scripts/frontmatter-check.mjs && node scripts/harness/check-encoding.mjs --root . --strict && npm run check:structure && npm run check:task-packet",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "Frontmatter, encoding, structure and task packet checks pass; task packet only reports missing review until published."
+    }
+  ],
+  "knownGaps": [
+    "Official Foundation release publication and Ops lock/rebuild are completed after PR merge; publication facts are recorded in summary after release."
+  ],
+  "linkage": {
+    "taskManifest": ".harness/tasks/2026-12-20-base-v0265-request-limits/manifest.json",
+    "taskDoc": "docs/harness/tasks/2026-12-20-base-v0265-request-limits.task.md",
+    "evidenceDir": ".harness/evidence/2026-12-20-base-v0265-request-limits/",
+    "summaryFile": ".harness/evidence/2026-12-20-base-v0265-request-limits/summary.md",
+    "reviewFile": ".harness/evidence/2026-12-20-base-v0265-request-limits/review.md",
+    "changeRef": "none",
+    "planRefs": [
+      ".harness/tasks/2026-12-20-base-v0265-request-limits/plan.md",
+      ".harness/tasks/2026-12-20-base-v0265-request-limits/EXECUTION_QUEUE.md"
+    ]
+  }
+}
