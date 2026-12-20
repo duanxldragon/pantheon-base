@@ -3,7 +3,7 @@
   "taskId": "2026-12-20-base-v0265-request-limits",
   "title": "Add route-scoped request limits for streaming business routes and publish pantheon-base-v0.26.5",
   "goal": "Add a generic provider-declared route request-limit contract to pantheon-base so business routes can opt into bounded large-body or long-running limits while all unregistered routes keep the existing 10 MiB body cap and 30-second request timeout; publish as immutable pantheon-base-v0.26.5 foundation release for pantheon-ops Phase 3 consumption.",
-  "status": "in-progress",
+  "status": "completed",
   "priority": "P0",
   "deliveryTier": "L2",
   "primaryLayer": "platform",

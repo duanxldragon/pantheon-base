@@ -120,6 +120,6 @@ platform
 - [x] Contract anchors read
 - [x] Implementation complete
 - [x] Verification run or exception recorded
-- [ ] Evidence saved or summarized
-- [ ] Review completed
-- [ ] Release published and downstream lock recorded
+- [x] Evidence saved or summarized
+- [x] Review completed
+- [x] Release published and downstream lock recorded
