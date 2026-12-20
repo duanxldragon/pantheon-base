@@ -27,6 +27,12 @@ Independent read-only reviewer subagent review of branch `feat/base-request-stre
 
 **Approved with documented P2 follow-up** — no P0/P1 blockers; the actionable P2 items were fixed before merge and remaining P2 observation (real net/http connection-deadline regression) is documented as a follow-up.
 
+## Post-Publication Addendum
+
+- PR #597 merged as `767ec3eb13ce33baafb31a30213b16977308039a`; Release Gate run `50573026488` succeeded with `Release Gate Summary` on the release commit.
+- Annotated tag `pantheon-base-v0.26.5` (tag object `bee051b41fbf9dc4182af13e1db12ef52e08562f`) points to `767ec3eb13ce33baafb31a30213b16977308039a`.
+- GitHub Release published 2026-12-20T03:24:45Z as Latest with four checksum-valid assets: bundle SHA-256 `cac820be2132b3ac4fe466e0b9fdebb4a136c3760595e9b26df7660abdd92bdd`, `repo.tar` SHA-256 `b8da8b6370f784f660ce20aa3b94aa93459c1b60b305f5929b49c37d7ac88f9c`, matching local hashes and sidecars.
+
 ## Machine Readable
 
 ```json

@@ -5,5 +5,5 @@
 - [x] RequestContextMiddleware timeout/deadline integration and regression test
 - [x] Server startup validation/seal
 - [x] Base targeted Go tests and golangci-lint --new-from-rev
-- [ ] v0.26.5 release materials and official Foundation publish
-- [ ] Ops lock/rebuild handoff
+- [x] v0.26.5 release materials and official Foundation publish
+- [x] Ops lock/rebuild handoff
