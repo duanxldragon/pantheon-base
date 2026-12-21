@@ -266,7 +266,7 @@ jobs:
           fetch-depth: 0
 
       - name: Initialize CodeQL
-        uses: github/codeql-action/init@819595899d1cfe1cc8699600736abce75d59edb3
+        uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c
         with:
           languages: go, typescript
           queries: security-extended
@@ -274,7 +274,7 @@ jobs:
 
       - name: Perform CodeQL Analysis
         id: codeql-analyze
-        uses: github/codeql-action/analyze@819595899d1cfe1cc8699600736abce75d59edb3
+        uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c
         with:
           category: "/language:go,typescript"
 
@@ -363,7 +363,7 @@ jobs:
 
       - name: Initialize CodeQL for base snapshot
         if: steps.lookup.outputs.need_scan == 'true'
-        uses: github/codeql-action/init@819595899d1cfe1cc8699600736abce75d59edb3
+        uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c
         with:
           languages: go, typescript
           queries: security-extended
@@ -372,7 +372,7 @@ jobs:
       - name: Perform CodeQL Analysis for base snapshot
         id: base-analyze
         if: steps.lookup.outputs.need_scan == 'true'
-        uses: github/codeql-action/analyze@819595899d1cfe1cc8699600736abce75d59edb3
+        uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c
         with:
           category: "/language:go,typescript"
           upload: never
