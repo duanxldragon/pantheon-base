@@ -6,6 +6,11 @@ Pantheon Base 方法追踪记录。方法论本体位于 `pantheon-harness`。
 
 ---
 
+## [pantheon-base-v0.26.6] — 2026-12-24
+
+- Package the dependency updates already merged on main after v0.26.5: root dev tooling (`playwright` 1.66.1, `prettier` 3.10.3), frontend dependencies (`@arco-design/web-react` 2.66.20, `i18next` 27.2.13, `react-router-dom` 7.18.8, `vite` 8.4.4 and related dev tooling), and GitHub Actions (`github/codeql-action` 4.39.7, `SonarSource/sonarqube-scan-action` 9.0.0).
+- No application behavior, business API, database migration, permission, menu, audit or i18n contract changes; consumers must lock and rebuild v0.26.6 through official Foundation assets.
+
 ## [pantheon-base-v0.26.5] — 2026-12-20
 
 - Add generic route-scoped request limits (`backend/pkg/requestlimits`) for provider-declared bounded large-body or long-running routes; `BodySizeLimit` and `RequestContextMiddleware` honor registered policies and Base startup validates and seals declarations.
