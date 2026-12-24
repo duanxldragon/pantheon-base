@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "taskId": "2026-12-24-base-v0266-deps-release",
+  "title": "Publish pantheon-base-v0.26.6 dependency maintenance patch release",
+  "goal": "Package the dependency updates already merged on main after v0.26.5 as immutable pantheon-base-v0.26.6 Foundation release with Release Gate Summary success, four checksum-valid assets and truthful metadata.",
+  "status": "in-progress",
+  "priority": "P1",
+  "deliveryTier": "L2",
+  "primaryLayer": "platform",
+  "dependencyLayers": ["platform", "business/*"],
+  "runtimeSensitive": false,
+  "activation": "core",
+  "dependencies": [],
+  "taskDoc": "docs/harness/tasks/2026-12-24-base-v0266-deps-release.task.md",
+  "qualityProfiles": ["ci-workflow"],
+  "baseline": {
+    "mainCommit": "f4682ed1766319e420bb98ec351b455859312465",
+    "publishedFoundationVersion": "pantheon-base-v0.26.5",
+    "publishedFoundationCommit": "767ec3eb13ce33baafb31a30213b16977308039a"
+  },
+  "scope": {
+    "in": [
+      "Prepare VERSION 0.26.6, CHANGELOG, bilingual release-note index, RELEASE_NOTES_v0.26.6.md and cut notes",
+      "After merge and Release Gate Summary success on the exact release commit, create annotated tag pantheon-base-v0.26.6 and publish four checksum-valid assets through foundation-release-cut.yml",
+      "Complete task packet, evidence and review artifacts; run harness/docs checks"
+    ],
+    "out": [
+      "Editing already-published v0.26.5 tag/assets or rewriting frozen historical release notes",
+      "New Base product features or dependency bumps beyond the already-merged post-v0.26.5 commits",
+      "Ops lock/rebuild and Ops business acceptance"
+    ]
+  },
+  "expectedFiles": {
+    "create": [
+      "docs/release-notes/RELEASE_NOTES_v0.26.6.md",
+      ".harness/evidence/2026-12-24-base-v0266-deps-release/notes/release-notes.md",
+      ".harness/evidence/2026-12-24-base-v0266-deps-release/notes/upgrade-notes.md",
+      ".harness/evidence/2026-12-24-base-v0266-deps-release/notes/consumer-impact.md",
+      ".harness/tasks/2026-12-24-base-v0266-deps-release/manifest.json",
+      "docs/harness/tasks/2026-12-24-base-v0266-deps-release.task.md",
+      ".harness/evidence/2026-12-24-base-v0266-deps-release/summary.md",
+      ".harness/evidence/2026-12-24-base-v0266-deps-release/commands.json",
+      ".harness/evidence/2026-12-24-base-v0266-deps-release/review.md"
+    ],
+    "modify": [
+      "VERSION",
+      "CHANGELOG.md",
+      "docs/release-notes/README.md",
+      "docs/release-notes/README.en.md"
+    ],
+    "doNotTouch": [
+      "Published pantheon-base-v0.26.5 tag, checksums and release assets",
+      "Frozen historical release notes",
+      "pantheon-ops source and Ops acceptance records"
+    ]
+  },
+  "harnessProfile": {
+    "template": "admin-platform",
+    "overlay": "pantheon-base",
+    "ownerLayer": "platform",
+    "coverageDimensions": ["behaviour", "maintainability", "method-health"]
+  },
+  "acceptanceCriteria": [
+    "A1 VERSION=0.26.6, CHANGELOG, bilingual release-note index, RELEASE_NOTES_v0.26.6 and cut notes are consistent and truthful pre-publication.",
+    "A2 Dependency-only patch content is described accurately without claiming application behavior changes.",
+    "A3 Annotated tag pantheon-base-v0.26.6 resolves to the release commit and Foundation Release Cut publishes GitHub Release with four checksum-valid assets and non-placeholder notes.",
+    "A4 Evidence, task packet and review are complete and harness checks pass.",
+    "A5 No credential leakage or unrelated scope changes."
+  ],
+  "verificationPlan": {
+    "commands": [
+      "node scripts/frontmatter-check.mjs && node scripts/harness/check-encoding.mjs --root . --strict && npm run check:structure && npm run check:task-packet && node scripts/harness/check-evidence.mjs --root . .harness/evidence/2026-12-24-base-v0266-deps-release/commands.json && node scripts/harness/check-review.mjs --root . --strict .harness/evidence/2026-12-24-base-v0266-deps-release/review.md && git diff --check",
+      "gh pr checks <release-pr>",
+      "gh workflow run foundation-release-cut.yml ...",
+      "gh release view pantheon-base-v0.26.6 --json assets,targetCommitish,body"
+    ],
+    "runtimeEvidence": [
+      "Release Gate Summary success on exact release commit, four release assets with SHA-256 verification"
+    ]
+  },
+  "executionRoles": {
+    "implementerPosture": "prepare consistent release materials, merge release PR with green gates, tag and publish v0.26.6 through official Foundation Release Cut workflow",
+    "reviewerPosture": [
+      "verify release materials and SemVer/version-line consistency",
+      "verify gate evidence, tag and asset checksums bind to exact release commit",
+      "verify no credentials or unverified claims"
+    ]
+  },
+  "humanGates": [
+    "Maintainer instruction: after completing pantheon-ops cleanup, publish a new pantheon-base version and make pantheon-ops consume it."
+  ],
+  "linkage": {
+    "taskManifest": ".harness/tasks/2026-12-24-base-v0266-deps-release/manifest.json",
+    "taskDoc": "docs/harness/tasks/2026-12-24-base-v0266-deps-release.task.md",
+    "evidenceDir": ".harness/evidence/2026-12-24-base-v0266-deps-release/",
+    "summaryFile": ".harness/evidence/2026-12-24-base-v0266-deps-release/summary.md",
+    "reviewFile": ".harness/evidence/2026-12-24-base-v0266-deps-release/review.md",
+    "changeRef": "none",
+    "planRefs": [
+      "docs/designs/FOUNDATION_RELEASE_MODEL.md",
+      "docs/VERSION_MANAGEMENT_GUIDE.md"
+    ]
+  },
+  "workspaceContext": {
+    "targetRepository": "pantheon-base",
+    "repositoryRole": "foundation-source",
+    "upstreamDependencies": ["pantheon-harness"],
+    "downstreamConsumers": ["pantheon-ops"],
+    "contextSyncExpectation": "required",
+    "releaseRequirement": "foundation-release"
+  }
+}

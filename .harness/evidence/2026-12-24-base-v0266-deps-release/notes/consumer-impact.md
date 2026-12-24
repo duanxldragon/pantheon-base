@@ -1,0 +1,2 @@
+- No shared backend or frontend runtime behavior changes. The release only packages dependency updates already merged on main after v0.26.5.
+- No database migration, business API, permission, menu, audit or i18n contract changes. `pantheon-ops` must lock `pantheon-base-v0.26.6`, rebuild from the official asset and run its compatibility verification. Immutable earlier Base release assets remain unchanged.

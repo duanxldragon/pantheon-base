@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "taskId": "2026-12-24-base-v0266-deps-release",
+  "repo": "pantheon-base",
+  "evidenceState": "exercised",
+  "runtimeSensitive": false,
+  "agent": {
+    "tool": "other",
+    "adapter": "windows"
+  },
+  "candidate": {
+    "workingTreeDirty": true,
+    "baseVersion": "pantheon-base-v0.26.5",
+    "baseCommit": "767ec3eb13ce33baafb31a30213b16977308039a",
+    "branch": "chore/release-v0.26.6",
+    "targetVersion": "pantheon-base-v0.26.6"
+  },
+  "commands": [
+    {
+      "command": "node scripts/frontmatter-check.mjs && node scripts/harness/check-encoding.mjs --root . --strict && npm run check:structure && npm run check:task-packet && node scripts/harness/check-evidence.mjs --root . .harness/evidence/2026-12-24-base-v0266-deps-release/commands.json && node scripts/harness/check-review.mjs --root . --strict .harness/evidence/2026-12-24-base-v0266-deps-release/review.md && git diff --check",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "Executed 2026-12-24 on the release candidate tree."
+    }
+  ],
+  "knownGaps": [
+    "Ops lock/rebuild for v0.26.6 is tracked in pantheon-ops after publication."
+  ],
+  "linkage": {
+    "taskManifest": ".harness/tasks/2026-12-24-base-v0266-deps-release/manifest.json",
+    "evidenceDir": ".harness/evidence/2026-12-24-base-v0266-deps-release/",
+    "summaryFile": ".harness/evidence/2026-12-24-base-v0266-deps-release/summary.md",
+    "reviewFile": ".harness/evidence/2026-12-24-base-v0266-deps-release/review.md",
+    "changeRef": "none",
+    "planRefs": [
+      "docs/designs/FOUNDATION_RELEASE_MODEL.md",
+      "docs/VERSION_MANAGEMENT_GUIDE.md"
+    ]
+  },
+  "completedAt": "2026-12-24"
+}
