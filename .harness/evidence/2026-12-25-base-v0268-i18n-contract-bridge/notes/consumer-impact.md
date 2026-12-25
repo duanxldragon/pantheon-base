@@ -1,0 +1,2 @@
+- Adds the cross-layer i18n contract bridge under `backend/pkg/contracts`; existing i18n wrappers stay compatible.
+- No database migration, business API, permission, menu, audit or i18n data contract changes. `pantheon-ops` must lock `pantheon-base-v0.26.8`, rebuild from the official asset and rerun boundary/compatibility verification. Immutable earlier Base release assets remain unchanged.

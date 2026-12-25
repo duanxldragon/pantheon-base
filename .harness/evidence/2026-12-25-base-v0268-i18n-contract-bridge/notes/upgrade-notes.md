@@ -1,0 +1,3 @@
+- Consume official `pantheon-base-v0.26.8` with `npm run fetch:base-release -- --release pantheon-base-v0.26.8` and rebuild via `npm run rebuild:from-base`.
+- Business overlays that previously imported `backend/modules/system/i18n` must use `backend/pkg/contracts` i18n hooks instead.
+- No database migration is required by this release.

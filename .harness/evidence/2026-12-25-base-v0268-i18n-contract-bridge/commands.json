@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "taskId": "2026-12-25-base-v0268-i18n-contract-bridge",
+  "repo": "pantheon-base",
+  "evidenceState": "exercised",
+  "runtimeSensitive": false,
+  "agent": {
+    "tool": "other",
+    "adapter": "windows"
+  },
+  "candidate": {
+    "workingTreeDirty": true,
+    "baseVersion": "pantheon-base-v0.26.7",
+    "baseCommit": "bacc62af86b44d0973001529f23f885342642659",
+    "branch": "fix/v0.26.8-i18n-contract-bridge",
+    "targetVersion": "pantheon-base-v0.26.8"
+  },
+  "commands": [
+    {
+      "command": "cd backend && go test ./pkg/contracts ./modules/system/i18n ./modules/system",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "All three packages passed on 2026-12-25."
+    },
+    {
+      "command": "node scripts/frontmatter-check.mjs && node scripts/harness/check-encoding.mjs --root . --strict && node scripts/harness/check-structure-contract.mjs --root . --strict && node scripts/harness/check-task-packet.mjs --root .",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "Docs/task packet checks passed."
+    },
+    {
+      "command": "node scripts/harness/check-boundaries.mjs --strict --repo pantheon-base",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "Cross-layer boundary check passed for Base."
+    },
+    {
+      "command": "node scripts/harness/check-evidence.mjs --root . .harness/evidence/2026-12-25-base-v0268-i18n-contract-bridge/commands.json && node scripts/harness/check-review.mjs --root . --strict .harness/evidence/2026-12-25-base-v0268-i18n-contract-bridge/review.md",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "Evidence and review checks passed."
+    }
+  ],
+  "knownGaps": [
+    "Ops consumption of v0.26.8 is tracked in pantheon-ops PR #310."
+  ],
+  "linkage": {
+    "taskManifest": ".harness/tasks/2026-12-25-base-v0268-i18n-contract-bridge/manifest.json",
+    "evidenceDir": ".harness/evidence/2026-12-25-base-v0268-i18n-contract-bridge/",
+    "summaryFile": ".harness/evidence/2026-12-25-base-v0268-i18n-contract-bridge/summary.md",
+    "reviewFile": ".harness/evidence/2026-12-25-base-v0268-i18n-contract-bridge/review.md",
+    "changeRef": "none",
+    "planRefs": [
+      "docs/designs/FOUNDATION_RELEASE_MODEL.md",
+      "docs/VERSION_MANAGEMENT_GUIDE.md"
+    ]
+  },
+  "completedAt": "2026-12-25"
+}

@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 1,
+  "taskId": "2026-12-25-base-v0268-i18n-contract-bridge",
+  "title": "Add cross-layer i18n contract bridge and publish pantheon-base-v0.26.8",
+  "goal": "Expose i18n cache reload and built-in locale lookup through backend/pkg/contracts so business overlays do not import system module internals, then publish immutable pantheon-base-v0.26.8 Foundation release.",
+  "status": "completed",
+  "priority": "P1",
+  "deliveryTier": "L2",
+  "primaryLayer": "platform",
+  "dependencyLayers": [
+    "platform",
+    "business/*"
+  ],
+  "runtimeSensitive": false,
+  "activation": "core",
+  "dependencies": [],
+  "taskDoc": "docs/harness/tasks/2026-12-25-base-v0268-i18n-contract-bridge.task.md",
+  "qualityProfiles": [
+    "ci-workflow"
+  ],
+  "baseline": {
+    "mainCommit": "bacc62af86b44d0973001529f23f885342642659",
+    "publishedFoundationVersion": "pantheon-base-v0.26.7",
+    "publishedFoundationCommit": "bacc62af86b44d0973001529f23f885342642659"
+  },
+  "scope": {
+    "in": [
+      "Add contracts.RegisterI18nHooks, ReloadI18nDefaultCache and BuiltinI18nLocaleValue",
+      "Register system/i18n implementation at init and keep existing i18n wrappers",
+      "Update VERSION 0.26.8, CHANGELOG, bilingual README/docs index/status and release notes",
+      "Publish annotated tag pantheon-base-v0.26.8 and four checksum-valid assets after Release Gate success",
+      "Record task packet, evidence and review"
+    ],
+    "out": [
+      "Editing published v0.26.7 tag/assets or frozen historical release notes",
+      "Database migration, business API, permission, menu, audit or i18n data contract changes",
+      "Ops lock/rebuild implementation"
+    ]
+  },
+  "expectedFiles": {
+    "create": [
+      "backend/pkg/contracts/i18n_hooks.go",
+      "backend/pkg/contracts/i18n_hooks_test.go",
+      "docs/release-notes/RELEASE_NOTES_v0.26.8.md",
+      ".harness/tasks/2026-12-25-base-v0268-i18n-contract-bridge/manifest.json",
+      "docs/harness/tasks/2026-12-25-base-v0268-i18n-contract-bridge.task.md",
+      ".harness/evidence/2026-12-25-base-v0268-i18n-contract-bridge/commands.json",
+      ".harness/evidence/2026-12-25-base-v0268-i18n-contract-bridge/summary.md",
+      ".harness/evidence/2026-12-25-base-v0268-i18n-contract-bridge/review.md",
+      ".harness/evidence/2026-12-25-base-v0268-i18n-contract-bridge/notes/release-notes.md",
+      ".harness/evidence/2026-12-25-base-v0268-i18n-contract-bridge/notes/upgrade-notes.md",
+      ".harness/evidence/2026-12-25-base-v0268-i18n-contract-bridge/notes/consumer-impact.md"
+    ],
+    "modify": [
+      "VERSION",
+      "CHANGELOG.md",
+      "README.md",
+      "README.en.md",
+      "docs/README.md",
+      "docs/README.en.md",
+      "docs/release-notes/README.md",
+      "docs/release-notes/README.en.md",
+      ".harness/STATUS.md",
+      "backend/modules/system/i18n/i18n_cache.go"
+    ],
+    "doNotTouch": [
+      "Published pantheon-base-v0.26.7 tag, checksums and release assets",
+      "Frozen historical release notes",
+      "pantheon-ops source"
+    ]
+  },
+  "harnessProfile": {
+    "template": "admin-platform",
+    "overlay": "pantheon-base",
+    "ownerLayer": "platform",
+    "coverageDimensions": [
+      "behaviour",
+      "maintainability",
+      "method-health"
+    ]
+  },
+  "acceptanceCriteria": [
+    "A1 contracts exposes i18n hooks and tests cover nil/duplicate registration and delegation.",
+    "A2 system/i18n registers implementation at init without boundary violation; existing wrappers remain compatible.",
+    "A3 Release metadata VERSION=0.26.8, CHANGELOG, bilingual index, RELEASE_NOTES_v0.26.8 and cut notes are consistent.",
+    "A4 Harness/docs checks and Go tests pass.",
+    "A5 Annotated tag pantheon-base-v0.26.8 and four checksum-valid release assets are published.",
+    "A6 Evidence, task packet and review are complete and truthful."
+  ],
+  "verificationPlan": {
+    "commands": [
+      "cd backend && go test ./pkg/contracts ./modules/system/i18n ./modules/system",
+      "node scripts/frontmatter-check.mjs && node scripts/harness/check-encoding.mjs --root . --strict && node scripts/harness/check-structure-contract.mjs --root . --strict && node scripts/harness/check-task-packet.mjs --root .",
+      "node scripts/harness/check-evidence.mjs --root . .harness/evidence/2026-12-25-base-v0268-i18n-contract-bridge/commands.json && node scripts/harness/check-review.mjs --root . --strict .harness/evidence/2026-12-25-base-v0268-i18n-contract-bridge/review.md",
+      "node scripts/harness/check-boundaries.mjs --strict --repo pantheon-base",
+      "gh release view pantheon-base-v0.26.8 --json assets,targetCommitish,isDraft,isPrerelease"
+    ],
+    "runtimeEvidence": [
+      "Release Gate Summary success on exact release commit and four verified release assets"
+    ]
+  },
+  "executionRoles": {
+    "implementerPosture": "add contract bridge, update release metadata, pass checks, merge release PR, tag and publish v0.26.8",
+    "reviewerPosture": [
+      "verify cross-layer boundary compliance",
+      "verify release metadata and assets bind to exact commit",
+      "verify tests and evidence are truthful"
+    ]
+  },
+  "humanGates": [
+    "Maintainer instruction: complete tasks 1-5; Base v0.26.8 fixes boundary violation found in Ops PR CI."
+  ],
+  "linkage": {
+    "taskManifest": ".harness/tasks/2026-12-25-base-v0268-i18n-contract-bridge/manifest.json",
+    "taskDoc": "docs/harness/tasks/2026-12-25-base-v0268-i18n-contract-bridge.task.md",
+    "evidenceDir": ".harness/evidence/2026-12-25-base-v0268-i18n-contract-bridge/",
+    "summaryFile": ".harness/evidence/2026-12-25-base-v0268-i18n-contract-bridge/summary.md",
+    "reviewFile": ".harness/evidence/2026-12-25-base-v0268-i18n-contract-bridge/review.md",
+    "changeRef": "none",
+    "planRefs": [
+      "docs/designs/FOUNDATION_RELEASE_MODEL.md",
+      "docs/VERSION_MANAGEMENT_GUIDE.md"
+    ]
+  },
+  "workspaceContext": {
+    "targetRepository": "pantheon-base",
+    "repositoryRole": "foundation-source",
+    "upstreamDependencies": [
+      "pantheon-harness"
+    ],
+    "downstreamConsumers": [
+      "pantheon-ops"
+    ],
+    "contextSyncExpectation": "required",
+    "releaseRequirement": "foundation-release"
+  }
+}
