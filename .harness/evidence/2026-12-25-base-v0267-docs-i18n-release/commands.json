@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "taskId": "2026-12-25-base-v0267-docs-i18n-release",
+  "repo": "pantheon-base",
+  "evidenceState": "exercised",
+  "runtimeSensitive": false,
+  "agent": {
+    "tool": "other",
+    "adapter": "windows"
+  },
+  "candidate": {
+    "workingTreeDirty": true,
+    "baseVersion": "pantheon-base-v0.26.6",
+    "baseCommit": "8f6bfda1032663550a76d6ff4b51a0a66e88c6cc",
+    "branch": "chore/v0.26.7-docs-i18n",
+    "targetVersion": "pantheon-base-v0.26.7"
+  },
+  "commands": [
+    {
+      "command": "node frontend/scripts/export-i18n-builtin-snapshot.mjs && node frontend/scripts/audit-i18n-locales.mjs",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "Executed 2026-12-25 on the release candidate tree; all locales missing=0 extra=0 empty=0."
+    },
+    {
+      "command": "cd backend && go test ./modules/system/i18n",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "Executed 2026-12-25 on the release candidate tree."
+    },
+    {
+      "command": "node scripts/frontmatter-check.mjs && node scripts/harness/check-encoding.mjs --root . --strict && npm run check:structure && npm run check:task-packet && node scripts/harness/check-evidence.mjs --root . .harness/evidence/2026-12-25-base-v0267-docs-i18n-release/commands.json && node scripts/harness/check-review.mjs --root . --strict .harness/evidence/2026-12-25-base-v0267-docs-i18n-release/review.md && git diff --check",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "Executed 2026-12-25 on the release candidate tree."
+    }
+  ],
+  "knownGaps": [
+    "Ops lock/rebuild for v0.26.7 is tracked in pantheon-ops after publication."
+  ],
+  "linkage": {
+    "taskManifest": ".harness/tasks/2026-12-25-base-v0267-docs-i18n-release/manifest.json",
+    "evidenceDir": ".harness/evidence/2026-12-25-base-v0267-docs-i18n-release/",
+    "summaryFile": ".harness/evidence/2026-12-25-base-v0267-docs-i18n-release/summary.md",
+    "reviewFile": ".harness/evidence/2026-12-25-base-v0267-docs-i18n-release/review.md",
+    "changeRef": "none",
+    "planRefs": [
+      "docs/designs/FOUNDATION_RELEASE_MODEL.md",
+      "docs/VERSION_MANAGEMENT_GUIDE.md"
+    ]
+  },
+  "completedAt": "2026-12-25"
+}

@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "taskId": "2026-12-25-base-v0267-docs-i18n-release",
+  "title": "Sync Base docs and i18n, publish pantheon-base-v0.26.7 patch release",
+  "goal": "Align current-facing Base docs with v0.26.5/v0.26.6 facts, fix missing shared i18n keys and add business-overlay i18n helpers, then publish immutable pantheon-base-v0.26.7 Foundation release with four checksum-valid assets and truthful metadata.",
+  "status": "in-progress",
+  "priority": "P1",
+  "deliveryTier": "L2",
+  "primaryLayer": "platform",
+  "dependencyLayers": ["platform", "business/*"],
+  "runtimeSensitive": false,
+  "activation": "core",
+  "dependencies": [],
+  "taskDoc": "docs/harness/tasks/2026-12-25-base-v0267-docs-i18n-release.task.md",
+  "qualityProfiles": ["ci-workflow"],
+  "baseline": {
+    "mainCommit": "8f6bfda1032663550a76d6ff4b51a0a66e88c6cc",
+    "publishedFoundationVersion": "pantheon-base-v0.26.6",
+    "publishedFoundationCommit": "8f6bfda1032663550a76d6ff4b51a0a66e88c6cc"
+  },
+  "scope": {
+    "in": [
+      "Sync README.md, README.en.md, docs/README.md, docs/README.en.md and .harness/STATUS.md with v0.26.5/v0.26.6 facts and route-scoped request limits",
+      "Add missing shared keys common.empty, common.error and common.skipToContent to all five locale resources and regenerate builtin_locale_resources.json",
+      "Add i18n.ReloadDefaultCache() and i18n.BuiltinLocaleValue() helpers for business overlays",
+      "Prepare VERSION 0.26.7, CHANGELOG, bilingual release-note index, RELEASE_NOTES_v0.26.7.md and cut notes",
+      "After merge and Release Gate Summary success on the exact release commit, publish annotated tag pantheon-base-v0.26.7 and four checksum-valid assets",
+      "Complete task packet, evidence and review artifacts; run harness/docs checks"
+    ],
+    "out": [
+      "Editing already-published v0.26.6 tag/assets or rewriting frozen historical release notes",
+      "Database migration, business API, permission, menu or audit contract changes",
+      "Ops lock/rebuild and Ops business acceptance"
+    ]
+  },
+  "expectedFiles": {
+    "create": [
+      "docs/release-notes/RELEASE_NOTES_v0.26.7.md",
+      ".harness/evidence/2026-12-25-base-v0267-docs-i18n-release/notes/release-notes.md",
+      ".harness/evidence/2026-12-25-base-v0267-docs-i18n-release/notes/upgrade-notes.md",
+      ".harness/evidence/2026-12-25-base-v0267-docs-i18n-release/notes/consumer-impact.md",
+      ".harness/tasks/2026-12-25-base-v0267-docs-i18n-release/manifest.json",
+      "docs/harness/tasks/2026-12-25-base-v0267-docs-i18n-release.task.md",
+      ".harness/evidence/2026-12-25-base-v0267-docs-i18n-release/summary.md",
+      ".harness/evidence/2026-12-25-base-v0267-docs-i18n-release/commands.json",
+      ".harness/evidence/2026-12-25-base-v0267-docs-i18n-release/review.md"
+    ],
+    "modify": [
+      "VERSION",
+      "CHANGELOG.md",
+      "README.md",
+      "README.en.md",
+      "docs/README.md",
+      "docs/README.en.md",
+      ".harness/STATUS.md",
+      "docs/release-notes/README.md",
+      "docs/release-notes/README.en.md",
+      "frontend/src/i18n/resources/zh-CN.ts",
+      "frontend/src/i18n/resources/en-US.ts",
+      "frontend/src/i18n/resources/ja-JP.ts",
+      "frontend/src/i18n/resources/ko-KR.ts",
+      "frontend/src/i18n/resources/fr-FR.ts",
+      "backend/modules/system/i18n/builtin_locale_resources.json",
+      "backend/modules/system/i18n/i18n_cache.go",
+      "backend/modules/system/i18n/i18n_service.go"
+    ],
+    "doNotTouch": [
+      "Published pantheon-base-v0.26.6 tag, checksums and release assets",
+      "Frozen historical release notes",
+      "pantheon-ops source and Ops acceptance records"
+    ]
+  },
+  "harnessProfile": {
+    "template": "admin-platform",
+    "overlay": "pantheon-base",
+    "ownerLayer": "platform",
+    "coverageDimensions": ["behaviour", "maintainability", "method-health"]
+  },
+  "acceptanceCriteria": [
+    "A1 Current-facing Base docs state VERSION 0.26.7 and v0.26.5/v0.26.6/v0.26.7 facts truthfully, including route-scoped request limits.",
+    "A2 Shared i18n keys common.empty, common.error and common.skipToContent exist in all five frontend locale sources and in builtin_locale_resources.json; locale audit reports missing=0 extra=0 empty=0.",
+    "A3 i18n.ReloadDefaultCache() and i18n.BuiltinLocaleValue() compile and behave safely without an initialized service.",
+    "A4 Release metadata VERSION=0.26.7, CHANGELOG, bilingual index, RELEASE_NOTES_v0.26.7 and cut notes are consistent and truthful.",
+    "A5 Annotated tag pantheon-base-v0.26.7 resolves to the release commit and GitHub Release publishes four checksum-valid assets.",
+    "A6 Evidence, task packet and review are complete and harness checks pass; no credential leakage."
+  ],
+  "verificationPlan": {
+    "commands": [
+      "node frontend/scripts/audit-i18n-locales.mjs",
+      "node scripts/frontmatter-check.mjs && node scripts/harness/check-encoding.mjs --root . --strict && npm run check:structure && npm run check:task-packet && node scripts/harness/check-evidence.mjs --root . .harness/evidence/2026-12-25-base-v0267-docs-i18n-release/commands.json && node scripts/harness/check-review.mjs --root . --strict .harness/evidence/2026-12-25-base-v0267-docs-i18n-release/review.md && git diff --check",
+      "cd backend && go test ./modules/system/i18n",
+      "gh pr checks <release-pr>",
+      "gh release view pantheon-base-v0.26.7 --json assets,targetCommitish,body"
+    ],
+    "runtimeEvidence": [
+      "Release Gate Summary success on exact release commit, four release assets with SHA-256 verification"
+    ]
+  },
+  "executionRoles": {
+    "implementerPosture": "sync docs and i18n fixes, prepare consistent release materials, merge release PR with green gates, tag and publish v0.26.7 through official Foundation Release Cut workflow",
+    "reviewerPosture": [
+      "verify docs claims against repository facts and release history",
+      "verify i18n locale parity and helper safety",
+      "verify gate evidence, tag and asset checksums bind to exact release commit",
+      "verify no credentials or unverified claims"
+    ]
+  },
+  "humanGates": [
+    "Maintainer instruction: complete 5 tasks including Base docs sync and i18n missing-key audit, then continue Ops docs/branding/consumption."
+  ],
+  "linkage": {
+    "taskManifest": ".harness/tasks/2026-12-25-base-v0267-docs-i18n-release/manifest.json",
+    "taskDoc": "docs/harness/tasks/2026-12-25-base-v0267-docs-i18n-release.task.md",
+    "evidenceDir": ".harness/evidence/2026-12-25-base-v0267-docs-i18n-release/",
+    "summaryFile": ".harness/evidence/2026-12-25-base-v0267-docs-i18n-release/summary.md",
+    "reviewFile": ".harness/evidence/2026-12-25-base-v0267-docs-i18n-release/review.md",
+    "changeRef": "none",
+    "planRefs": [
+      "docs/designs/FOUNDATION_RELEASE_MODEL.md",
+      "docs/VERSION_MANAGEMENT_GUIDE.md"
+    ]
+  },
+  "workspaceContext": {
+    "targetRepository": "pantheon-base",
+    "repositoryRole": "foundation-source",
+    "upstreamDependencies": ["pantheon-harness"],
+    "downstreamConsumers": ["pantheon-ops"],
+    "contextSyncExpectation": "required",
+    "releaseRequirement": "foundation-release"
+  }
+}
