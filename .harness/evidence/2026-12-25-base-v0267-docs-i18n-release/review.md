@@ -20,6 +20,12 @@ Release-readiness checklist executed by the implementing agent on the `pantheon-
 
 **Approved with documented P2 follow-up** — remaining item is a publication fact recorded after the cut.
 
+## Post-Publication Addendum
+
+- PR #603 merged as `bacc62af86b44d0973001529f23f885342642659`; Release Gate run `51710701431` succeeded with `Release Gate Summary` on the release commit.
+- Annotated tag `pantheon-base-v0.26.7` (tag object `26cb38c7cc4663c0f22306321ef4f587d43282b8`) points to `bacc62af86b44d0973001529f23f885342642659`.
+- GitHub Release published 2026-12-25T03:02:55Z with four checksum-valid assets: bundle SHA-256 `79d66d246bdaee622c4628183efd894d816acd631b6b07b0b5361bf2ae4ac76c`, `repo.tar` SHA-256 `4d8c2faeaa8d82c9767b3628ef2179debd8ec38b8417cc014702fc560d7ad095`, matching local hashes and sidecars.
+
 ## Machine Readable
 
 ```json

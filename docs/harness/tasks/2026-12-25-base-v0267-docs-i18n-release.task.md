@@ -115,7 +115,7 @@ platform
 - [x] Contract anchors read
 - [x] Docs and i18n changes implemented
 - [x] Release materials prepared
-- [ ] Verification run or exception recorded
-- [ ] Evidence saved or summarized
-- [ ] Review completed
-- [ ] Tag and four official assets published
+- [x] Verification run or exception recorded
+- [x] Evidence saved or summarized
+- [x] Review completed
+- [x] Tag and four official assets published

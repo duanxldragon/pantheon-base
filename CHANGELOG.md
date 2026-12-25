@@ -6,6 +6,11 @@ Pantheon Base 方法追踪记录。方法论本体位于 `pantheon-harness`。
 
 ---
 
+## [pantheon-base-v0.26.8] — 2026-12-25
+
+- Add the cross-layer i18n hook contract in `backend/pkg/contracts` (`RegisterI18nHooks`, `ReloadI18nDefaultCache`, `BuiltinI18nLocaleValue`) and register the system/i18n implementation at init, so business overlays can refresh the i18n cache and inspect built-in defaults without importing `backend/modules/system/i18n` internals.
+- Keep existing `i18n.ReloadDefaultCache()` and `i18n.BuiltinLocaleValue()` compatibility wrappers; no database migration, business API, permission, menu, audit or i18n data contract changes.
+
 ## [pantheon-base-v0.26.7] — 2026-12-25
 
 - Sync current-facing README, docs index and task status with the v0.26.5/v0.26.6 release facts and route-scoped request-limit capability.

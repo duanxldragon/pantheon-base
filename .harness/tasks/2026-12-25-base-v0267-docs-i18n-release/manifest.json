@@ -3,7 +3,7 @@
   "taskId": "2026-12-25-base-v0267-docs-i18n-release",
   "title": "Sync Base docs and i18n, publish pantheon-base-v0.26.7 patch release",
   "goal": "Align current-facing Base docs with v0.26.5/v0.26.6 facts, fix missing shared i18n keys and add business-overlay i18n helpers, then publish immutable pantheon-base-v0.26.7 Foundation release with four checksum-valid assets and truthful metadata.",
-  "status": "in-progress",
+  "status": "completed",
   "priority": "P1",
   "deliveryTier": "L2",
   "primaryLayer": "platform",

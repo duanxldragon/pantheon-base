@@ -4,7 +4,7 @@
 
 ## 当前版本与任务
 
-- **当前事实（2026-12-25，发布候选）**：`VERSION` = `0.26.7`；上一正式发行为 `pantheon-base-v0.26.6`（2026-12-24，`8f6bfda1032663550a76d6ff4b51a0a66e88c6cc`，依赖维护补丁；此前 v0.26.5 增加路由级请求限流）。本轮 `pantheon-base-v0.26.7` 候选同步 README/文档索引/状态中的 v0.26.5/v0.26.6 事实与路由限流能力，补齐共享 `common.empty`/`common.error`/`common.skipToContent` 翻译键及内置快照，并新增 `i18n.ReloadDefaultCache()` 与 `i18n.BuiltinLocaleValue()`；无数据库迁移或业务合同变更。`pantheon-ops` 当前锁为 `pantheon-base-v0.26.6`，本轮消费任务将升级到 v0.26.7。[任务](./tasks/2026-12-25-base-v0267-docs-i18n-release/manifest.json)
+- **当前事实（2026-12-25）**：`VERSION` = `0.26.8`；最新正式发行为 `pantheon-base-v0.26.8`（2026-12-25，跨层 i18n 合同桥接：`backend/pkg/contracts` 暴露 `RegisterI18nHooks`/`ReloadI18nDefaultCache`/`BuiltinI18nLocaleValue`，system/i18n 初始化注册实现，业务 overlay 无需导入 system 内部包；无数据库迁移或业务合同变更）；此前 `pantheon-base-v0.26.7` 已发布并同步文档事实、补齐共享 `common.empty`/`common.error`/`common.skipToContent` 与内置快照。`pantheon-ops` 消费任务升级到本版本。[本次任务](./tasks/2026-12-25-base-v0268-i18n-contract-bridge/manifest.json) · [v0.26.7 任务](./tasks/2026-12-25-base-v0267-docs-i18n-release/manifest.json)
 - **2026-12-19 历史任务收口（`completed`）**：按维护者指令关闭 8 个历史 `in-progress` 任务（均已实现、评审/验证并随 v0.21.1–v0.24.2 正式发行与 Ops 消费链交付）；同步修复 `2026-12-16-base-design-system-phase8` 严格 evidence/review schema、`2026-12-14-base-graphstage` 缺失 machine-readable review 与 `2026-12-14-base-shell-workspace-switcher` 的独立评审缺口，并同步 README / docs 索引与历史评估补注。 [任务](./tasks/2026-12-19-base-task-closeout/manifest.json) · [任务总结](./evidence/2026-12-19-base-task-closeout/summary.md) · [评审](./evidence/2026-12-19-base-task-closeout/review.md)
 - **2026-12-18 v0.26.3 已发布并由 pantheon-ops 消费（安全/壳层/上传加固）**：tag `pantheon-base-v0.26.3`（commit `f6ed744c`），Release Gate / Full Smoke / SonarCloud 全绿；上传 fail-closed 加固、共享壳层按活动工作区过滤菜单、CodeQL delta/merge-queue 门禁同步，并补充 Foundation 收口文档。`pantheon-ops` PR #294 合并为 `440ea0c0` 锁定并重建消费。冻结状态与未验证范围见 [Foundation 冻结报告](../docs/releases/FOUNDATION_FREEZE_REPORT.md)。
 - **2026-12-17 v0.26.2 已发布并由 pantheon-ops 消费（Security Gates Base-first 同步）**：tag `pantheon-base-v0.26.2`（commit `be15c075`），严格依赖扫描/门禁汇总与共享报告校验脚本、Go/前端安全依赖升级；`pantheon-ops` PR #283 合并为 `c97b53e4` 消费。 [发布说明](../docs/release-notes/RELEASE_NOTES_v0.26.2.md)
@@ -37,7 +37,7 @@
 
 - `pantheon-base` 已完成技术收口并冻结常规功能开发；`docs/releases/FOUNDATION_FREEZE_REPORT.md` 状态为 **PASS WITH ACCEPTED RISKS**，维护者最终书面签署仍待确认。
 - 维护者签署前待确认的残余项：对象下载 `objectKey` 合同（认证用户/同租户前缀语义）、租户 `upload.*` 覆盖不影响全局运行时边界、遗留 `ModeLoader` fail-safe compat、以及仅实测 RustFS 1.1.0、AWS S3/MinIO/OSS 兼容网关仍未实测（NOT VERIFIED）。
-- `pantheon-ops` 已消费官方 `pantheon-base-v0.26.6`（PR #309 `25e77054`），本轮消费任务将升级到 `pantheon-base-v0.26.7`；O4 业务资源验收按 Ops 仓库逐项记录。
+- `pantheon-ops` 已消费官方 `pantheon-base-v0.26.6`（PR #309 `25e77054`），当前正在消费 v0.26.8（v0.26.7 用于同一 Ops PR 初始验证）；O4 业务资源验收按 Ops 仓库逐项记录。
 - FR028 大审计存储、生产迁移、旧认证退役保留原范围与负责人，见 [failure registry](../docs/harness/failure-registry.md)。
 - archive formatter protection 的正式发布/消费仍开放；新方法检查器与索引 helper 处于 Harness Unreleased。
 - 本次工作机制改进已收口：Harness PR #13（`51fc783d`）、Base PR #526（merge `768c3708`）、Ops PR #209（merge `60bfdf98`）均合并；hosted 必过门禁为绿（Ops 的 Automate Solo PR / Vercel 为既有非必需外部红灯）。正式发行、消费重建与产品验收仍分开。
