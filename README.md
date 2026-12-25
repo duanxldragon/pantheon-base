@@ -10,15 +10,15 @@ Pantheon Base 是一个面向企业后台的模块化单体底座，沉淀认证
 
 | 项                     | 值                                                                                                                                                                                                |
 | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 当前版本               | 仓库根 [`VERSION`](./VERSION) 当前为 `0.26.4`；最新已发布正式发行为 `pantheon-base-v0.26.4`（2026-12-19，`f6652123`），包含上传 Content-Type 加固、RustFS 1.1.0 真实集成验证与 Foundation 最终收口证据                                           |
-| 发布说明               | [docs/release-notes/README.md](./docs/release-notes/README.md) — 逐版本索引（当前版本见 [v0.26.4](./docs/release-notes/RELEASE_NOTES_v0.26.4.md)）；变更全量记录见 [CHANGELOG.md](./CHANGELOG.md) |
+| 当前版本               | 仓库根 [`VERSION`](./VERSION) 当前为 `0.26.7`；最新已发布正式发行为 `pantheon-base-v0.26.7`（2026-12-25，提交、资产与校验和以 [GitHub Release](https://github.com/duanxldragon/pantheon-base/releases/tag/pantheon-base-v0.26.7) 为准），包含文档事实同步、共享 i18n 遗漏键补齐与业务 overlay i18n 启动刷新/默认值辅助能力 |
+| 发布说明               | [docs/release-notes/README.md](./docs/release-notes/README.md) — 逐版本索引（当前版本见 [v0.26.7](./docs/release-notes/RELEASE_NOTES_v0.26.7.md)）；变更全量记录见 [CHANGELOG.md](./CHANGELOG.md) |
 | Release line           | `release/0.26`（兼容性元数据，实际交付以不可变 tag 与官方资产为准）                                                                                                                               |
 | Shell/Harness 基线版本 | 以 [SHELL_VERSION.json](./SHELL_VERSION.json) 为准                                                                                                                                                |
 | 部署文档               | [docs/DEPLOYMENT_GUIDE.md](./docs/DEPLOYMENT_GUIDE.md)（Go 1.26.11、MySQL 8、Redis 7、迁移 + runtime seed、健康检查、遥测、备份恢复与 schema-aware 回滚）                                         |
 | **任务状态**           | [.harness/STATUS.md](./.harness/STATUS.md) — 当前任务状态总览                                                                                                                                     |
 | **归档记录**           | [.harness/ARCHIVE.md](./.harness/ARCHIVE.md) — 已完成任务归档索引                                                                                                                                 |
 
-本仓库是 Foundation 的**唯一源码来源**。`pantheon-ops` 等消费者通过 `foundation-release.lock.json` 锁定正式源码快照，并用 `npm run rebuild:from-base` 重建。当前产品版本、逐版本变更和正式发行分别见 [`VERSION`](./VERSION)、[发布说明索引](./docs/release-notes/README.md)和 [GitHub Releases](https://github.com/duanxldragon/pantheon-base/releases/latest)。最新已发布正式发行为 `pantheon-base-v0.26.4`（`f665212343bf95f3d3b72666f327406f05eecf04`），在 v0.26.3 上传 fail-closed 加固基础上补齐服务器端 canonical Content-Type、忽略客户端与对象存储污染元数据、非图片强制 `attachment` 下载，并包含设置审计租户绑定修复、RustFS 1.1.0 真实上传/代理下载/跨租户拒绝集成测试、Foundation 最终收口文档/独立审查及 Playwright 浏览器验证（上传配置/运行时 2/2、低代码生成器向导 5/5，生成器 API 为 mock）。`pantheon-ops` 需从官方 v0.26.4 资产重新锁定与重建后才能在消费侧包含该加固；未实测的 AWS S3/MinIO/OSS 兼容范围与维护者最终签署保留在 [Foundation 冻结报告](./docs/releases/FOUNDATION_FREEZE_REPORT.md)。
+本仓库是 Foundation 的**唯一源码来源**。`pantheon-ops` 等消费者通过 `foundation-release.lock.json` 锁定正式源码快照，并用 `npm run rebuild:from-base` 重建。当前产品版本、逐版本变更和正式发行分别见 [`VERSION`](./VERSION)、[发布说明索引](./docs/release-notes/README.md)和 [GitHub Releases](https://github.com/duanxldragon/pantheon-base/releases/latest)。最新已发布正式发行为 `pantheon-base-v0.26.7`（2026-12-25），同步了 README/文档索引/状态中的版本与交付事实，补齐共享 `common.empty`、`common.error`、`common.skipToContent` 翻译键及内置语言快照，并新增 `i18n.ReloadDefaultCache()` 与 `i18n.BuiltinLocaleValue()` 供业务 overlay 启动 seed 后刷新语言缓存和识别未修改的默认品牌文案；此前 v0.26.5 增加路由级请求限流，v0.26.6 为依赖维护补丁。消费者锁定的 Base 版本以各自仓库的 `foundation-release.lock.json` 为准；未实测的 AWS S3/MinIO/OSS 兼容范围与维护者最终签署保留在 [Foundation 冻结报告](./docs/releases/FOUNDATION_FREEZE_REPORT.md)。
 
 ## 项目与交付入口
 
@@ -44,6 +44,7 @@ Pantheon Base 是一个面向企业后台的模块化单体底座，沉淀认证
 - **共享图形底座（GraphStage）**：`frontend/src/components/graph/` 提供领域无关的图舞台，支持视口缩放/平移/适应、节点与边原语、选择、拖拽连线、边删除、dagre 自动分层、工具栏/图例/Inspector 插槽、只读与空/错误态；采用百分比 fit padding 并在布局位置变化时自动 fit。节点状态语义与检查器表单由消费者提供。
 - **动态菜单**：菜单 seed、前端 manifest、组件注册表和构建期契约检查；注册表文件按命名约定发现（前端 `*Registry.ts`、后端 `*registry.go`），支持 consumer overlay 注入。
 - **低代码工作域**：后端物理路径为 `backend/modules/lowcode/generator` 与 `backend/modules/lowcode/dynamicmodule`，前端物理路径为 `frontend/src/modules/lowcode/generator` 与 `frontend/src/modules/lowcode/dynamicmodule`；逻辑工作域统一挂接到 `platform.lowcode`。
+- **路由级请求限流**：`backend/pkg/requestlimits` 支持启动期声明并封存路由级 `MaxBodyBytes`/`Timeout` 上限，未注册路由保持现有 10 MiB 请求体与 30 秒上下文超时默认值。
 - **运维工具**：健康检查、迁移验证、数据导出脚本，支持CI/CD集成。
 - **业务接入**：平台保留 `business/*` 扩展点、模块生成器和治理契约；具体业务仓库独立维护。
 

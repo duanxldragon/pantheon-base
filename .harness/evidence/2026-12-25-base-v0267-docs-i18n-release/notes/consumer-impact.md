@@ -1,0 +1,2 @@
+- Shared frontend i18n resources gain three common keys; backend i18n exposes cache reload and built-in default helpers.
+- No database migration, business API, permission, menu or audit contract changes. `pantheon-ops` must lock `pantheon-base-v0.26.7`, rebuild from the official asset and run its compatibility verification. Immutable earlier Base release assets remain unchanged.

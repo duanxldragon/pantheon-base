@@ -6,6 +6,13 @@ Pantheon Base 方法追踪记录。方法论本体位于 `pantheon-harness`。
 
 ---
 
+## [pantheon-base-v0.26.7] — 2026-12-25
+
+- Sync current-facing README, docs index and task status with the v0.26.5/v0.26.6 release facts and route-scoped request-limit capability.
+- Add missing shared i18n keys `common.empty`, `common.error` and `common.skipToContent` to all five locales and regenerate the built-in locale snapshot.
+- Add `i18n.ReloadDefaultCache()` and `i18n.BuiltinLocaleValue()` helpers for business overlays that seed brand or i18n rows at startup and need to refresh Base cache or compare untouched built-in defaults.
+- No database migration, business API, permission, menu or audit contract changes.
+
 ## [pantheon-base-v0.26.6] — 2026-12-24
 
 - Package the dependency updates already merged on main after v0.26.5: root dev tooling (`playwright` 1.66.1, `prettier` 3.10.3), frontend dependencies (`@arco-design/web-react` 2.66.20, `i18next` 27.2.13, `react-router-dom` 7.18.8, `vite` 8.4.4 and related dev tooling), and GitHub Actions (`github/codeql-action` 4.39.7, `SonarSource/sonarqube-scan-action` 9.0.0).
