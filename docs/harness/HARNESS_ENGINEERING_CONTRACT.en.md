@@ -116,7 +116,7 @@ Likewise, old workarounds must not accumulate forever. After major model or tool
 
 ### 4.7 Default Execution Guardrails
 
-Unless work is explicitly trivial, execution should apply `pantheon-harness/architecture/EXECUTION_GUARDRAILS.md` by default:
+Unless work is explicitly trivial, execution should apply `pantheon-harness/patterns/execution-guardrails.md` by default:
 
 - think before coding: separate confirmed facts, working assumptions, and open questions
 - simplicity first: record the smallest viable approach and its upgrade trigger in task packet `## Minimum Viable Approach`

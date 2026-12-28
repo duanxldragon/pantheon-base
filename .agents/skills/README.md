@@ -6,7 +6,7 @@ This directory contains Pantheon Base repository-local agent workflow skills.
 
 Shared template source:
 
-- `pantheon-harness/.agents/skills/README.md` at the workspace level
+- `pantheon-harness/config/agents/skills/README.md` at the workspace level
 
 Use these before falling back to generic workflow skills when the task is specific to this repository:
 

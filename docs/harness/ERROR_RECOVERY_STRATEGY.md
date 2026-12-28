@@ -153,6 +153,6 @@ L4 Human 拒绝 -> 任务终止
 
 ## 6. 与 pantheon-harness 同步
 
-Canonical 源：`pantheon-harness/docs/harness/ERROR_RECOVERY_STRATEGY.md`
+Canonical 源：`pantheon-harness/architecture/harness/error-recovery-strategy.md`
 
 本文件为 pantheon-base 本地投影，如与 Canonical 冲突，以 Canonical 为准。

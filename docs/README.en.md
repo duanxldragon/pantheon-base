@@ -97,4 +97,4 @@ Directory responsibilities: `docs/harness/` contains reviewable, versioned Harne
 - documents with no reuse value, no linkage, and no baseline role should be deleted rather than archived
 - the Chinese index remains the more detailed source for local working context
 - seven dated tenant topical records (`docs/TENANT_*_2026-*.md`) are indexed only in the Chinese index, section 4.5. They are audit and decision evidence from 2026-09/10, not first-line entry points: their conclusions may already be superseded by the tenant contract and the current implementation
-- the superseded security hardening plan is retained under `../archive/2026-08-security/`; current security status comes from task evidence and quality gates
+- the superseded security hardening plan is no longer an active entry point (historical path `../archive/2026-08-security/` is not present in the current checkout); current security status comes from task evidence and quality gates

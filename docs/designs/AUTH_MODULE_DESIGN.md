@@ -585,8 +585,8 @@ LoginPage
 当前代码已完成第一轮物理拆分：
 
 - 后端已新增 `backend/modules/auth/`
-- 前端登录页已迁到 `frontend/src/modules/auth/Login.tsx`
-- 前端认证请求已迁到 `frontend/src/modules/auth/api.ts`
+- 前端登录页已迁到 `frontend/src/modules/auth/login/components/Login.tsx`
+- 前端认证请求已迁到 `frontend/src/modules/auth/login/api.ts`
 - `auth` 已由独立 `auth.InitAuthModule()` 装配，不再挂在 `system` 物理目录下
 - 后端已新增 `/api/v1/auth/login`、`/api/v1/auth/refresh`、`/api/v1/auth/logout`、`/api/v1/auth/me`、`/api/v1/auth/password`
 - 旧 `/api/v1/system/*` 认证路径仍保留兼容
