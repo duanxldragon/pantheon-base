@@ -35,11 +35,14 @@ vim secret.yaml
 kubectl apply -f secret.yaml
 ```
 
-**Required secrets**:
-- `PANTHEON_DSN`: MySQL connection string
+**Required secrets** (see `docs/DEPLOYMENT_GUIDE.md` §4 for full requirements):
+- `PANTHEON_DSN`: MySQL connection string (database `pantheon_base`)
 - `PANTHEON_REDIS_ADDR`: Redis host:port
 - `PANTHEON_REDIS_PASSWORD`: Redis password
 - `PANTHEON_METRICS_BEARER_TOKEN`: Metrics endpoint auth token
+- `PANTHEON_INITIAL_ADMIN_PASSWORD`: first-boot admin password (>= 12 chars)
+- `PANTHEON_ACCESS_TOKEN_SECRET`, `PANTHEON_REFRESH_TOKEN_SECRET`, `PANTHEON_OP_TOKEN_SECRET`, `PANTHEON_SETTING_SECRET`, `PANTHEON_MFA_SECRET`: signing/encryption secrets (each >= 32 bytes)
+- `PANTHEON_ALLOWED_ORIGINS`: production frontend origins (comma-separated)
 
 ### 3. Apply ConfigMap
 
@@ -409,7 +412,7 @@ spec:
     spec:
       containers:
       - name: migration
-        image: ghcr.io/duanxldragon/pantheon-base/backend:v0.11.2
+        image: ghcr.io/duanxldragon/pantheon-base/backend:v0.26.8
         command: ["/app/migrate"]
         envFrom:
         - secretRef:
