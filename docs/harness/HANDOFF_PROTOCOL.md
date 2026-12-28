@@ -172,6 +172,6 @@ Human 决策后必须提供：
 
 ## 7. 与 pantheon-harness 同步
 
-Canonical 源：`pantheon-harness/docs/harness/HANDOFF_PROTOCOL.md`
+Canonical 源：`pantheon-harness/architecture/harness/handoff-protocol.md`
 
 本文件为 pantheon-base 本地投影，如与 Canonical 冲突，以 Canonical 为准。

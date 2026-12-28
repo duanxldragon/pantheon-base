@@ -9,6 +9,12 @@
 1. **P2 (review gap)** — 本会话无独立只读 reviewer；Base PR 必需 CI 门禁兜底。
 2. **P2 (ops follow-up)** — Ops 须切换到 v0.26.8 并移除对 `modules/system/i18n` 的直接导入（在 pantheon-ops PR #310 跟踪）。
 
+## Post-Publication Addendum
+
+- PR #604 merged as `1bbf57854b89941bfa7178285e05b07423743adb`; Release Gate run `51725390578` succeeded.
+- Annotated tag `pantheon-base-v0.26.8` (tag object `7c0f2804c87ce32205cecd285b483b0ed15e3006`) points to `1bbf57854b89941bfa7178285e05b07423743adb`.
+- Foundation Release Cut run `51727337034` succeeded; GitHub Release created 2026-12-25T04:50:27Z with four checksum-valid assets (bundle SHA-256 `bdac60374c6ef4913a7823cf3114686703550bf865ea3e91a1bf467617474ecf`, repo.tar SHA-256 `655d464ff7e4e0b87a25701562df9fad812a8d1aeaf7bce4e8af03da33664f57`).
+
 ## Machine Readable
 
 ```json

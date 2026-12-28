@@ -90,7 +90,7 @@ Agent 负责：
 同样，旧 workaround 不应永久累积。重大模型或工具升级后，应按 `HARNESS_RETIREMENT_REVIEW.md` 评估哪些约束可以降级、替换或删除。
 ### 4.7 默认执行护栏
 
-除明确属于 trivial 的任务外，执行前默认应应用 `../../pantheon-harness/patterns/execution-guardrails.zh.md`。
+除明确属于 trivial 的任务外，执行前默认应应用 `../../../pantheon-harness/patterns/execution-guardrails.zh.md`。
 - 先思考再编码：区分已确认事实、工作假设和未决问题。
 - 简单优先：在 task packet `## Minimum Viable Approach` 中写清所选最小方案及升级触发器。
 - 手术式改动：先声明 `Do Not Touch` 和 `Structural Scope`，再修改文件。

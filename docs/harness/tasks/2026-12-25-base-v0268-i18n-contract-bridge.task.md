@@ -116,4 +116,4 @@ platform
 - [x] Verification run or exception recorded
 - [x] Evidence saved or summarized
 - [x] Review completed
-- [ ] Tag and four official assets published
+- [x] Tag and four official assets published
