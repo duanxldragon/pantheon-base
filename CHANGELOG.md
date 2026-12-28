@@ -6,6 +6,13 @@ Pantheon Base 方法追踪记录。方法论本体位于 `pantheon-harness`。
 
 ---
 
+## [pantheon-base-v0.26.9] — 2026-12-28
+
+- Fix installation manifest and documentation drift: align Dockerfile and DEPLOYMENT_GUIDE with Go 1.26.12; add all DEPLOYMENT_GUIDE §4 required active keys and the `pantheon_base` database name to `k8s/secret.yaml.example`; set `PANTHEON_ENABLE_DYNAMIC_MODULES=false` in `k8s/configmap.yaml`; update Kubernetes manifests/README image tag to the current VERSION.
+- Fix cross-repository documentation links, authentication source paths, and smoke README command paths; add v0.26.8 i18n contract bridge evidence metadata.
+- Include dependency updates already merged on main after v0.26.8 (lint-staged, frontend npm dependencies, golangci-lint action).
+- No database migration, business API, permission, menu, audit or i18n data contract changes.
+
 ## [pantheon-base-v0.26.8] — 2026-12-25
 
 - Add the cross-layer i18n hook contract in `backend/pkg/contracts` (`RegisterI18nHooks`, `ReloadI18nDefaultCache`, `BuiltinI18nLocaleValue`) and register the system/i18n implementation at init, so business overlays can refresh the i18n cache and inspect built-in defaults without importing `backend/modules/system/i18n` internals.
