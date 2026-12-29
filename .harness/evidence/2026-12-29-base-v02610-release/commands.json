@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "taskId": "2026-12-29-base-v02610-release",
+  "repo": "pantheon-base",
+  "evidenceState": "exercised",
+  "runtimeSensitive": false,
+  "agent": {
+    "tool": "other",
+    "adapter": "windows"
+  },
+  "candidate": {
+    "workingTreeDirty": true,
+    "baseVersion": "pantheon-base-v0.26.9",
+    "baseCommit": "78b81ea336a4ce11da683e97ed7f4afdac526a32",
+    "branch": "fix/v0.26.10-operation-log-keyword-deeplink",
+    "targetVersion": "pantheon-base-v0.26.10"
+  },
+  "commands": [
+    {
+      "command": "cd frontend && node node_modules/typescript/bin/tsc -b",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "Frontend type-check passed on 2026-12-29."
+    },
+    {
+      "command": "node scripts/frontmatter-check.mjs && node scripts/harness/check-encoding.mjs --root . --strict && node scripts/harness/check-structure-contract.mjs --root . --strict && node scripts/harness/check-task-packet.mjs --root .",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "Docs/task packet checks passed on 2026-12-29."
+    },
+    {
+      "command": "node scripts/harness/check-boundaries.mjs --strict --repo pantheon-base",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "Cross-layer boundary check passed for Base."
+    },
+    {
+      "command": "node scripts/harness/check-evidence.mjs --root . .harness/evidence/2026-12-29-base-v02610-release/commands.json && node scripts/harness/check-review.mjs --root . --strict .harness/evidence/2026-12-29-base-v02610-release/review.md",
+      "cwd": ".",
+      "status": "passed",
+      "notes": "Evidence and review checks passed on 2026-12-29."
+    }
+  ],
+  "knownGaps": [
+    "Independent read-only reviewer unavailable in this session; review gap recorded in review.md; Base required CI gates provide remaining verification.",
+    "Ops consumption of v0.26.10 is the next step in pantheon-ops."
+  ],
+  "linkage": {
+    "taskManifest": ".harness/tasks/2026-12-29-base-v02610-release/manifest.json",
+    "evidenceDir": ".harness/evidence/2026-12-29-base-v02610-release/",
+    "summaryFile": ".harness/evidence/2026-12-29-base-v02610-release/summary.md",
+    "reviewFile": ".harness/evidence/2026-12-29-base-v02610-release/review.md",
+    "changeRef": "none",
+    "planRefs": [
+      "docs/designs/FOUNDATION_RELEASE_MODEL.md",
+      "docs/VERSION_MANAGEMENT_GUIDE.md"
+    ]
+  },
+  "completedAt": "2026-12-29"
+}
