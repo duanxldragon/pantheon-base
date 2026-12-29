@@ -1,0 +1,3 @@
+- 共享操作日志页支持 `?keyword=` 深链预填（按 128 字符截断）：业务 overlay（pantheon-ops 告警中心）可直接链接到预筛的操作日志，无需覆写共享 `system/audit` 组件。
+- 包含 v0.26.9 安装清单与文档修复：Dockerfile / DEPLOYMENT_GUIDE 对齐 Go 1.26.12；`k8s/secret.yaml.example` 补齐必需 active 键与 `pantheon_base` 库名；`k8s/configmap.yaml` 增加 `PANTHEON_ENABLE_DYNAMIC_MODULES=false`；Kubernetes 清单/README 镜像 tag 更新为 v0.26.10；文档跨仓链接与 v0.26.8 后依赖更新。
+- 无数据库迁移、业务 API、权限、菜单、审计或 i18n 数据合同变更；消费者通过官方 Foundation 资产锁定并重建 `pantheon-base-v0.26.10`。

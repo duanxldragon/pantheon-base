@@ -6,6 +6,12 @@ Pantheon Base 方法追踪记录。方法论本体位于 `pantheon-harness`。
 
 ---
 
+## [pantheon-base-v0.26.10] — 2026-12-29
+
+- Accept a bounded `?keyword=` query parameter on the shared operation-log page so business overlays (pantheon-ops alert center) can deep-link into a pre-filtered audit log without overriding the shared component.
+- Include the v0.26.9 installation manifest, Kubernetes configuration, documentation link and post-v0.26.8 dependency updates.
+- No database migration, business API, permission, menu, audit or i18n data contract changes.
+
 ## [pantheon-base-v0.26.9] — 2026-12-28
 
 - Fix installation manifest and documentation drift: align Dockerfile and DEPLOYMENT_GUIDE with Go 1.26.12; add all DEPLOYMENT_GUIDE §4 required active keys and the `pantheon_base` database name to `k8s/secret.yaml.example`; set `PANTHEON_ENABLE_DYNAMIC_MODULES=false` in `k8s/configmap.yaml`; update Kubernetes manifests/README image tag to the current VERSION.
