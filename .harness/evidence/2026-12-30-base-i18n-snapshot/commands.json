@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "taskId": "2026-12-30-base-i18n-snapshot",
+  "repo": "pantheon-base",
+  "evidenceState": "exercised",
+  "runtimeSensitive": true,
+  "agent": {
+    "tool": "other",
+    "adapter": "windows"
+  },
+  "candidate": {
+    "workingTreeDirty": true,
+    "baseVersion": "pantheon-base-v0.26.10",
+    "baseCommit": "ffda334d1a9283b2b2f3c3342f2a0531b893cd58",
+    "branch": "fix/i18n-coverage-security-v02611",
+    "targetVersion": "pantheon-base-v0.26.11"
+  },
+  "commands": [
+    {
+      "command": "npm run verify:slice -- --files frontend/src/modules/system/i18n/I18nList.tsx,frontend/tests/smoke/system/system-i18n.spec.ts,frontend/package.json,frontend/scripts/export-i18n-builtin-snapshot.mjs,frontend/scripts/export-i18n-builtin-snapshot.test.mjs,frontend/src/i18n/resources/overrides/ja-JP.ts,frontend/src/i18n/resources/overrides/ko-KR.ts,frontend/src/i18n/resources/overrides/fr-FR.ts",
+      "notes": "11 steps including 354 unit tests and 18 real-backend route tests",
+      "status": "passed",
+      "cwd": "."
+    },
+    {
+      "command": "go test -race -count=1 ./modules/system/i18n/...",
+      "notes": "Isolated Docker MySQL + Redis, 803.646s, before dependency update. Server health retry covered by frontend smoke.",
+      "status": "passed",
+      "cwd": "backend"
+    },
+    {
+      "command": "npm --prefix frontend run test:smoke:system:i18n",
+      "notes": "5 tests passed in isolation including drawer and restricted role",
+      "status": "passed",
+      "cwd": "."
+    }
+  ],
+  "knownGaps": [
+    "Independent reviewer found no P0/P1 based on supplied evidence, without separate diagnostics. Dependency changes require CI."
+  ],
+  "linkage": {
+    "taskManifest": ".harness/tasks/2026-12-30-base-i18n-snapshot/manifest.json",
+    "evidenceDir": ".harness/evidence/2026-12-30-base-i18n-snapshot/",
+    "summaryFile": ".harness/evidence/2026-12-30-base-i18n-snapshot/summary.md",
+    "reviewFile": ".harness/evidence/2026-12-30-base-i18n-snapshot/review.md",
+    "changeRef": "none",
+    "planRefs": [
+      "docs/designs/FOUNDATION_RELEASE_MODEL.md",
+      "docs/VERSION_MANAGEMENT_GUIDE.md"
+    ]
+  },
+  "completedAt": "2026-12-30"
+}
