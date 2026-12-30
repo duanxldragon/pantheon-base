@@ -15,3 +15,5 @@ The initial Windows PATH collision was confined to the verifier process. The fir
 - No Foundation release or consumer update performed. Existing database text remains authoritative, including any English text saved historically. The 840 translations have structural checks but no native-speaker sign-off.
 - Final frontend verify:slice passed all 11 steps, including type checking, linting, audit, 354 unit tests, production build and all 18 real-backend route tests. The route suite reruns the same runtime stage that timed out on the backend pass.
 - Release follow-up for v0.26.11 supersedes deferral above. Dependabot 63–67 addressed by OTLP 1.48.0 and minimatch 11.0.25. npm audit reported zero vulnerabilities. CI verifies the integrated candidate. The local security-diff-scan command is unavailable, so GitHub security checks remain required.
+
+维护者批准临时 OSV 例外，仅限 backend/go.mod 唯一命中 go.opentelemetry.io/otel/exporters/otlp/otlptrace 1.48.0、GHSA-fjhj-hvgg-j937，且公告仍标记 < 1.3.0、无调用分析。保留原报告并用原生配置复扫，2027-01-13 UTC 零点失效。下次升级复核上游数据并移除。

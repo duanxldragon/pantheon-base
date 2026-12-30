@@ -56,7 +56,7 @@
 - Auto-merge：not-enabled
 - Duplication Gate 结果：待 CI
 - 是否高风险改动：yes（系统域与依赖）
-- Residual risk / follow-up：独立审查只覆盖国际化变动，Ops 在正式发行后升级。
+- Residual risk / follow-up：独立审查只覆盖国际化变动，Ops 在正式发行后升级。维护者批准临时 OSV 例外，仅限 backend/go.mod 唯一命中 go.opentelemetry.io/otel/exporters/otlp/otlptrace 1.48.0、GHSA-fjhj-hvgg-j937，且公告仍标记 < 1.3.0、无调用分析。保留原报告并用原生配置复扫，2027-01-13 UTC 零点失效。下次升级复核上游数据并移除。
 
 ## 检查清单
 
