@@ -6,6 +6,12 @@ Pantheon Base 方法追踪记录。方法论本体位于 `pantheon-harness`。
 
 ---
 
+## [pantheon-base-v0.26.11] — 2026-12-30
+
+- 补齐日、韩、法各 280 个翻译键。治理栏显示零值，空白和占位符按缺失统计。
+- 内置资源快照仅收录本语言译文。消费方注入扩展资源后须重新导出快照。
+- 更新 OpenTelemetry OTLP trace 导出器至 1.48.0、minimatch 至 11.0.25。无需数据库迁移。
+
 ## [pantheon-base-v0.26.10] — 2026-12-29
 
 - Accept a bounded `?keyword=` query parameter on the shared operation-log page so business overlays (pantheon-ops alert center) can deep-link into a pre-filtered audit log without overriding the shared component.

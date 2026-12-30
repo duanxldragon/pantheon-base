@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "taskId": "2026-12-30-base-i18n-snapshot",
+  "title": "Count explicit locale translations in Base i18n governance",
+  "goal": "Count explicit locale translations in Base i18n governance and publish v0.26.11 with patched dependencies",
+  "status": "in-progress",
+  "priority": "P1",
+  "deliveryTier": "L2",
+  "primaryLayer": "system/config",
+  "dependencyLayers": [
+    "system/config"
+  ],
+  "runtimeSensitive": true,
+  "activation": "core",
+  "dependencies": [],
+  "taskDoc": "docs/harness/tasks/2026-12-30-base-i18n-snapshot.task.md",
+  "qualityProfiles": [
+    "i18n"
+  ],
+  "baseline": {
+    "mainCommit": "ffda334d1a9283b2b2f3c3342f2a0531b893cd58",
+    "publishedFoundationVersion": "pantheon-base-v0.26.10",
+    "publishedFoundationCommit": "ffda334d1a9283b2b2f3c3342f2a0531b893cd58"
+  },
+  "scope": {
+    "in": [
+      "Base translation coverage, export, verification and placeholder parity",
+      "Patch Dependabot alerts 63–67 and release Base v0.26.11 after main passes Release Gate"
+    ],
+    "out": [
+      "Ops implementation, migration and permission changes"
+    ]
+  },
+  "expectedFiles": {
+    "create": [
+      "docs/harness/tasks/2026-12-30-base-i18n-snapshot.task.md",
+      ".harness/tasks/2026-12-30-base-i18n-snapshot/manifest.json",
+      ".harness/tasks/2026-12-30-base-i18n-snapshot/intake.md",
+      ".harness/evidence/2026-12-30-base-i18n-snapshot/summary.md",
+      ".harness/evidence/2026-12-30-base-i18n-snapshot/review.md",
+      "frontend/scripts/export-i18n-builtin-snapshot.test.mjs",
+      "docs/release-notes/RELEASE_NOTES_v0.26.11.md",
+      ".harness/evidence/2026-12-30-base-i18n-snapshot/commands.json",
+      ".harness/evidence/2026-12-30-base-i18n-snapshot/notes/"
+    ],
+    "modify": [
+      "backend/modules/system/i18n/builtin_locale_resources.json",
+      "backend/modules/system/i18n/i18n_helper.go",
+      "backend/modules/system/i18n/i18n_service_test.go",
+      "docs/designs/I18N_MODULE_DESIGN.md",
+      "frontend/package.json",
+      "frontend/scripts/export-i18n-builtin-snapshot.mjs",
+      "frontend/src/i18n/resources/overrides/fr-FR.ts",
+      "frontend/src/i18n/resources/overrides/ja-JP.ts",
+      "frontend/src/i18n/resources/overrides/ko-KR.ts",
+      "frontend/tests/smoke/system/system-i18n.spec.ts",
+      ".harness/TASK_INDEX.md",
+      "frontend/src/modules/system/i18n/I18nList.tsx",
+      "backend/go.mod",
+      "backend/go.sum",
+      "frontend/package-lock.json",
+      "VERSION",
+      "CHANGELOG.md",
+      "README.md",
+      "README.en.md",
+      "k8s/README.md",
+      "k8s/backend/deployment.yaml",
+      "docs/release-notes/README.md",
+      "docs/release-notes/README.en.md",
+      ".harness/STATUS.md"
+    ],
+    "doNotTouch": [
+      "pantheon-ops"
+    ]
+  },
+  "harnessProfile": {
+    "template": "admin-platform",
+    "overlay": "pantheon-base",
+    "ownerLayer": "system/config",
+    "coverageDimensions": [
+      "behaviour",
+      "maintainability",
+      "method-health"
+    ]
+  },
+  "acceptanceCriteria": [
+    "A1 All five Base locales supply all 3109 keys and preserve parameters.",
+    "A2 An imported extension counts in its locale. English inheritance alone does not count.",
+    "A3 Empty and placeholder rows remain visible as missing until translated. Fill is idempotent.",
+    "A4 Governance drawer agrees with overview counts."
+  ],
+  "verificationPlan": {
+    "evidence": [
+      "Isolated smoke and snapshot comparison"
+    ],
+    "commands": [
+      "npm run verify:slice",
+      "npm --prefix frontend run test:smoke:system:i18n"
+    ]
+  },
+  "executionRoles": {
+    "implementerPosture": "Keep existing service APIs, use the snapshot exporter",
+    "reviewerPosture": [
+      "Check missing values and extension precedence"
+    ]
+  },
+  "humanGates": [
+    "Final visual and functional acceptance"
+  ],
+  "linkage": {
+    "taskManifest": ".harness/tasks/2026-12-30-base-i18n-snapshot/manifest.json",
+    "taskDoc": "docs/harness/tasks/2026-12-30-base-i18n-snapshot.task.md",
+    "evidenceDir": ".harness/evidence/2026-12-30-base-i18n-snapshot/",
+    "summaryFile": ".harness/evidence/2026-12-30-base-i18n-snapshot/summary.md",
+    "reviewFile": ".harness/evidence/2026-12-30-base-i18n-snapshot/review.md",
+    "changeRef": "none",
+    "planRefs": [
+      "docs/designs/I18N_MODULE_DESIGN.md"
+    ]
+  },
+  "workspaceContext": {
+    "targetRepository": "pantheon-base",
+    "repositoryRole": "foundation-source",
+    "upstreamDependencies": [
+      "pantheon-harness"
+    ],
+    "downstreamConsumers": [
+      "pantheon-ops"
+    ],
+    "contextSyncExpectation": "required",
+    "releaseRequirement": "foundation-release"
+  }
+}
